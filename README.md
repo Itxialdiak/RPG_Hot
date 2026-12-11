@@ -2,7 +2,11 @@
 
 Juegos de rol para dos, para encender una noche (o una tarde) poco a poco. Tres ambientaciones (*La última noche de Carnaval*, *El Bosque del Velo* y *La puerta de enfrente*), cada una con cuatro modos: **Con prohibiciones**, **Encender poco a poco**, **Sin rodeos** y **Con guion**. Cada escena trae su música, dentro de la app.
 
-Y un juego aparte, **Una escapada de verdad**, para un viaje real: sin personajes, con propuestas que llegan solas desde que salís de casa hasta la alcoba. Está pensado para la app de Android, que avisa aunque el móvil esté bloqueado.
+Y tres juegos aparte:
+
+- **Una escapada de verdad**, para un viaje real: sin personajes, con propuestas que llegan solas desde que salís de casa hasta la alcoba. Está pensado para la app de Android, que avisa aunque el móvil esté bloqueado, y se puede jugar con un móvil o con dos.
+- **La primera cita**, para una primera cita de verdad o para jugar a que lo es: preguntas que suben, una lista secreta de lo que os gusta a la vez y un final que solo propone eso. Pensada para dos móviles, se juega igual con uno.
+- **La tercera llave**, para tres personas: una versión para ir calentando y otra sin rodeos, y cada cual decide en secreto hasta dónde quiere llegar con cada una de las otras dos.
 
 El mismo juego existe de cuatro formas, todas sacadas de los mismos datos:
 
@@ -11,7 +15,7 @@ El mismo juego existe de cuatro formas, todas sacadas de los mismos datos:
 | Un solo archivo HTML | `doble-llave.html` | Abrirlo en cualquier navegador, sin instalar nada. |
 | Web instalable (PWA) | `web/` | Publicarla en una URL; en Android se instala como una app y funciona sin conexión. |
 | App de Android (APK) | `app-android/` | La misma web dentro de una app: botón Atrás, pantalla encendida mientras hay cartas, compartir nativo y los avisos de la escapada. |
-| Cuadernos para imprimir | `salida/*.pdf` | Jugar sin pantallas: reglas, cartas recortables, sobres, fichas. Uno por ambientación con sus cuatro modos (unas 80 páginas: se imprime solo el que se vaya a jugar); la escapada no tiene versión impresa. |
+| Cuadernos para imprimir | `salida/*.pdf` | Jugar sin pantallas: reglas, cartas recortables, sobres, fichas. Uno por ambientación con sus cuatro modos (unas 80 páginas: se imprime solo el que se vaya a jugar). La escapada, la cita y el trío no tienen versión impresa: dependen de la app (los avisos, la lista que se cruza, los límites de cada par). |
 
 ## Los cuatro modos
 
@@ -74,6 +78,51 @@ Con «Fases» se puede saltar a cualquiera, también hacia atrás: para el día 
 - En el navegador (el HTML o la web instalable) no hay avisos: lo que haya llegado aparece al abrir la página.
 - La pantalla solo se mantiene encendida con las cartas (Perdidos y la alcoba). El resto del viaje, el móvil duerme y avisa.
 
+## Dos móviles
+
+La escapada y la cita se pueden jugar con un móvil por persona. No hace falta conexión, ni estar en la misma wifi, ni ningún servidor:
+
+- **Emparejar.** Quien crea la partida enseña un QR, «la llave», que lleva todo lo que necesita el otro móvil: los nombres, los NO y lo que frena a cada cual (en la escapada, también la estación, el alojamiento y quién conduce), más una clave nueva. El otro móvil toca «Unirme con una llave» en el inicio y lo escanea.
+- **Cruzar las llaves.** Lo que hay que juntar después, la cuenta de lo hecho en la escapada y la lista secreta de la cita, viaja en otro QR que cada móvil escanea al otro, cifrado con AES-GCM con la clave del emparejamiento. Nada sale de los dos móviles.
+- **Si la cámara no va**, la llave se puede enviar como texto y pegar en el otro móvil. Por Quick Share o Bluetooth no sale de ahí; por una app de mensajes, pasa por internet.
+- La app pide permiso para la cámara la primera vez que escanea. Para leer los QR usa [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0) y para dibujarlos [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT), incluidas en `build/vendor/`.
+
+En la **escapada**, cada móvil programa los avisos de su persona y los mazos se reparten por mitades, así que nada llega repetido a los dos. Cada cual marca la fase en su móvil, y el de quien conduce no avisa en el viaje. Perdidos y la alcoba se juegan en el móvil de quien creó la escapada, que es el que guarda las cartas secretas.
+
+**La balanza.** En la cena y en la alcoba, la escapada enseña hacia dónde se inclina la cuenta de lo que ha hecho cada cual: retos cumplidos y propuestas personales hechas. Lo rechazado o caducado no cuenta, porque decir que no nunca resta. Si se inclina, quien va por detrás recibe una propuesta para equilibrarla y quien va por delante elige un privilegio pequeño (la música, el sitio de la cena, quién empieza en la alcoba…). Las dos cosas se pueden rechazar. Con un móvil se ve directamente; con dos, después de cruzar las llaves.
+
+## La primera cita
+
+Para una primera cita de verdad o para jugar a que lo es: se elige al empezar. Jugando, cada cual elige quién es esta noche y un nombre inventado; de verdad, sin personajes. En los dos casos, cada persona lleva una misión secreta. Escribe las cartas Celestina, que lleva siglos sentando a dos personas en la misma mesa.
+
+| Escena | Regla |
+|---|---|
+| El encuentro | Solo las manos: se puede rozar, no se puede besar |
+| Las preguntas | Manos, brazos y rodillas; los besos esperan |
+| Lo que os gusta | Un beso por carta, como mucho, y la lista secreta antes de la puerta |
+| El camino | En la calle, nada que no pueda ver cualquiera; dentro, una prenda menos por turno |
+| La última carta | Lo más explícito solo sale si las dos personas lo marcasteis en la lista |
+
+La lista secreta tiene trece deseos, de «besarnos sin mirar el reloj» a la penetración con protección. Cada cual marca a solas y solo aparece lo que habéis marcado las dos personas. Las cartas del final que dependen de un deseo (`"d"` en `cartas/cita-cita.json`) solo salen si ese deseo ha coincidido; sin lista, el final se queda en lo que vale para cualquiera. Con dos móviles, cada cual roba de su mitad del mazo y la lista se cruza con un QR; con uno, el móvil pasa de mano en mano con cortina. Hay una carta para hablar de preservativos antes de la cama, y si es una cita de verdad, la app recuerda llevar cada cual su forma de volver.
+
+## La tercera llave
+
+Para tres personas y un solo móvil que va de mano en mano. Al empezar:
+
+1. **Quiénes sois:** dos chicas y un chico, dos chicos y una chica, tres chicas, tres chicos u otra combinación (o preferís no decirlo). Las cartas nombran a cada cual por su nombre; la configuración decide cómo se nombra al grupo y qué cartas pueden salir: las que juegan con las dos personas del mismo sexo y la otra solo salen en los tríos mixtos.
+2. **Los NO**, como siempre, a la vista de las tres personas.
+3. **Hasta dónde con cada cual**, en secreto y con cortina: cada persona marca, con cada una de las otras dos, «todo, dentro de los NO», «besos y caricias, nada más» o «sin contacto: mirar, sí». Entre cada par vale lo más prudente de lo que marcaron las dos personas. La app enseña el resultado por pares, que vale también fuera de las cartas, pero no guarda quién marcó qué.
+
+Cada carta dice qué parejas toca y con qué intensidad (`"con"` en `cartas/trio-*.json`), y la app la reparte entre quienes lo han permitido, o no la saca. Se lee en voz alta: en un trío, todo el mundo tiene que saber qué viene. Las puertas se abren con tres llaves, y la regla de la casa es que nadie se queda fuera.
+
+| Calentando | Sin rodeos |
+|---|---|
+| La terraza: nada de besos todavía | La terraza: nada de manos, una prenda menos cada cual |
+| La cocina: manos por encima de la ropa, besos en la cara y el cuello | El salón: lo que se quita, no vuelve |
+| La ducha de fuera: lo que se queda puesto lo decide quien lo lleva | La ducha: aquí no hay ropa |
+| La hamaca: una persona en el centro, las otras dos le cuidan | La alfombra: alguien en el centro, que solo recibe |
+| La cama grande | La cama grande: también penetración, entre quienes marcaron «todo» y si a quien la recibe le gusta |
+
 ## Guardado
 
 Todo se queda en el dispositivo, nunca en internet:
@@ -123,7 +172,7 @@ En Android, abrid la URL en Chrome → menú → **Instalar aplicación**. En iP
 
 ## Cambiar o añadir cartas
 
-Las cartas están en `cartas/<ambientación>-<modo>.json`, una por línea, y los giros de la historia en `cartas/<ambientación>-giros.json`. Las cartas que se leen en voz alta, los papeles de Con guion, los Secretos y el oráculo están en `build/plantilla.html`. Las de la escapada, en `escapada/`: `base.json` (lo común, lo de cada estación y lo de cada alojamiento, más las fases, la seguridad y el material) y un archivo por combinación, `<estación>-<alojamiento>.json`, con su título, sus consejos, sus cartas de Perdidos y de la alcoba y sus propuestas. `python3 build/escapada.py --completo` las valida por separado: tamaños por fase, equilibrio Seda/Brasa, versión suave de cada reto, retos de sobra sin «Al aire libre» y los mismos avisos de lenguaje que las cartas.
+Las cartas están en `cartas/<ambientación>-<modo>.json`, una por línea, y los giros de la historia en `cartas/<ambientación>-giros.json`. Las de la cita, en `cartas/cita-cita.json`, y las del trío en `cartas/trio-juguetona.json` y `cartas/trio-explicita.json`: en estas, `{R}` y `{T}` son las otras dos personas, `{S1}`, `{S2}` y `{D}` las del mismo sexo y la otra en los tríos mixtos, `{3}` el grupo, y `"con"` dice qué parejas toca cada carta (`R`, `T`, `RT`, `S1D`, `S2D`, `S1S2`) y si basta con besos y caricias (1) o hace falta «todo» (2). Las cartas que se leen en voz alta, los papeles de Con guion, los Secretos y el oráculo están en `build/plantilla.html`. Las de la escapada, en `escapada/`: `base.json` (lo común, lo de cada estación y lo de cada alojamiento, más las fases, la seguridad y el material) y un archivo por combinación, `<estación>-<alojamiento>.json`, con su título, sus consejos, sus cartas de Perdidos y de la alcoba y sus propuestas. `python3 build/escapada.py --completo` las valida por separado: tamaños por fase, equilibrio Seda/Brasa, versión suave de cada reto, retos de sobra sin «Al aire libre» y los mismos avisos de lenguaje que las cartas.
 
 Después de tocarlas:
 
@@ -151,7 +200,8 @@ doble-llave.html         el juego, en un solo archivo (se genera; no editar a ma
 build/plantilla.html     el motor y los textos del juego, con el hueco donde van las cartas
 build/inyectar.py        valida las cartas y la escapada y genera doble-llave.html
 build/escapada.py        valida la escapada
-cartas/                  las cartas de cada ambientación y modo, y los giros de la historia
+cartas/                  las cartas de cada ambientación y modo, los giros de la historia, la cita y el trío
+build/vendor/            las librerías del QR (jsQR y qrcode-generator), con sus licencias
 escapada/                la escapada: lo común y las 12 combinaciones
 musica/catalogo.json     la música de cada escena (Kevin MacLeod, CC BY 4.0)
 print/                   generador de los PDF para imprimir

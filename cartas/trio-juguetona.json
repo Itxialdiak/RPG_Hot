@@ -1,0 +1,45 @@
+{
+  "trio/juguetona/cocina": [
+    {"id":"jk1","t":"La fresa","n":2,"tags":["comida"],"con":{"R":1},"x":"Dale a {R} una fresa, o lo que haya en la nevera, sin usar las manos. {T} decide si vale o hay que repetir."},
+    {"id":"jk2","t":"A ciegas","n":1,"tags":["venda","comida"],"con":{"R":1,"RT":1},"x":"{R} cierra los ojos. {T} y tú le dais a probar tres cosas distintas, de la mano o de la boca. Tiene que adivinar qué es y quién se lo ha dado."},
+    {"id":"jk3","t":"El hielo","n":2,"tags":["hielo"],"con":{"R":1},"x":"Pasa un cubito de hielo por la nuca de {R}, despacio, mientras {T} le mira a los ojos. Cuando se derrita, {R} elige quién roba la siguiente carta."},
+    {"id":"jk4","t":"Una sola frase","n":1,"tags":["voz"],"con":{},"x":"Di en voz alta qué te gusta de {R} y de {T}, en una sola frase. Que suene a promesa."},
+    {"id":"jk5","t":"Hasta diez","n":2,"tags":[],"con":{"R":1},"x":"Bésale el cuello a {R}, una sola vez y muy despacio, mientras {T} cuenta hasta diez en voz baja."},
+    {"id":"jk6","t":"La muñeca","n":2,"tags":["comida"],"con":{"R":1,"T":1},"x":"Pon un poco de miel o de chocolate en tu muñeca, y deja que {R} y {T} se turnen para quitarla."},
+    {"id":"jk7","t":"Una canción, muy cerca","n":1,"tags":[],"con":{"R":1,"T":1,"RT":1},"x":"Elige una canción y bailad {3}, muy cerca, hasta que acabe. Nadie puede quedarse sin tocar a nadie."},
+    {"id":"jk8","t":"Cada cual por un lado","n":2,"tags":["comida"],"con":{"S1D":1,"S2D":1},"cfg":["ffm","mmf"],"x":"{S1} y {S2} le dan de comer a {D} a la vez, cada cual por un lado. {D} elige qué bocado le ha gustado más, y por qué."},
+    {"id":"jk9","t":"El encargo","n":2,"tags":["voz"],"con":{"R":1},"x":"Susúrrale a {R} al oído qué te gustaría que {T} le hiciera esta noche. {R} decide si lo dice en voz alta."},
+    {"id":"jk10","t":"En medio","n":1,"tags":[],"con":{"R":1,"RT":1},"x":"{R} se pone en medio. {T} y tú le abrazáis a la vez, cada cual por un lado, sin prisa, durante una canción."}
+  ],
+  "trio/juguetona/ducha": [
+    {"id":"jd1","t":"La espalda","n":2,"tags":["agua"],"con":{"R":1},"x":"Enjabónale la espalda a {R}, despacio, de los hombros a la cintura. {T} sujeta la toalla y decide cuándo acabas."},
+    {"id":"jd2","t":"El pelo","n":2,"tags":["agua"],"con":{"R":1,"RT":1},"x":"Lávale el pelo a {R} con las yemas de los dedos, como en la peluquería pero mejor. {T} le aclara."},
+    {"id":"jd3","t":"La toalla","n":2,"tags":["agua"],"con":{"R":1},"x":"Seca a {R} con una toalla grande, sin prisa y sin saltarte nada de lo que no esté tapado. {T} mira y opina."},
+    {"id":"jd4","t":"Bajo el chorro","n":3,"tags":["agua"],"con":{"R":2,"T":2,"RT":2},"x":"Meteos {3} bajo el agua, muy apretados, y quedaos así una canción entera. Las manos, donde cada cual quiera."},
+    {"id":"jd5","t":"La gota","n":2,"tags":["agua"],"con":{"R":1},"x":"Sigue con un dedo una gota de agua por el cuerpo de {R}, desde el cuello hasta donde se pierda. {T} elige la gota."},
+    {"id":"jd6","t":"Tres besos mojados","n":3,"tags":["agua"],"con":{"R":2,"T":2,"RT":2},"x":"Bésale la boca a {R} bajo el agua. Después, {R} besa a {T}. Después, {T} te besa a ti. Que ninguno sea corto."},
+    {"id":"jd7","t":"Dos esponjas","n":2,"tags":["agua"],"con":{"R":1,"T":1},"x":"{R} y {T} te enjabonan a la vez, cada cual por un lado. Tú solo puedes decir «más» o «ahí»."},
+    {"id":"jd8","t":"Sin un sitio sin espuma","n":3,"tags":["agua"],"con":{"S1D":2,"S2D":2},"cfg":["ffm","mmf"],"x":"{D} se pone entre {S1} y {S2} bajo el agua, que le enjabonan sin dejar ningún sitio sin espuma, hasta que {D} diga basta."},
+    {"id":"jd9","t":"El albornoz","n":2,"tags":["agua"],"con":{"R":1,"RT":1},"x":"Envuelve a {R} en una toalla o un albornoz y abrázale por la espalda, mientras {T} le seca la cara a besos."}
+  ],
+  "trio/juguetona/hamaca": [
+    {"id":"jh1","t":"Cuatro manos","n":2,"tags":["aceite"],"con":{"R":1,"RT":1},"x":"{R} se tumba boca abajo. {T} y tú le dais un masaje con aceite a la vez, cada cual por un lado y sin hablar. {R} solo puede decir «más despacio» o «ahí»."},
+    {"id":"jh2","t":"Los pies y el cuello","n":2,"tags":[],"con":{"R":1,"RT":1},"x":"Masajea los pies de {R} mientras {T} le besa el cuello. Cuando {R} quiera, os cambiáis el sitio."},
+    {"id":"jh3","t":"La prenda que elige {T}","n":3,"tags":["prenda"],"con":{"R":2},"x":"Quítale a {R} una prenda, la que elija {T}, y bésale la piel donde estaba."},
+    {"id":"jh4","t":"La pregunta","n":3,"tags":[],"con":{"RT":2},"x":"Pregúntale a {R} dónde le gustaría que le tocara {T}. Que {T} lo haga despacio, mientras tú miras."},
+    {"id":"jh5","t":"Besos en fila","n":3,"tags":[],"con":{"R":2,"T":2,"RT":2},"x":"Besa a {R}. Sin separarte, {T} besa a {R} en el cuello. Después cambiáis de sitio, despacio, hasta que todo el mundo haya besado a todo el mundo."},
+    {"id":"jh6","t":"¿De quién es esta mano?","n":2,"tags":["venda"],"con":{"R":1,"RT":1},"x":"{R} cierra los ojos. {T} y tú le acariciáis a la vez con la yema de los dedos, empezando lejos y acercándoos poco a poco. {R} adivina qué mano es de quién."},
+    {"id":"jh7","t":"Bajo la manta","n":3,"tags":[],"con":{"R":2,"T":2,"RT":2},"x":"Meteos {3} bajo la manta. Durante una canción nadie ve lo que hacen las manos, y todas tienen que estar ocupadas."},
+    {"id":"jh8","t":"Lo deciden en voz alta","n":3,"tags":["voz"],"con":{"S1D":2,"S2D":2},"cfg":["ffm","mmf"],"x":"{D} en el centro. {S1} y {S2} deciden en voz alta, sin que {D} intervenga, qué le van a hacer durante la próxima canción. Y lo hacen."},
+    {"id":"jh9","t":"Desde muy cerca","n":3,"tags":[],"con":{"S1S2":2},"cfg":["ffm","mmf"],"x":"{S1} y {S2} se besan, despacio, mientras {D} mira desde muy cerca y decide cuándo entra."}
+  ],
+  "trio/juguetona/cama": [
+    {"id":"jc1","t":"Una prenda cada vez","n":4,"tags":["prenda","desnudez"],"con":{"R":2,"T":2,"RT":2},"x":"Por turnos, cada persona elige a quién le quita la siguiente prenda, y cómo: con las manos, con los dientes o pidiéndolo bien. Hasta que no quede ninguna."},
+    {"id":"jc2","t":"El centro de la cama","n":4,"tags":["intimo"],"con":{"R":2,"RT":2},"x":"{R} se tumba en el centro de la cama. {T} y tú tenéis una canción para recorrer su cuerpo de arriba abajo, con la boca y las manos."},
+    {"id":"jc3","t":"Mientras te besan","n":4,"tags":["intimo"],"con":{"R":2,"RT":1},"x":"Durante una canción, das placer a {R} como más le guste, mientras {T} le besa. Cuando acabe, rotáis."},
+    {"id":"jc4","t":"Mirar","n":4,"tags":["intimo"],"con":{"RT":2},"x":"{R} y {T} se acarician mientras tú miras desde muy cerca. Puedes decir lo que quieres ver, pero no tocar hasta la siguiente canción."},
+    {"id":"jc5","t":"Tres bocas","n":4,"tags":[],"con":{"R":2,"T":2,"RT":2},"x":"Besaos {3} a la vez, muy despacio, hasta que no se sepa de quién es cada beso."},
+    {"id":"jc6","t":"Lo que nadie ha pedido","n":4,"tags":["voz"],"con":{},"x":"Pregúntales a {R} y a {T} qué no se han atrevido a pedir esta noche. Si a todo el mundo le gusta, hacedlo ahora."},
+    {"id":"jc7","t":"El favor de {D}","n":4,"tags":["intimo"],"con":{"S1D":2,"S2D":2},"cfg":["ffm","mmf"],"x":"{S1} y {S2} se ocupan de {D} hasta que diga basta. Después, {D} elige a quién le devuelve el favor primero."}
+  ]
+}

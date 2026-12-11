@@ -39,6 +39,9 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Para escanear la llave (QR) al jugar con dos móviles. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <!-- Los avisos de la escapada son inexactos a propósito (pueden llegar unos minutos tarde):
          no hace falta el permiso de alarmas exactas, que Google Play restringe. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />

@@ -1,0 +1,46 @@
+{
+  "trio/explicita/salon": [
+    {"id":"xs1","t":"Dos bocas","n":2,"tags":[],"con":{"R":2,"RT":1},"x":"Besa a {R} mientras {T} le besa el cuello. Que {R} diga qué boca quiere a continuación."},
+    {"id":"xs2","t":"Entre {T} y tú","n":3,"tags":["prenda","desnudez"],"con":{"R":2,"RT":2},"x":"Desnudad entre {T} y tú a {R}, una prenda cada cual, hasta dejarle en ropa interior o sin nada, como prefiera."},
+    {"id":"xs3","t":"La mano de {T}","n":3,"tags":["intimo"],"con":{"T":1,"RT":2},"x":"Coge la mano de {T} y llévala por el cuerpo de {R}, despacio, por donde a ti te gustaría tocar. {R} dice si sigue."},
+    {"id":"xs4","t":"El sofá","n":3,"tags":["intimo"],"con":{"R":2,"RT":2},"x":"{R} se sienta en el sofá. {T} y tú, de rodillas a cada lado, le besáis los muslos hasta donde {R} os deje llegar."},
+    {"id":"xs5","t":"Mirar sin tocar","n":2,"tags":[],"con":{"RT":2},"x":"{R} y {T} se besan durante una canción, mientras tú miras sin tocar. Cuando acabe, eliges a quién besas."},
+    {"id":"xs6","t":"Por encima","n":3,"tags":["intimo"],"con":{"R":2},"x":"Toca a {R} por encima de la ropa interior, despacio, mientras {T} le mira a los ojos y le pregunta si le gusta."},
+    {"id":"xs7","t":"Piel por delante y por detrás","n":3,"tags":["prenda"],"con":{"R":2,"RT":2},"x":"{R} de pie, en medio: tú por delante y {T} por la espalda, piel con piel, besándole a la vez durante una canción."},
+    {"id":"xs8","t":"A la vez","n":3,"tags":["prenda","desnudez"],"con":{"S1D":2,"S2D":2},"cfg":["ffm","mmf"],"x":"{S1} y {S2} desnudan a {D} a la vez, sin prisa. Después, {D} elige a quién besa primero."},
+    {"id":"xs9","t":"Desde el sofá","n":3,"tags":["intimo"],"con":{"S1S2":2},"cfg":["ffm","mmf"],"x":"{S1} y {S2} se besan y se tocan, mientras {D} mira desde el sofá y dice en voz alta qué quiere ver."},
+    {"id":"xs10","t":"Entre las dos personas","n":2,"tags":["voz","confesion"],"con":{},"x":"Cuéntales a {R} y a {T}, sin eufemismos, qué es lo que más te gustaría que te hicieran esta noche entre las dos personas."}
+  ],
+  "trio/explicita/ducha": [
+    {"id":"xd1","t":"De arriba abajo","n":3,"tags":["agua","desnudez","intimo"],"con":{"R":2,"RT":1},"x":"Enjabona el cuerpo de {R} de arriba abajo, sin saltarte nada, mientras {T} le besa bajo el agua."},
+    {"id":"xd2","t":"Contra los azulejos","n":3,"tags":["agua","intimo"],"con":{"R":2,"RT":2},"x":"{R} apoya las manos en los azulejos. {T} y tú le acariciáis a la vez, por delante y por detrás, despacio, hasta que pida más o pida parar."},
+    {"id":"xd3","t":"Sobre una toalla","n":4,"tags":["agua","intimo"],"con":{"R":2,"RT":1},"x":"Arrodíllate sobre una toalla delante de {R} y dale placer con la boca, mientras {T} le besa y le abraza por la espalda."},
+    {"id":"xd4","t":"Todas las manos","n":4,"tags":["agua","intimo"],"con":{"R":2,"T":2,"RT":2},"x":"Meteos {3} bajo el chorro, muy apretados. Durante una canción, todas las manos tienen que estar en el sexo de alguien."},
+    {"id":"xd5","t":"Mirad","n":3,"tags":["agua","solo"],"con":{},"x":"Tócate bajo el agua delante de {R} y de {T}, sin prisa, mientras te miran. Cuando quieras, pide ayuda a quien elijas."},
+    {"id":"xd6","t":"Una canción cada cual","n":4,"tags":["agua","intimo"],"con":{"R":2,"RT":2},"x":"{R} se apoya en la pared. {T} y tú os turnáis para darle placer con la boca, una canción cada cual, y {R} decide cuándo cambiáis."},
+    {"id":"xd7","t":"Hasta que {D} diga","n":4,"tags":["agua","intimo"],"con":{"S1D":2,"S2D":2},"cfg":["ffm","mmf"],"x":"{D} se deja hacer: {S1} y {S2} le dan placer con las manos y con la boca bajo el agua, sin prisa, hasta que {D} diga que salgáis."},
+    {"id":"xd8","t":"Donde acaba la toalla","n":3,"tags":["intimo"],"con":{"R":2},"x":"Seca a {R} con la toalla, y donde acabe la toalla, sigue con la boca. {T} decide por dónde empiezas."},
+    {"id":"xd9","t":"La espalda de {S1} y {S2}","n":4,"tags":["agua","intimo"],"con":{"S1S2":2,"S1D":1,"S2D":1},"cfg":["ffm","mmf"],"x":"{S1} y {S2} se dan placer bajo el agua, mientras {D} les enjabona la espalda y decide cuándo entra."}
+  ],
+  "trio/explicita/alfombra": [
+    {"id":"xa1","t":"En el centro","n":4,"tags":["intimo"],"con":{"R":2,"RT":2},"x":"{R} se tumba boca arriba. {T} y tú le dais placer a la vez, cada cual a su manera, y {R} solo puede decir «más», «ahí» o «no pares»."},
+    {"id":"xa2","t":"Boca con boca","n":4,"tags":["intimo"],"con":{"RT":2},"x":"{R} y {T} se dan placer con la boca a la vez, mientras miras de cerca y decides cuándo es tu turno."},
+    {"id":"xa3","t":"Seis manos","n":4,"tags":["intimo"],"con":{"R":2,"T":2,"RT":2},"x":"Tocaos {3} a la vez, cada mano en el sexo de alguien, y que nadie se quede sin dos manos encima."},
+    {"id":"xa4","t":"El juguete","n":4,"tags":["juguete","intimo","voz"],"con":{"R":2,"RT":1},"x":"Usa el juguete con {R}, como le guste, mientras {T} le besa y le dice al oído lo que ve."},
+    {"id":"xa5","t":"Al borde","n":4,"tags":["borde","intimo"],"con":{"R":2,"RT":2},"x":"Lleva a {R} cerca del orgasmo con las manos, y para. {T} decide si sigues tú o le toca a {T}."},
+    {"id":"xa6","t":"La lección","n":4,"tags":["solo","intimo"],"con":{"R":2,"RT":2},"x":"{R} se toca delante de {T} y de ti, enseñándoos cómo le gusta. Después lo repetís a cuatro manos."},
+    {"id":"xa7","t":"Una boca y un sexo","n":4,"tags":["intimo"],"con":{"S1D":2,"S2D":2},"cfg":["ffm","mmf"],"x":"{D} en el centro. {S1} se ocupa de su boca y {S2} de su sexo. A mitad de la canción, {S1} y {S2} se cambian el sitio."},
+    {"id":"xa8","t":"Lo que pide {R}","n":3,"tags":["voz"],"con":{"R":2,"RT":2},"x":"Pregúntale a {R} qué quiere ahora mismo de {T} y de ti, con todas sus palabras. Hacedlo, si os gusta."},
+    {"id":"xa9","t":"Una boca y la otra","n":4,"tags":["intimo"],"con":{"S1S2":2,"S1D":2,"S2D":2},"cfg":["ffm","mmf"],"x":"{S1} y {S2} se dan placer, y {D} les besa por turnos: una boca, y luego la otra."}
+  ],
+  "trio/explicita/cama": [
+    {"id":"xc1","t":"A tres bandas","n":4,"tags":["intimo"],"con":{"R":2,"RT":2},"x":"{R} entre {T} y tú: una boca para cada cual, y las manos donde {R} las pida."},
+    {"id":"xc2","t":"Con penetración, si queréis","n":4,"tags":["intimo"],"con":{"R":2,"RT":1},"x":"Si a {R} le gusta, con penetración y protección: tú con {R}, mientras {T} le besa y le acaricia. {R} marca el ritmo y dice cuándo cambiar o parar."},
+    {"id":"xc3","t":"Contarlo","n":4,"tags":["intimo","voz"],"con":{"RT":2},"x":"{R} y {T} tienen sexo como más les guste, mientras tú miras de cerca y les cuentas lo que ves. Cuando os lo pidan, entras."},
+    {"id":"xc4","t":"La cadena","n":4,"tags":["intimo"],"con":{"R":2,"T":2,"RT":2},"x":"Daos placer en cadena: tú a {R}, {R} a {T} y {T} a ti, con la boca o con las manos, como prefiera cada cual."},
+    {"id":"xc5","t":"Dos canciones para {R}","n":4,"tags":["intimo"],"con":{"R":2,"RT":2},"x":"Durante dos canciones, todo es para {R}: {T} y tú le dais lo que pida, si os gusta, y {R} no tiene que devolver nada."},
+    {"id":"xc6","t":"Por partida doble","n":4,"tags":["intimo"],"con":{"S1D":2,"S2D":2,"S1S2":1},"cfg":["ffm","mmf"],"x":"{D} se ocupa de {S1} y de {S2} a la vez, con las manos y con la boca, y {S1} y {S2} se besan mientras tanto."},
+    {"id":"xc7","t":"{D} elige","n":4,"tags":["intimo"],"con":{"S1D":2,"S2D":2},"cfg":["ffm","mmf"],"x":"{D} entre {S1} y {S2}: si os gusta, con penetración y protección, con quien {D} elija y al ritmo de quien la recibe. La otra persona besa y acaricia."},
+    {"id":"xc8","t":"Piel con piel","n":4,"tags":[],"con":{"R":1,"T":1,"RT":1},"x":"Abrazaos {3}, piel con piel, y decid por turnos qué ha sido lo mejor de la noche. Puede ser el final, o el principio de otra ronda."}
+  ]
+}

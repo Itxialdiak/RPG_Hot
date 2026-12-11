@@ -21,6 +21,8 @@
 body.encender{--velluto:#311013; --acento:#E8A552; --lacre:#B2441D; --lacre-2:#5E1E0E; --lacre-luz:#dd7d47;}
 body.amb-fantasia{--velluto:#0F211D; --notte:#06100D; --oro:#D6D9BD; --oro-2:#7D866A; --linea:rgba(203,205,178,.28); --pergamena:#EEEAD6; --acento:#9FCBB3; --lacre:#4F3868; --lacre-2:#261833; --lacre-luz:#7b5c98;}
 body.amb-fantasia.encender{--velluto:#15221A; --acento:#E8A552; --lacre:#A9471F; --lacre-2:#4C1B0C; --lacre-luz:#dd7d47;}
+body.amb-cita{--velluto:#2B1420; --notte:#12070D; --oro:#E2B07A; --oro-2:#8E6A45; --linea:rgba(226,176,122,.28); --pergamena:#F6E9DD; --acento:#E79AA6; --lacre:#9E2B45; --lacre-2:#4C1121; --lacre-luz:#cf5a73;}
+body.amb-trio{--velluto:#0F2230; --notte:#06111A; --oro:#E7C27D; --oro-2:#8C7444; --linea:rgba(231,194,125,.28); --pergamena:#F4ECDC; --acento:#7FC4C9; --lacre:#1F6C7A; --lacre-2:#0E3640; --lacre-luz:#3fa2b0;}
 body.amb-cotidiana{--velluto:#2A1C15; --notte:#110B08; --oro:#D8A85E; --oro-2:#8A6A3E; --linea:rgba(216,168,94,.28); --pergamena:#F3E8D6; --acento:#93B6CB; --lacre:#A47A22; --lacre-2:#553C0E; --lacre-luz:#d3a84a;}
 body.amb-cotidiana.encender{--velluto:#2D1912; --acento:#E8A552; --lacre:#B2441D; --lacre-2:#5E1E0E; --lacre-luz:#dd7d47;}
 *,*::before,*::after{box-sizing:border-box}
@@ -67,6 +69,8 @@ a.btn{text-decoration:none;box-sizing:border-box}
 .mini-lacre.f{background:radial-gradient(circle at 35% 30%,#8a6aa8,#4F3868 50%,#261833)}
 .mini-lacre.c{background:radial-gradient(circle at 35% 30%,#d3a84a,#A47A22 50%,#553C0E)}
 .mini-lacre.x{background:radial-gradient(circle at 35% 30%,#c84a63,#8E1430 50%,#45081A)}
+.mini-lacre.ci{background:radial-gradient(circle at 35% 30%,#d9667c,#9E2B45 50%,#4C1121)}
+.mini-lacre.t3{background:radial-gradient(circle at 35% 30%,#4fb0bc,#1F6C7A 50%,#0E3640)}
 .mini-lacre.r{background:radial-gradient(circle at 35% 30%,#8a78bd,#4A3A7A 50%,#231A3D)}
 .mini-lacre svg{width:20px;height:20px}
 .guardada{margin:0 0 1.6rem;padding:1.1rem 1.2rem;border:1px solid var(--oro);border-radius:14px;text-align:left;background:rgba(255,255,255,.04)}
@@ -253,6 +257,15 @@ body.amb-escapada .barra{background:rgba(6,12,22,.92)}
   #imprimible .tarjeta .i-tit{font-size:16pt;font-style:italic}
   #imprimible .tarjeta .i-firma{text-align:right;font-style:italic}
 }
+.qr-caja{display:grid;place-items:center;margin:1rem auto;padding:10px;width:min(80vw,320px);border-radius:14px;background:#fff}
+.qr{display:block;width:100%;height:auto}
+.visor{position:relative;overflow:hidden;margin:.8rem 0;border-radius:14px;background:#000;aspect-ratio:3/4;max-height:56vh}
+.visor video{display:block;width:100%;height:100%;object-fit:cover}
+.visor .marco{position:absolute;inset:16%;border:2px solid rgba(255,255,255,.85);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+#pegar-llave{font-family:ui-monospace,monospace;font-size:.8rem;word-break:break-all}
+.balanza{margin:1.6rem 0 1rem;padding:1rem 1.1rem;border:1px solid var(--linea);border-radius:14px;background:rgba(255,255,255,.03)}
+.balanza h3{margin-top:0}
+.balanza .chips .chip{text-align:left}
 @media (min-width:700px){.page{padding-top:48px}.temp{min-height:13rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -262,6 +275,7 @@ body.amb-escapada .barra{background:rgba(6,12,22,.92)}
 <div id="velo" class="velo" hidden></div>
 <div id="imprimible" aria-hidden="true"></div>
 <noscript><p style="padding:2rem">Este juego necesita JavaScript activado.</p></noscript>
+<script>/*VENDOR_QR*/</script>
 <script>
 'use strict';
 /* =====================================================================
@@ -458,11 +472,25 @@ const MODOS = {
     ],
     invitacion: "un juego de rol erótico para dos: una historia por escenas, con un papel secreto para cada persona y giros que suben la temperatura. Las palabras las pone cada cual, y salir del personaje está permitido siempre. Cada puerta solo se abre si las dos personas quieren.",
     pideFrenos: false
+  },
+  cita: {
+    nombre: "Primera cita",
+    corto: "Para una primera cita, de verdad o jugando a que lo es: preguntas que van subiendo, lo que os gusta a la vez y una puerta que solo se abre con dos llaves.",
+    reglas: [
+      "Se juega por turnos: quien roba una carta la lee en silencio y la hace. Si no le gusta, la cambia, sin explicaciones.",
+      "Cada escena tiene su regla: al principio solo las manos; después, los besos; al final, lo que queráis las dos personas.",
+      "Puede ser vuestra primera cita de verdad o un juego. Si jugáis, cada cual elige quién es esta noche. En los dos casos, cada persona tiene una misión secreta.",
+      "Antes de la tercera puerta, la lista secreta: cada cual marca lo que le gustaría que pasara esta noche, y solo aparece lo que habéis marcado las dos personas. La última escena solo propone eso.",
+      "Con dos móviles, cada cual lleva sus cartas, su misión y su lista en el suyo, y lo que coincide se descubre cruzando un QR. Con uno, se pasa de mano en mano.",
+      "Aquí no se pregunta «¿te apetece?». Se pregunta «¿te gusta?»."
+    ],
+    invitacion: "una primera cita con un juego dentro: preguntas que empiezan suaves y suben, una lista secreta de lo que os gusta a la vez y, entre escena y escena, una puerta que solo se abre si las dos personas quieren. Nada es obligatorio: cualquier carta se cambia sin explicaciones.",
+    pideFrenos: false, reglaCasa: true
   }
 };
 const ORDEN_MODOS = [['prohibicion', 'I', ''], ['encender', 'II', 'b'], ['explicito', 'III', 'x'], ['rol', 'IV', 'r']];
 /* Con prohibiciones, Sin rodeos y Con guion se juegan por turnos; Encender, eligiendo temperatura. */
-function turnos(){ return S.modo === 'prohibicion' || S.modo === 'explicito' || S.modo === 'rol'; }
+function turnos(){ return S.modo === 'prohibicion' || S.modo === 'explicito' || S.modo === 'rol' || S.modo === 'cita'; }
 
 const LLAVE = '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M13 12a8 8 0 1 0 0 16a8 8 0 0 0 0-16Zm0 4.8a3.2 3.2 0 1 1 0 6.4a3.2 3.2 0 0 1 0-6.4Z" fill="currentColor" fill-rule="evenodd"/><path d="M20.5 18.3H36v3.4h-3v5.3h-3.2v-5.3h-2.6v3.8H24v-3.8h-3.5Z" fill="currentColor"/></svg>';
 const LUNA = '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M24 6A14 14 0 1 0 34 30A13 13 0 0 1 24 6Z" fill="currentColor"/></svg>';
@@ -1664,6 +1692,141 @@ cotidiana: {
       ]
     }
   }
+},
+/* ================= LA PRIMERA CITA ================= */
+cita: {
+  nombre: "La primera cita",
+  lugar: "Una mesa pequeña en un bar con poca luz, y después, quién sabe",
+  sello: "C", claseSello: "ci",
+  masc: {una:"papel", unas:"papeles", las:"los papeles", tu:"tu papel", aria:"Papel"},
+  mascaras: [
+    {n:"Quien acaba de volver", quien:"Alguien que acaba de volver de un viaje largo", como:"Cuenta historias, mira con curiosidad y no tiene prisa"},
+    {n:"Quien no suele tener citas", quien:"Alguien que lleva años sin una primera cita", como:"Un poco de nervios, mucha sinceridad y la risa fácil"},
+    {n:"Quien lo tiene todo pensado", quien:"Alguien que ha elegido el bar, la mesa y hasta la canción", como:"Aplomo, detalles y una sorpresa guardada"},
+    {n:"Quien vino por una apuesta", quien:"Alguien a quien convencieron para venir", como:"Escepticismo al principio, y cada vez menos"},
+    {n:"Quien se lo toma con calma", quien:"Alguien que cree que lo mejor llega despacio", como:"Voz baja, preguntas largas y miradas que se quedan"},
+    {n:"Quien sabe lo que quiere", quien:"Alguien que ha venido a por una noche que no se olvide", como:"Va al grano, juega y no da rodeos"}
+  ],
+  nombres: ["Álex","Andrea","Ariel","Dani","Eli","Fran","Gabi","Iker","Isa","Jon","Lara","Leo","Mar","Noa","Paz","Sasha","Uxue"],
+  apellidos: ["Arrieta","Blanco","Castro","Duarte","Esteban","Ferrer","Iriarte","Luna","Medina","Soler"],
+  phNombre: "Un nombre para esta cita",
+  oraculo: {nombre:"La lista secreta", corto:"la lista", boton:"Abrir la lista secreta"},
+  encontrado: {titulo:"la nota de Celestina", boton:"Abrir la nota de Celestina", parrafos:[
+    "A quien lea esto en voz baja:",
+    "No te conozco, pero conozco esta mesa. He visto a mucha gente fingir que no le temblaban las manos. A ti también te tiemblan un poco, y me parece precioso.",
+    "Dile a la persona que tienes delante la verdad: qué pensaste al verla llegar, y qué has pensado después, cuando ha dejado de mirarte un segundo.",
+    "Luego calla, y deja que conteste con la boca. Con palabras o sin ellas."
+  ]},
+  /* La lista secreta: cada persona marca a solas; solo aparece lo que marcan las dos.
+     Las cartas de la última escena con «d» solo salen si su deseo ha coincidido. */
+  deseos: [
+    {id:"besar", x:"Esta noche, besarnos sin mirar el reloj."},
+    {id:"casa", x:"Esta noche, acabar en tu casa o en la mía."},
+    {id:"desnudar", x:"Esta noche, desnudarnos despacio, una prenda cada vez.", tags:["desnudez"]},
+    {id:"masaje", x:"Esta noche, un masaje con aceite, por turnos.", tags:["aceite"]},
+    {id:"ducha", x:"Esta noche, ducharnos a la vez.", tags:["agua"]},
+    {id:"manos", x:"Esta noche, que las manos lleguen hasta el final.", tags:["intimo"]},
+    {id:"oral", x:"Esta noche, sexo oral, al ritmo de quien lo recibe.", tags:["intimo"]},
+    {id:"penetracion", x:"Esta noche, sexo con penetración, con protección.", tags:["intimo"]},
+    {id:"juguete", x:"Esta noche, usar un juguete.", tags:["juguete"]},
+    {id:"venda", x:"Esta noche, que alguien lleve los ojos vendados.", tags:["venda"]},
+    {id:"hablar", x:"Esta noche, decirnos lo que nos gusta mientras pasa.", tags:["voz"]},
+    {id:"dormir", x:"Esta noche, quedarnos a dormir y desayunar sin prisa."},
+    {id:"otra", x:"Que esta no sea la última cita."}
+  ],
+  antes: [
+    "Si es vuestra primera cita de verdad: quedad en un sitio público, y que cada persona tenga cómo volver a casa por su cuenta. Saber que te puedes ir cuando quieras es lo que deja quedarse.",
+    "Si jugáis a que es la primera: cada cual elige a solas quién va a ser esta noche, y llega como si no conociera a la otra persona.",
+    "Con dos móviles: la app en los dos y batería de sobra. Con uno, se pasa de mano en mano cuando haga falta.",
+    "Preservativos y lubricante, si los usáis: mejor llevarlos y no usarlos."
+  ],
+  modos: {
+    cita: {
+      titulo: "La primera cita: una copa, y lo que venga",
+      gancho: "Dos personas, una mesa pequeña y una noche sin planes. Puede ser vuestra primera cita de verdad o podéis jugar a que lo es. Las preguntas empiezan suaves, y no se quedan ahí.",
+      etiquetaRegla: "La regla de la cita",
+      fichas: {nombre:"", una:"", inicial:0, explica:""},
+      premio: "Al final se revela. No hay premio: la gracia es intentarlo.",
+      material: [
+        "Si es una cita de verdad: un sitio público para empezar, y cada cual con su forma de volver",
+        "Dos llaves cualesquiera, o los puños: para las puertas",
+        "Algo de beber, con o sin alcohol, y con medida",
+        "Una servilleta y un boli",
+        "Preservativos y lubricante, si los usáis",
+        "Aceite de masaje, si os gusta la idea",
+        "Música para cada escena",
+        "Para la lista con cartas: 3 rojas y 2 negras de la misma baraja (opcional)"
+      ],
+      secretos: [
+        {t:"La risa", m:"Te han dicho que la risa es el mejor preludio.", o:"Conseguir que tu cita se ría a carcajadas antes de la segunda puerta."},
+        {t:"El roce", m:"Crees en las casualidades que no lo son.", o:"Rozar su mano, su brazo o su rodilla tres veces sin que parezca a propósito, y que te devuelva al menos uno."},
+        {t:"Tu nombre", m:"Hay nombres que suenan distinto dichos al oído.", o:"Decirle su nombre al oído antes de que acabe la segunda escena."},
+        {t:"La historia", m:"Guardas una historia que nunca cuentas en una primera cita.", o:"Contarla esta noche, y conseguir que tu cita te cuente una suya a cambio.", tags:["confesion"]},
+        {t:"La mirada", m:"Te gusta sostener la mirada un segundo más de lo normal.", o:"Aguantarle la mirada en silencio hasta que sea tu cita quien sonría primero."},
+        {t:"El primer beso", m:"Tienes una teoría sobre los primeros besos.", o:"Que el primer beso de la noche lo pida tu cita, sin que lo pidas tú antes."},
+        {t:"La propuesta", m:"Sabes cuándo una noche merece otro sitio.", o:"Ser quien proponga, con palabras claras, que la noche siga en otro sitio."},
+        {t:"El detalle", m:"Te fijas en lo que nadie mira.", o:"Decirle, antes del final, un detalle suyo que te ha encendido esta noche y que no tiene nada que ver con su cuerpo."}
+      ],
+      escenas: [
+        {id:"encuentro", nombre:"El encuentro", corto:"Encuentro", sobre:"Sobre 0: la nota de la mesa", tipo:"guiada", personajes:true, min:15,
+          luz:"La de un bar, o una lámpara baja", musica:"Algo de fondo que deje hablar",
+          lectura:"La lee en voz alta quien llegó primero.",
+          carta:[
+            "Esta noche no hay disfraces, salvo los que elijáis.",
+            "Me llamo Celestina, y llevo siglos sentando a dos personas en la misma mesa. Unas veces se conocen desde hace tiempo y juegan a no conocerse; otras, se han visto hoy por primera vez. Las dos cosas me parecen bien.",
+            "Las reglas son pocas. Las preguntas empiezan suaves y no se quedan ahí. Cualquier carta se cambia sin explicaciones. Y entre escena y escena hay una puerta que solo se abre con dos llaves: si una persona no quiere seguir, la noche termina bonita, y nadie pregunta por qué.",
+            "Si hoy jugáis a ser otras personas, elegid quiénes sois. Si sois quienes sois, mejor todavía: decid vuestro nombre como si fuera la primera vez. Cada cual tiene, además, una misión secreta.",
+            "Al final de la noche sabréis qué deseabais a la vez. Hasta entonces, no lo sabe nadie. Ni yo."
+          ], firma:"— Celestina",
+          regla:"Todavía, solo las manos: se puede rozar, no se puede besar.",
+          pasos:[
+            {t:"El brindis", d:"Brindad por algo que todavía no sabéis de la otra persona."},
+            {t:"Dos verdades y una mentira", d:"Por turnos, cada persona cuenta tres cosas de sí: dos verdades y una mentira. La otra adivina cuál es la mentira."},
+            {t:"La primera impresión", d:"Cada cual dice qué fue lo primero que pensó al ver a la otra persona esta noche. Con detalle, y sin mentir."},
+            {t:"La palma", d:"Una persona pone la mano sobre la mesa, palma arriba. La otra la recorre despacio con un dedo mientras le cuenta qué hace buena una cita. Después, al revés."}
+          ],
+          cerrada:"Terminad la copa con calma y despedíos con una frase que deje ganas de otra cita. Ha sido una buena noche."},
+        {id:"preguntas", nombre:"Las preguntas", corto:"Preguntas", sobre:"Sobre I: la carta de las preguntas", tipo:"mazo", min:20,
+          luz:"La misma, o una vela en la mesa", musica:"Algo de fondo que deje hablar",
+          carta:[
+            "Ya sabéis cómo os llamáis. Ahora quiero saber qué os gusta.",
+            "En esta mesa las preguntas se hacen mirando a los ojos, y se contestan con la verdad o con una buena historia. Quien roba una carta la lee en silencio y la hace; si no le gusta, la cambia. Si una pregunta incomoda, se pasa, sin explicaciones.",
+            "Escuchad bien las respuestas: más tarde os harán falta."
+          ], firma:"— Celestina",
+          regla:"Las manos pueden tocar manos, brazos y rodillas. Los besos esperan.",
+          cerrada:"Pagad, salid a la calle y decidid si os acompañáis a algún sitio o si os despedís en la puerta, con un beso o sin él. Las dos cosas están bien."},
+        {id:"gustos", nombre:"Lo que os gusta", corto:"Gustos", sobre:"Sobre II: la carta de lo que os gusta", tipo:"mazo", min:20, oraculo:true,
+          luz:"Más baja: una vela o la luz de la calle", musica:"Más lenta",
+          carta:[
+            "Ahora ya os conocéis un poco, y eso es peligroso: se empieza a imaginar.",
+            "En esta escena se habla de lo que os gusta de verdad, también en la cama. Las cartas suben de tono, y la regla cambia: ya se puede besar.",
+            "Antes de la puerta, la lista secreta: cada cual marca, sin que la otra persona lo vea, lo que le gustaría que pasara esta noche. Solo aparecerá lo que marquéis las dos personas. Lo demás no lo sabrá nadie, nunca."
+          ], firma:"— Celestina",
+          regla:"Un beso por carta, como mucho. Lo demás, con palabras.",
+          cerrada:"Quedaos con lo que ha dicho la lista y despedíos en la puerta. Lo que habéis descubierto no caduca: puede ser la primera de varias citas."},
+        {id:"camino", nombre:"El camino", corto:"Camino", sobre:"Sobre III: la carta del camino", tipo:"mazo", min:20,
+          luz:"La de la calle, el portal o el ascensor; después, la que elijáis", musica:"La vuestra, o ninguna",
+          lectura:"La lee en voz alta quien no leyó la anterior, ya fuera del bar.",
+          carta:[
+            "Si estáis leyendo esto, la puerta se ha abierto: habéis decidido que la noche siga en otro sitio.",
+            "El camino también cuenta. La calle, el taxi, el portal, el ascensor: cada sitio tiene su beso. Lo que pase en la calle, que pueda verlo cualquiera; lo demás, cuando se cierre la puerta.",
+            "Si es vuestra primera cita de verdad, decidle a alguien de confianza dónde estáis. Una buena noche empieza sabiendo que te puedes ir cuando quieras.",
+            "Al llegar, no corráis. Lo mejor de esta escena es que todavía no ha pasado nada."
+          ], firma:"— Celestina",
+          regla:"En la calle, nada que no pueda ver cualquiera. Dentro, una prenda menos en cada turno, si las dos personas queréis.",
+          cerrada:"Quedaos en el sofá con lo que ya ha pasado, y decidid si os veis otro día. A veces la mejor noche es la que se deja a medias."},
+        {id:"cama", nombre:"La última carta", corto:"Final", sobre:"Sobre IV: la última carta", tipo:"final",
+          luz:"Luz baja, la que os guste", musica:"La vuestra",
+          lectura:"Leedla en voz alta, una frase cada persona.",
+          carta:[
+            "Hasta aquí os he traído yo. Lo que pase ahora es vuestro.",
+            "Esta es la última carta de la noche, y la más directa: lo que queda no se pregunta, se hace. Las cartas que vienen proponen cosas sin rodeos, pero solo las que marcasteis las dos personas en la lista secreta. Lo que no marcasteis no aparecerá.",
+            "Si hay penetración, que sea con protección y al ritmo de quien la recibe. Si no la hay, que nadie la eche de menos: hay mil maneras de que una noche acabe bien.",
+            "Y aquí vale una sola pregunta: «¿te gusta?»."
+          ], firma:"— Celestina"}
+      ]
+    }
+  }
 }
 };
 
@@ -1711,7 +1874,8 @@ const LISTAS_ESCENA = {
   'fantasia/explicito':   {umbral:['arpa'], hogueras:['folk', 'tierra'], mayo:['eter', 'agua'], helechos:['gruta', 'piel'], amanecer:['agua', 'piel']},
   'fantasia/rol':         {umbral:['arpa'], corro:['folk'], lago:['eter', 'agua'], gruta:['gruta', 'eter'], enramada:['agua', 'piel']},
   'cotidiana/explicito':  {rellano:['tarde'], entrada:['soul', 'tarde'], sofa:['penumbra', 'madrugada'], ducha:['agua', 'piel'], dormitorio:['piel', 'soul']},
-  'cotidiana/rol':        {rellano:['tarde'], cocina:['cocina', 'tarde'], salon:['soul', 'madrugada'], apagon:['penumbra', 'madrugada'], dormitorio:['piel', 'soul']}
+  'cotidiana/rol':        {rellano:['tarde'], cocina:['cocina', 'tarde'], salon:['soul', 'madrugada'], apagon:['penumbra', 'madrugada'], dormitorio:['piel', 'soul']},
+  'cita/cita':            {encuentro:['bossa'], preguntas:['bossa', 'tarde'], gustos:['soul', 'penumbra'], camino:['madrugada', 'soul'], cama:['piel', 'soul']}
 };
 const LISTAS_ESCAPADA = {viaje:['camino'], llegada:['tarde', 'bossa'], cena:['bossa', 'tarde'], alcoba:['piel', 'soul']};
 for(const am in LISTAS_ESCENA){
@@ -1724,6 +1888,416 @@ AMBIENTES.escapada = {nombre: ESCAPADA.nombre, lugar: 'Fuera de casa, de verdad'
   mascaras: [], nombres: [], apellidos: [], modos: {},
   oraculo: {nombre: 'El oráculo', corto: 'el oráculo', boton: 'Consultar el oráculo'},
   encontrado: {titulo: '', boton: '', parrafos: []}};
+
+/* ---------- LA TERCERA LLAVE: para tres ----------------------------------
+   Un juego aparte, para tres personas y un solo móvil que va de mano en mano.
+   Al empezar se dice quiénes sois (dos chicas y un chico, dos chicos y una chica,
+   tres chicas, tres chicos u otra combinación) y cada persona marca en secreto
+   hasta dónde quiere llegar con cada una de las otras dos. Cada carta nombra a
+   quién va ({R}, {T}; y en los tríos mixtos {S1}, {S2} y {D}) y solo sale si
+   todas las parejas que toca lo han permitido. Las cartas están en
+   cartas/trio-juguetona.json y cartas/trio-explicita.json.
+------------------------------------------------------------------------ */
+const TRIO_CARTAS = {/*TRIO*/};
+const CONFIG_TRIO = [
+  {id:'ffm', n:'Dos chicas y un chico', g:['f', 'f', 'm'], et:['Una chica', 'La otra chica', 'El chico']},
+  {id:'mmf', n:'Dos chicos y una chica', g:['m', 'm', 'f'], et:['Un chico', 'El otro chico', 'La chica']},
+  {id:'fff', n:'Tres chicas', g:['f', 'f', 'f'], et:['Una', 'Otra', 'La tercera']},
+  {id:'mmm', n:'Tres chicos', g:['m', 'm', 'm'], et:['Uno', 'Otro', 'El tercero']},
+  {id:'neutro', n:'Otra combinación, o preferimos no decirlo', g:['n', 'n', 'n'], et:['Una persona', 'Otra', 'La tercera']}
+];
+const LIMITES_TRIO = [
+  {v:2, n:'Todo, dentro de los NO', c:'todo'},
+  {v:1, n:'Besos y caricias, nada más', c:'besos y caricias'},
+  {v:0, n:'Sin contacto: mirar, sí', c:'sin contacto'}
+];
+const TRIO = {
+  nombre: 'La tercera llave',
+  lugar: 'Una casa junto al mar, en agosto',
+  reglas: [
+    'Un solo móvil que va de mano en mano. Por turnos, cada persona roba una carta y la lee en voz alta: en un trío, todo el mundo tiene que saber qué viene.',
+    'Cada carta dice a quién va. Solo salen las que respetan lo que cada cual ha marcado en secreto con cada una de las otras dos personas, y los NO.',
+    'Si una carta no le gusta a alguien, se cambia, sin explicaciones. Y si alguien dice «Rojo», todo para, para todo el mundo.',
+    'Entre habitación y habitación hay una puerta que se abre con tres llaves. Si falta una, la noche termina bonita y nadie pregunta por qué.',
+    'La regla de la casa: nadie se queda fuera. Si dos se entretienen, la tercera persona decide qué pasa después.',
+    'Aquí no se pregunta «¿te apetece?». Se pregunta «¿te gusta?».'
+  ],
+  material: [
+    'Tres llaves cualesquiera, o los puños: para las puertas',
+    'Fruta fría, hielo y algo dulce: miel o chocolate',
+    'Toallas grandes, una por persona, y un albornoz si hay',
+    'Aceite o crema de masaje',
+    'Una manta para el sofá',
+    'Preservativos (uno nuevo para cada persona y cada vez) y lubricante, si los usáis',
+    'El juguete que tengáis, si no está vetado',
+    'Agua para beber, a mano toda la noche',
+    'Música para cada habitación'
+  ],
+  versiones: {
+    juguetona: {
+      nombre: 'Calentando', corto: 'Se empieza jugando: miradas, manos, agua y aceite. Lo demás, si llega, llega solo.',
+      titulo: 'La tercera llave: calentando',
+      gancho: 'Tres personas, una casa junto al mar y una noche de agosto que no tiene prisa. Aquí se empieza jugando, y cada habitación sube un poco la temperatura.',
+      escenas: [
+        {id:'terraza', nombre:'La terraza', corto:'Terraza', sobre:'Sobre 0: la carta de la casa', tipo:'guiada', min:15,
+          luz:'Luz de farolillos, o una lámpara baja', musica:'Algo suave, con el mar de fondo',
+          lectura:'La lee en voz alta quien llegó el último.',
+          carta:[
+            'Os doy la bienvenida.',
+            'Soy la casa de la cala. Llevo muchos veranos viendo llegar a la gente de dos en dos. Esta noche habéis venido tres, y me parece una idea excelente.',
+            'Tengo tres llaves, una para cada cual. Entre habitación y habitación hay una puerta que solo se abre si están las tres. Si falta una, la noche termina bonita, y nadie pregunta por qué.',
+            'Ya me habéis dicho en secreto hasta dónde queréis llegar con cada cual. Lo guardo y lo respeto, y no se lo voy a contar a nadie.',
+            'Mi única regla es esta: aquí nadie se queda fuera. Si dos se entretienen, la tercera persona decide qué pasa después.'
+          ], firma:'— La casa de la cala',
+          regla:'Todavía nada de besos: miradas, palabras y manos por encima de la ropa.',
+          pasos:[
+            {t:'El brindis', d:'Brindad mirándoos a los ojos, de dos en dos, hasta que todo el mundo haya brindado con todo el mundo.'},
+            {t:'Una cosa de cada cual', d:'Por turnos, cada persona dice algo que le gusta de cada una de las otras dos: una cosa del cuerpo y otra que no lo sea.'},
+            {t:'La historia', d:'Contad cómo os conocisteis, o cómo os gustaría haberlo hecho. Cada cual, su versión.'},
+            {t:'El apretón', d:'Sentaos en corro y daos las manos. Quien empiece aprieta la mano de su derecha, y el apretón da la vuelta, cada vez más despacio, hasta que alguien se ría.'}
+          ],
+          cerrada:'Terminad las copas en la terraza, contaos qué ha sido lo mejor y despedíos con un abrazo de tres. Ha sido una buena noche.'},
+        {id:'cocina', nombre:'La cocina', corto:'Cocina', sobre:'Sobre I: la carta de la cocina', tipo:'mazo', min:20,
+          luz:'La luz de la campana, y la nevera abierta', musica:'Algo alegre, para bailar descalzos',
+          carta:[
+            'En mi cocina siempre hay fruta fría, hielo y algo dulce. Esta noche, además, hay tres bocas.',
+            'Las cartas se leen en voz alta, porque en esta casa todo el mundo tiene que saber qué viene. Cada una dice a quién va. Si no le gusta a alguien, se cambia, y no pasa nada.',
+            'Y si alguien se queda mirando, que mire: también eso es jugar.'
+          ], firma:'— La casa de la cala',
+          regla:'Las manos, por encima de la ropa. Los besos, solo en la cara y en el cuello.',
+          cerrada:'Recoged la cocina entre risas, con la música alta. A veces la mejor noche es la que se queda en la cocina.'},
+        {id:'ducha', nombre:'La ducha de fuera', corto:'Ducha', sobre:'Sobre II: la carta de la ducha', tipo:'mazo', min:20,
+          luz:'La de la luna, o la del baño a medias', musica:'Algo lento, con agua',
+          carta:[
+            'Junto a la puerta tengo una ducha de fuera, de las de quitarse la sal. El agua sale tibia y se oye el mar.',
+            'Si en vuestra casa no hay ducha de fuera, la del baño sirve, o una toalla caliente y una palangana: lo importante es el agua.',
+            'Bañador, ropa interior o nada: lo que se quede puesto es cosa de cada cual.'
+          ], firma:'— La casa de la cala',
+          regla:'Lo que se quede puesto, lo decide quien lo lleva.',
+          cerrada:'Secaos sin prisa, con las toallas más grandes, y salid a la terraza a mirar el mar. La noche puede acabar aquí, mojada y bonita.'},
+        {id:'hamaca', nombre:'La hamaca', corto:'Hamaca', sobre:'Sobre III: la carta de la hamaca', tipo:'mazo', min:20,
+          luz:'Velas, lejos de las telas', musica:'Lenta y cálida',
+          carta:[
+            'En el porche tengo una hamaca donde caben tres, si nadie se mueve mucho. Hay aceite, velas y una manta por si refresca.',
+            'Esta es la habitación de las manos: aquí se aprende cómo le gusta a cada cual. En cada carta, alguien está en el centro y no tiene que hacer nada más que sentir.',
+            'Cuando se apaguen las velas, subid. Si queréis.'
+          ], firma:'— La casa de la cala',
+          regla:'Una persona en el centro en cada carta: las otras dos le cuidan.',
+          cerrada:'Quedaos bajo la manta, con lo que ya ha pasado, y dejad que la noche se apague despacio.'},
+        {id:'cama', nombre:'La cama grande', corto:'Cama', sobre:'Sobre IV: la última carta', tipo:'final',
+          luz:'Luz baja y la ventana abierta', musica:'La vuestra',
+          lectura:'Leedla en voz alta, una frase cada persona.',
+          carta:[
+            'Arriba está la cama más grande de la casa y una ventana abierta al mar. Es la última puerta.',
+            'Lo que habéis marcado sigue valiendo hasta el amanecer. Las cartas que quedan proponen, nada más, y lo que pase ahora ya no es un juego.',
+            'Y aquí vale una sola pregunta: «¿te gusta?».'
+          ], firma:'— La casa de la cala'}
+      ]
+    },
+    explicita: {
+      nombre: 'Sin rodeos', corto: 'Las cartas dicen las cosas por su nombre, también quién con quién, y la temperatura sube habitación a habitación.',
+      titulo: 'La tercera llave: sin rodeos',
+      gancho: 'Tres personas, una casa junto al mar y una noche de agosto en la que nadie ha venido a disimular. Las cartas dicen las cosas por su nombre, y en esta casa nadie se queda fuera.',
+      escenas: [
+        {id:'terraza', nombre:'La terraza', corto:'Terraza', sobre:'Sobre 0: la carta de la casa', tipo:'guiada', min:15,
+          luz:'Luz de farolillos, o una lámpara baja', musica:'Algo suave, con el mar de fondo',
+          lectura:'La lee en voz alta quien llegó el último.',
+          carta:[
+            'Soy la casa de la cala, y esta noche no os voy a hacer perder el tiempo.',
+            'Habéis venido tres y sabéis a qué. Las cartas lo dicen sin rodeos: bocas, manos, sexo, y quién con quién, siempre dentro de lo que cada cual ha marcado en secreto. Lo que alguien no marcó no aparecerá, y no hace falta explicar por qué.',
+            'La ropa que cae en esta casa no vuelve a ponerse. Las puertas se abren con tres llaves. Y mi regla es una: nadie se queda fuera.',
+            'Antes de empezar: protección, lubricante y agua a mano. Si alguien dice «Rojo», todo para, para todo el mundo.'
+          ], firma:'— La casa de la cala',
+          regla:'Todavía nada de manos: miradas, palabras y una prenda menos cada cual.',
+          pasos:[
+            {t:'La prenda', d:'Cada persona se quita una prenda delante de las otras dos, despacio. No vuelve a ponérsela esta noche.'},
+            {t:'Lo que vengo a buscar', d:'Por turnos, cada cual dice en voz alta y sin eufemismos qué viene a buscar esta noche, y con quién.'},
+            {t:'Los acuerdos', d:'Decid en voz alta lo que hace falta para estar a gusto: la protección, qué queda fuera esta noche y cómo se pide una pausa. Hablarlo también enciende.'},
+            {t:'El brindis', d:'Brindad con los brazos cruzados y bebed a la vez. Si queréis, el primer beso de la noche lo da quien ha propuesto el brindis.'}
+          ],
+          cerrada:'Vestíos sin prisa, terminad la copa en la terraza y contaos qué os ha encendido más. También eso es una buena noche.'},
+        {id:'salon', nombre:'El salón', corto:'Salón', sobre:'Sobre I: la carta del salón', tipo:'mazo', min:20,
+          luz:'Una lámpara baja y las cortinas corridas', musica:'Lenta, con bajo',
+          carta:[
+            'El salón tiene un sofá ancho, una alfombra y unas cortinas que nadie había corrido nunca. Corredlas.',
+            'Aquí empieza lo de verdad. Cada carta se lee en voz alta y dice a quién va; se hace si a quien la recibe le gusta, y se cambia si no, sin explicaciones.',
+            'Lo que se quita en esta habitación, no vuelve.'
+          ], firma:'— La casa de la cala',
+          regla:'Lo que se quita, no vuelve. En cada turno, una prenda menos para alguien.',
+          cerrada:'Quedaos en el sofá, con lo que ya ha pasado, y contaos qué queríais que pasara después. Otra noche habrá más salón.'},
+        {id:'ducha', nombre:'La ducha', corto:'Ducha', sobre:'Sobre II: la carta de la ducha', tipo:'mazo', min:20,
+          luz:'La de la luna, o la del baño a medias', musica:'Algo lento, con agua',
+          carta:[
+            'La ducha de fuera tiene sitio para tres si nadie se aparta. El agua está tibia y la luna, encima.',
+            'Si en vuestra casa no hay ducha de fuera, la del baño sirve. Con una toalla en el suelo, que nadie se resbale.',
+            'Aquí se lava todo, y se lava despacio.'
+          ], firma:'— La casa de la cala',
+          regla:'Aquí no hay ropa. Lo que no quepa en la ducha, se hace en la toalla.',
+          cerrada:'Secaos con las toallas más grandes y salid a la terraza a mirar el mar. Lo mojado también cuenta.'},
+        {id:'alfombra', nombre:'La alfombra', corto:'Alfombra', sobre:'Sobre III: la carta de la alfombra', tipo:'mazo', min:20,
+          luz:'Velas, lejos de las telas', musica:'Lenta y cálida',
+          carta:[
+            'Delante de la chimenea apagada hay una alfombra grande y gruesa, y cojines de sobra.',
+            'En esta habitación cada carta pone a alguien en el centro, y las otras dos personas se ocupan de su placer. Quien está en el centro no tiene que hacer nada más que recibir.',
+            'Y recordad mi regla: nadie se queda fuera.'
+          ], firma:'— La casa de la cala',
+          regla:'En cada carta, alguien está en el centro y no tiene que hacer nada más que recibir.',
+          cerrada:'Quedaos en la alfombra, piel con piel, y dejad que la noche se apague despacio. Lo que ha pasado ya es vuestro.'},
+        {id:'cama', nombre:'La cama grande', corto:'Cama', sobre:'Sobre IV: la última carta', tipo:'final',
+          luz:'Luz baja y la ventana abierta', musica:'La vuestra',
+          lectura:'Leedla en voz alta, una frase cada persona.',
+          carta:[
+            'Arriba está la cama más grande de la casa, y una ventana abierta al mar. Es la última puerta.',
+            'Las cartas que quedan proponen sin rodeos, también la penetración: siempre con protección, al ritmo de quien la recibe y solo entre quien lo haya marcado.',
+            'Lo que habéis marcado sigue valiendo hasta el amanecer, y una sola pregunta: «¿te gusta?».'
+          ], firma:'— La casa de la cala'}
+      ]
+    }
+  }
+};
+const LISTAS_TRIO = {
+  juguetona: {terraza:['bossa'], cocina:['cocina', 'bossa'], ducha:['agua', 'soul'], hamaca:['penumbra', 'soul'], cama:['piel', 'soul']},
+  explicita: {terraza:['bossa'], salon:['soul', 'madrugada'], ducha:['agua', 'piel'], alfombra:['penumbra', 'piel'], cama:['piel', 'soul']}
+};
+for(const v in TRIO.versiones) TRIO.versiones[v].escenas.forEach(e => { e.lista = LISTAS_TRIO[v][e.id]; e.cartas = TRIO_CARTAS['trio/' + v + '/' + e.id] || []; });
+MODOS.trio = {nombre: 'Entre tres', corto: 'Para tres personas y un solo móvil: dos versiones, calentando o sin rodeos, y cada cual decide en secreto hasta dónde con cada una de las otras dos.', reglas: TRIO.reglas, invitacion: '', pideFrenos: false};
+AMBIENTES.trio = {nombre: TRIO.nombre, lugar: TRIO.lugar, sello: '3', claseSello: 't3', oraculo: {nombre: '', corto: '', boton: ''},
+  modos: {trio: {titulo: TRIO.nombre, gancho: TRIO.versiones.juguetona.gancho, material: TRIO.material, escenas: [], fichas: {nombre: ''}, secretos: [], etiquetaRegla: 'La regla'}}};
+
+function nuevoTrio(){
+  return {paso:'prep', ver:'juguetona', cfg:null, n:['', '', ''], quien:0, ver2:false, marcas:[{}, {}, {}], pares:null,
+    esc:0, fase:'carta', abierto:false, t0:null, turno:0, usadas:{}, carta:null, revelada:false, err:''};
+}
+function TR(){ return S.tr; }
+function verTrio(){ return TRIO.versiones[S.tr.ver]; }
+function escTrio(){ return verTrio().escenas[S.tr.esc]; }
+function cfgTrio(){ return CONFIG_TRIO.find(c => c.id === S.tr.cfg) || CONFIG_TRIO[4]; }
+function nomT(i){ return (S.tr.n[i] || '').trim() || ['Primera persona', 'Segunda persona', 'Tercera persona'][i]; }
+function claveP(a, b){ return a < b ? a + '' + b : b + '' + a; }
+function nivelPar(a, b){ return S.tr.pares ? S.tr.pares[claveP(a, b)] : 0; }
+/* en los tríos mixtos: las dos personas del mismo sexo ({S1}, {S2}) y la otra ({D}) */
+function papelesTrio(){
+  const g = cfgTrio().g;
+  if(!['ffm', 'mmf'].includes(S.tr.cfg)) return null;
+  const d = [0, 1, 2].find(i => g.filter(x => x === g[i]).length === 1);
+  const s = [0, 1, 2].filter(i => i !== d);
+  return {S1:s[0], S2:s[1], D:d};
+}
+function grupoTrio(may){
+  const c = S.tr.cfg, t = c === 'fff' ? 'las tres' : (c === 'neutro' || !c ? 'las tres personas' : 'los tres');
+  return may ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+}
+function parDe(par, q){
+  return {R:[q.yo, q.R], T:[q.yo, q.T], RT:[q.R, q.T], S1D:[q.S1, q.D], S2D:[q.S2, q.D], S1S2:[q.S1, q.S2]}[par] || [null, null];
+}
+/* ¿puede salirle esta carta a quien roba? Devuelve a quién va, o null */
+function asignarTrio(c, yo){
+  if(c.cfg && !c.cfg.includes(S.tr.cfg)) return null;
+  if(!okVetos(c)) return null;
+  const pp = papelesTrio(), otros = [0, 1, 2].filter(i => i !== yo);
+  const opciones = Math.random() < .5 ? [[otros[0], otros[1]], [otros[1], otros[0]]] : [[otros[1], otros[0]], [otros[0], otros[1]]];
+  for(const [R, T] of opciones){
+    const q = {yo:yo, R:R, T:T, S1:pp ? pp.S1 : null, S2:pp ? pp.S2 : null, D:pp ? pp.D : null};
+    const vale = Object.keys(c.con || {}).every(par => { const [a, b] = parDe(par, q); return a != null && b != null && a !== b && nivelPar(a, b) >= c.con[par]; });
+    if(vale) return {R:R, T:T};
+  }
+  return null;
+}
+function libresTrio(yo){ return (escTrio().cartas || []).filter(c => !S.tr.usadas[c.id] && asignarTrio(c, yo)); }
+function robarTrio(){
+  const t = S.tr, l = libresTrio(t.turno);
+  if(!l.length){ t.carta = null; t.vacio = true; return; }
+  const c = azar(l), a = asignarTrio(c, t.turno);
+  t.usadas[c.id] = true; t.carta = {id:c.id, R:a.R, T:a.T}; t.revelada = false; t.vacio = false;
+}
+function textoTrio(s, cartaT){
+  const pp = papelesTrio() || {}, n = i => i == null ? '' : nomT(i);
+  return String(s).replace(/\{R\}/g, n(cartaT && cartaT.R)).replace(/\{T\}/g, n(cartaT && cartaT.T))
+    .replace(/\{S1\}/g, n(pp.S1)).replace(/\{S2\}/g, n(pp.S2)).replace(/\{D\}/g, n(pp.D))
+    .replace(/(^|[.!?»]\s+)\{3\}/g, (m, p) => p + grupoTrio(true)).replace(/\{3\}/g, grupoTrio(false));
+}
+function cartaTrio(id){ return (escTrio().cartas || []).find(c => c.id === id); }
+function empezarTrio(){
+  const t = S.tr;
+  t.esc = 0; t.fase = 'carta'; t.abierto = false; t.t0 = null; t.usadas = {}; t.carta = null; t.revelada = false; t.vacio = false;
+  t.turno = Math.floor(Math.random() * 3);
+  S.esc = 0; S.t0 = null;
+  pedirWake(); ir('escena');
+}
+function siguienteTrio(){
+  const t = S.tr;
+  t.esc++; S.esc = t.esc; t.fase = 'carta'; t.abierto = false; t.carta = null; t.revelada = false; t.vacio = false; t.t0 = null; S.t0 = null;
+  ir('escena');
+}
+
+/* ---------- pantallas del trío ---------- */
+function vTrioPrep(){
+  const t = S.tr, V = TRIO.versiones;
+  return '<main class="page"><h2 data-foco tabindex="-1">' + h(TRIO.nombre) + '</h2><p class="lugar-g">' + h(TRIO.lugar) + '.</p>' +
+    '<p class="sub">Para tres personas y un solo móvil, que va de mano en mano.</p>' +
+    '<h3>Elegid la versión</h3>' +
+    Object.keys(V).map(k => '<button class="invit" data-a="t-ver" data-v="' + k + '"' + (t.ver === k ? ' aria-pressed="true"' : '') + '><span class="mini-lacre t3" aria-hidden="true">' + (k === 'juguetona' ? 'I' : 'II') + '</span><b>' + h(V[k].nombre) + (t.ver === k ? ' ✓' : '') + '</b><span class="txt">' + h(V[k].corto) + '</span></button>').join('') +
+    '<p class="gancho">' + h(verTrio().gancho) + '</p>' +
+    '<details class="plegable"><summary>Cómo se juega</summary><ul class="reglas">' + TRIO.reglas.map(r => '<li>' + h(r) + '</li>').join('') + '</ul></details>' +
+    '<h3>Las habitaciones</h3><ol class="escenas">' + verTrio().escenas.map(e => '<li>' + h(e.corto) + '<span class="sub">' + h(e.luz) + '. ' + h(e.musica) + (e.min ? ', unos ' + e.min + ' minutos.' : '.') + '</span></li>').join('') + '</ol>' +
+    '<h3>Lo que hace falta</h3><ul class="reglas">' + TRIO.material.map(x => '<li>' + h(x) + '</li>').join('') + '</ul>' +
+    '<button class="btn prim" data-a="t-paso" data-p="quienes">Seguir</button>' +
+    '<button class="btn fant" data-a="volver-modo">Cambiar de juego</button></main>';
+}
+function vTrioQuienes(){
+  const t = S.tr, c = t.cfg ? cfgTrio() : null;
+  return '<main class="page"><h2 data-foco tabindex="-1">¿Quiénes sois?</h2>' +
+    '<p class="sub">Sirve para que las cartas os nombren bien, y para las que dependen de quién es quién.</p>' +
+    '<div class="chips" role="group" aria-label="Quiénes sois">' + CONFIG_TRIO.map(o => '<button class="chip marca" aria-pressed="' + (t.cfg === o.id) + '" data-a="t-cfg" data-c="' + o.id + '">' + h(o.n) + '</button>').join('') + '</div>' +
+    (c ? [0, 1, 2].map(i => '<label class="campo">' + h(c.et[i]) + '<input type="text" data-campo="tr.n.' + i + '" value="' + h(t.n[i]) + '" autocomplete="off" maxlength="24"></label>').join('') : '') +
+    (c && papelesTrio() ? '<p class="regla"><b>En un trío con ' + (t.cfg === 'ffm' ? 'dos chicas' : 'dos chicos') + ',</b> lo que pasa entre esas dos personas es lo primero que conviene hablar. Lo vais a marcar en secreto, y la casa lo respetará.</p>' : '') +
+    (t.err ? '<p class="aviso" role="alert">' + h(t.err) + '</p>' : '') +
+    '<button class="btn prim" data-a="t-quienes-ok">Seguir</button></main>';
+}
+function vTrioNoes(){
+  const usados = new Set();
+  Object.keys(TRIO_CARTAS).filter(k => k.startsWith('trio/' + S.tr.ver + '/')).forEach(k => TRIO_CARTAS[k].forEach(c => (c.tags || []).forEach(x => usados.add(x))));
+  const tags = ETIQUETAS.filter(x => !x.escapada && (!x.raro || usados.has(x.id)));
+  return '<main class="page"><h2 data-foco tabindex="-1">Los NO</h2>' +
+    '<p>Leed la lista entre las tres personas. Basta con que alguien marque algo: un NO no se explica ni se discute, y vale hasta el amanecer.</p>' +
+    '<div class="chips" role="group" aria-label="Lo que queda fuera">' + tags.map(x => '<button class="chip' + (S.vetos.includes(x.id) ? ' on' : '') + '" aria-pressed="' + S.vetos.includes(x.id) + '" data-a="veto" data-t="' + x.id + '">' + h(x.n) + '</button>').join('') + '</div>' +
+    '<details class="plegable"><summary>Qué significa cada una</summary><dl class="senales">' + tags.map(x => '<dt>' + h(x.n) + '</dt><dd>' + h(x.d) + '</dd>').join('') + '</dl></details>' +
+    '<p class="nota">Fijo en todas las partidas: nada de fotos ni vídeo.</p>' +
+    '<button class="btn prim" data-a="t-paso" data-p="limites">Seguir</button></main>';
+}
+function vTrioLimites(){
+  const t = S.tr, i = t.quien, otros = [0, 1, 2].filter(j => j !== i);
+  if(!t.ver2) return '<main class="page"><div class="cortina"><div><h2 data-foco tabindex="-1">Ahora solo mira ' + h(nomT(i)) + '</h2><p class="sub">' + h(nomT(otros[0])) + ' y ' + h(nomT(otros[1])) + ', apartad la vista un momento. Vas a marcar, en secreto, hasta dónde quieres llegar con cada cual.</p><button class="btn prim" data-a="t-lim-ver">Soy ' + h(nomT(i)) + ': mostrar</button></div></div></main>';
+  return '<main class="page"><h2 data-foco tabindex="-1">' + h(nomT(i)) + ', hasta dónde con cada cual</h2>' +
+    '<p class="sub">Nadie verá lo que marcas. Entre cada par vale lo más prudente de lo que marquéis las dos personas.</p>' +
+    otros.map(j => '<h3>Con ' + h(nomT(j)) + '</h3>' + LIMITES_TRIO.map(l => '<label class="opc"><input type="radio" name="lim' + j + '" value="' + l.v + '" data-campo="tr.lim.' + j + '"' + (t.marcas[i][j] === l.v ? ' checked' : '') + '><span>' + h(l.n) + '</span></label>').join('')).join('') +
+    (t.err ? '<p class="aviso" role="alert">' + h(t.err) + '</p>' : '') +
+    '<button class="btn prim" data-a="t-lim-ok">Listo: ocultar</button></main>';
+}
+function vTrioResumen(){
+  const pares = [[0, 1], [0, 2], [1, 2]];
+  return '<main class="page"><h2 data-foco tabindex="-1">Así queda entre cada par</h2>' +
+    '<p class="sub">Es lo más prudente de lo que marcó cada cual. Nadie sabe quién marcó qué, y vale también fuera de las cartas.</p>' +
+    '<ul class="deseos">' + pares.map(([a, b]) => '<li><b>' + h(nomT(a)) + ' y ' + h(nomT(b)) + ':</b> ' + h(LIMITES_TRIO.find(l => l.v === nivelPar(a, b)).c) + '</li>').join('') + '</ul>' +
+    '<h3>Antes de llamar a la puerta</h3><p>Una llave para cada persona, o los puños. Entre habitación y habitación, cada cual saca el puño con la llave si quiere seguir, o vacío si no; a la de tres, abrís las manos. Con tres llaves se sigue.</p>' +
+    vEligeMusica() +
+    '<p class="nota" style="margin-top:1rem">La pantalla intentará no apagarse mientras jugáis. Si la app se cierra, la partida sigue donde estaba.</p>' +
+    '<button class="btn prim" data-a="t-empezar">Empezar la noche</button>' +
+    '<button class="btn fant" data-a="t-paso" data-p="limites-otra">Volver a marcar los límites</button></main>';
+}
+function vTrio(){
+  const t = S.tr, e = escTrio();
+  const cab = '<header class="cab"><p class="sala" data-foco tabindex="-1">' + h(e.nombre) + '</p><p class="ambiente">' + h(e.luz) + (musicaDisponible() && e.lista ? '' : '. ' + h(e.musica)) + (e.min ? ', unos ' + e.min + ' minutos.' : '.') + '</p>' +
+    (S.t0 ? '<p class="reloj" data-reloj>' + h(textoReloj()) + '</p>' : '') + '</header>' + vMusica();
+  const regla = e.regla ? '<p class="regla"><b>La regla:</b> ' + h(e.regla) + '</p>' : '';
+  if(t.fase === 'carta'){
+    if(!t.abierto) return '<main class="page"><div class="sobre"><p class="sobre-tit" data-foco tabindex="-1">' + h(e.sobre) + '</p><button class="lacre" data-a="t-romper" aria-label="Romper el lacre y abrir la carta">' + sello('trio') + '</button><p class="sobre-nota">' + h(e.lectura || 'La lee en voz alta quien no leyó la anterior.') + '</p></div><p class="nota centro" style="margin-top:1rem">Toca el lacre para abrir la carta.</p></main>';
+    return '<main class="page"><article class="pergamino aparece" data-foco tabindex="-1">' + e.carta.map(p => '<p>' + h(p) + '</p>').join('') + (e.firma ? '<p class="firma">' + h(e.firma) + '</p>' : '') + '</article>' +
+      '<button class="btn prim" data-a="t-carta-ok">' + (e.tipo === 'final' ? 'Seguir' : 'Entrar') + '</button></main>';
+  }
+  if(t.fase === 'pasos'){
+    return '<main class="page">' + cab + regla + '<ol class="pasos">' + e.pasos.map(p => '<li><b>' + h(p.t) + '.</b> ' + h(p.d) + '</li>').join('') + '</ol>' +
+      '<p class="sub">Cuando acabe la música, id a la Puerta.</p><button class="btn prim" data-a="t-puerta">Ir a la Puerta</button></main>';
+  }
+  if(t.fase === 'puerta'){
+    const ult = verTrio().escenas[t.esc + 1] && verTrio().escenas[t.esc + 1].tipo === 'final';
+    return '<main class="page">' + cab + '<h2>' + (ult ? 'La última puerta' : 'La Puerta') + '</h2>' +
+      '<p>Cada persona esconde su llave a la espalda: con la llave si quiere seguir, con el puño vacío si no. A la de tres, abrid las manos a la vez.</p><p class="sub">Nadie pregunta por qué.</p>' +
+      '<button class="btn prim" data-a="t-abrir">Tres llaves: abrir la puerta</button><button class="btn" data-a="t-cerrada">Falta una llave</button><button class="btn fant" data-a="t-volver">Volver a la habitación</button></main>';
+  }
+  if(t.fase === 'cerrada'){
+    return '<main class="page"><h2 data-foco tabindex="-1">La puerta sigue cerrada</h2><div class="pergamino"><p style="margin:0">' + h(e.cerrada) + '</p></div>' +
+      '<p class="sub" style="margin-top:1.2rem">No es un fracaso: es la noche que os apetecía.</p>' +
+      '<button class="btn prim" data-a="terminar">Terminar la noche así</button><button class="btn" data-a="t-volver">Seguir un poco más aquí</button></main>';
+  }
+  if(t.fase === 'final'){
+    return '<main class="page"><h2 data-foco tabindex="-1">Antes de que la casa se retire</h2>' +
+      '<p>Lo que marcasteis entre cada par sigue valiendo, igual que los NO. Si queréis, quedan cartas para la cama grande: se roban por turnos, como siempre.</p>' +
+      ((e.cartas || []).length ? '<button class="btn" data-a="t-mazo-final">Seguir con cartas</button>' : '') +
+      '<p class="cierre">Una sola pregunta, hasta el amanecer: «¿te gusta?».</p><button class="btn prim" data-a="fin">Terminar el juego</button></main>';
+  }
+  // el juego por turnos
+  const final = e.tipo === 'final', quien = nomT(t.turno);
+  let cuerpo;
+  if(!t.carta){
+    const nadie = [0, 1, 2].every(i => !libresTrio(i).length);
+    if(nadie) cuerpo = '<div class="vacio"><p>No quedan cartas en esta habitación.</p><p class="sub">Seguid sin cartas hasta que acabe la música, o id a la Puerta.</p></div>';
+    else if(t.vacio) cuerpo = '<div class="vacio"><p>Para ' + h(quien) + ' no queda ninguna carta aquí.</p><p class="sub">Con lo que habéis marcado, las que quedan son para otras personas.</p></div><button class="btn prim" data-a="t-pasar">Pasar el turno</button>';
+    else cuerpo = '<div class="turno"><p class="quien">Turno de ' + h(quien) + '</p><p class="sub">Roba una carta y léela en voz alta: dice a quién va.</p></div><button class="btn prim" data-a="t-robar">Robar carta</button>';
+  } else if(!t.revelada){
+    cuerpo = '<button class="dorso" data-a="t-girar"><span class="medallon" aria-hidden="true">' + sello('trio') + '</span><span class="dorso-tit">Para ' + h(quien) + '</span><span class="dorso-nota">Tócala y léela en voz alta.</span></button>';
+  } else {
+    const c = cartaTrio(t.carta.id), tags = (c.tags || []).map(x => ETQ[x] && ETQ[x].n).filter(Boolean);
+    cuerpo = '<article class="carta girar"><p class="pips">' + '●'.repeat(c.n || 1) + '</p><p class="para">Para ' + h(quien) + '</p><h3>' + h(textoTrio(c.t, t.carta)) + '</h3><p class="texto">' + h(textoTrio(c.x, t.carta)) + '</p>' +
+      (tags.length ? '<p class="tags">' + tags.map(x => '<span>' + h(x) + '</span>').join('') + '</p>' : '') + '</article>' +
+      '<div class="fila"><button class="btn" data-a="t-cambiar">Cambiar carta</button><button class="btn prim" data-a="t-hecho">Hecho</button></div>';
+  }
+  const cola = final ? '<button class="btn fant" data-a="t-dejar">Dejar las cartas</button>'
+    : '<div class="salida"><button class="btn" data-a="t-puerta">Ir a la Puerta</button><p class="nota centro">Cuando acabe la música, id a la Puerta.</p></div>';
+  return '<main class="page">' + cab + (final ? '' : regla) + cuerpo + cola + '</main>';
+}
+function accionTrio(a, d){
+  const t = S.tr;
+  switch(a){
+    case 't-ver': t.ver = d.v === 'explicita' ? 'explicita' : 'juguetona'; render(); return true;
+    case 't-paso':
+      if(d.p === 'limites' || d.p === 'limites-otra'){ t.quien = 0; t.ver2 = false; t.marcas = [{}, {}, {}]; t.pares = null; t.err = ''; t.paso = 'limites'; }
+      else t.paso = d.p;
+      ir('trio'); return true;
+    case 't-cfg': t.cfg = d.c; t.err = ''; render(); return true;
+    case 't-quienes-ok':
+      if(!t.cfg){ t.err = 'Elegid quiénes sois: también vale «otra combinación».'; render(); return true; }
+      if(t.n.some(x => !x.trim())){ t.err = 'Escribid los tres nombres; pueden ser apodos.'; render(); return true; }
+      if(new Set(t.n.map(x => x.trim().toLowerCase())).size < 3){ t.err = 'Tres nombres distintos, para que las cartas sepan a quién van.'; render(); return true; }
+      t.err = ''; t.paso = 'noes'; ir('trio'); return true;
+    case 't-lim-ver': t.ver2 = true; render(); return true;
+    case 't-lim-ok': {
+      const otros = [0, 1, 2].filter(j => j !== t.quien);
+      if(otros.some(j => t.marcas[t.quien][j] == null)){ t.err = 'Marca una opción con cada persona.'; render(); return true; }
+      t.err = '';
+      if(t.quien < 2){ t.quien++; t.ver2 = false; ir('trio'); return true; }
+      t.pares = {};
+      [[0, 1], [0, 2], [1, 2]].forEach(([x, y]) => { t.pares[claveP(x, y)] = Math.min(t.marcas[x][y], t.marcas[y][x]); });
+      t.marcas = [{}, {}, {}];   // lo que marcó cada cual no se guarda: solo el resultado
+      t.paso = 'resumen'; ir('trio'); return true;
+    }
+    case 't-empezar': empezarTrio(); return true;
+    case 't-romper': {
+      const el = document.querySelector('.lacre');
+      if(el) el.classList.add('roto');
+      const quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(() => { t.abierto = true; S._arriba = true; render(); }, quieto ? 0 : 430);
+      return true;
+    }
+    case 't-carta-ok': {
+      const e = escTrio(); t.abierto = false;
+      if(e.tipo === 'guiada'){ t.fase = 'pasos'; S.t0 = Date.now(); }
+      else if(e.tipo === 'mazo'){ t.fase = 'juego'; S.t0 = Date.now(); t.carta = null; t.vacio = false; }
+      else { t.fase = 'final'; S.t0 = null; }
+      ir('escena'); return true;
+    }
+    case 't-robar': robarTrio(); ir('escena'); return true;
+    case 't-girar': t.revelada = true; render(); return true;
+    case 't-cambiar': robarTrio(); if(t.carta) t.revelada = true; render(); return true;
+    case 't-hecho': case 't-pasar': t.turno = (t.turno + 1) % 3; t.carta = null; t.revelada = false; t.vacio = false; ir('escena'); return true;
+    case 't-puerta': t.fase = 'puerta'; t.carta = null; ir('escena'); return true;
+    case 't-abrir': siguienteTrio(); return true;
+    case 't-cerrada': t.fase = 'cerrada'; ir('escena'); return true;
+    case 't-volver': t.fase = escTrio().tipo === 'guiada' ? 'pasos' : 'juego'; ir('escena'); return true;
+    case 't-mazo-final': t.fase = 'juego'; t.carta = null; t.vacio = false; ir('escena'); return true;
+    case 't-dejar': t.fase = 'final'; t.carta = null; ir('escena'); return true;
+  }
+  return false;
+}
+function vPantallaTrio(){
+  const p = S.tr.paso;
+  if(p === 'quienes') return vTrioQuienes();
+  if(p === 'noes') return vTrioNoes();
+  if(p === 'limites') return vTrioLimites();
+  if(p === 'resumen') return vTrioResumen();
+  return vTrioPrep();
+}
+
 const SENALES_ESC = [
   ["«Ámbar»", "Más despacio o menos intensidad. Se ajusta y se sigue."],
   ["«Rojo»", "Se para todo, sin reproches, y las propuestas se pausan. También está el botón Rojo, abajo."],
@@ -1797,7 +2371,7 @@ function nuevo(){
     turno:0, ciclo:0, inicio:0, carta:null, revelada:false, agotado:false, sinCartas:null, ultimaAce:false,
     or:{paso:'intro', propios:['',''], lista:[], marcas:[{},{}], i:0, coinc:[], hecho:false},
     finRevelado:false, alcobaMazo:false, finalSuave:false, confSalir:false, confBorrar:false,
-    est:null, alo:null, conduce:0, eg:null};
+    est:null, alo:null, conduce:0, eg:null, dos:null, dosModo:'uno', dosYo:0, unido:false, citaReal:true};
 }
 
 /* guardado: solo la noche preparada */
@@ -1826,8 +2400,8 @@ document.addEventListener('visibilitychange', () => { if(document.visibilityStat
 window.addEventListener('pagehide', () => guardarPartidaYa());
 function guardarPartidaYa(){
   if(!PANT_PARTIDA.includes(S.pant) || !S.modo || !S.amb) return;
-  const c = {}, o = S.or, aMedias = ['c0', 'm0', 'c1', 'm1', 'cartas'].includes(o.paso);
-  ['pant','modo','amb','est','alo','conduce','eg','p','vetos','checks','inv','creada','esc','fase','abierto','t0','usadas','turno','ciclo','inicio','carta','agotado','sinCartas','ultimaAce','finRevelado','alcobaMazo','finalSuave','papel'].forEach(k => { c[k] = S[k]; });
+  const c = {}, o = S.or, aMedias = ['c0', 'm0', 'c1', 'm1', 'cartas', 'cruce'].includes(o.paso);
+  ['pant','modo','amb','est','alo','conduce','eg','p','vetos','checks','inv','creada','esc','fase','abierto','t0','usadas','turno','ciclo','inicio','carta','agotado','sinCartas','ultimaAce','finRevelado','alcobaMazo','finalSuave','papel','dos','unido','dosModo','dosYo','citaReal','tr'].forEach(k => { c[k] = S[k]; });
   c.or = {paso: aMedias ? 'intro' : o.paso, propios: o.propios, lista: aMedias ? [] : o.lista, marcas: [{}, {}], i: 0, coinc: aMedias ? [] : o.coinc, hecho: o.hecho};
   c.priv = {who: S.priv.who, ver: false}; c.pj = {who: S.pj.who, ver: false}; c.pp = {who: S.pp.who, ver: false};
   c.revelada = false;
@@ -1845,6 +2419,7 @@ function cargarPartida(){
 }
 function borrarPartida(){ clearTimeout(tPartida); try{ localStorage.removeItem(CLAVE_PARTIDA); }catch(e){} cancelarAvisos(); }
 function dondePartida(g){
+  if(g.s.modo === 'trio' && g.s.tr) return g.s.pant === 'escena' ? (TRIO.versiones[g.s.tr.ver] || TRIO.versiones.juguetona).escenas[g.s.tr.esc || 0].nombre : 'Antes de llamar a la puerta';
   if(g.s.modo === 'escapada') return g.s.pant === 'escena' && g.s.eg ? ESCAPADA.fases[g.s.eg.fase].n : 'Antes de salir';
   const x = AMBIENTES[g.s.amb].modos[g.s.modo];
   return g.s.pant === 'escena' ? (x.escenas[g.s.esc] || x.escenas[0]).nombre : 'Antes de llamar a la puerta';
@@ -1916,7 +2491,13 @@ setInterval(() => {
 /* ---------- cartas ---------- */
 function poolA(){
   const e = esc();
-  const base = e.cartas.map(c => Object.assign({origen:'casa'}, c));
+  let base = e.cartas.map(c => Object.assign({origen:'casa'}, c));
+  if(dosDe('cita')){
+    const orden = e.cartas.slice().sort((a, b) => (hashId(a.id) - hashId(b.id)) || (a.id < b.id ? -1 : 1));
+    const mias = new Set(orden.filter((c, k) => k % 2 === S.dos.yo).map(c => c.id));
+    base = base.filter(c => mias.has(c.id));
+  }
+  if(S.modo === 'cita'){ const comunes = deseosComunes(); base = base.filter(c => !c.d || comunes.includes(c.d)); }
   S.p.forEach((P, i) => P.propias.forEach((c, k) => {
     if(c.txt.trim() && c.sala === e.id) base.push({id:'p'+i+'-'+k, t:'Escrita a mano', tags:[], x:c.txt.trim(), autor:i, origen:'propia'});
   }));
@@ -1988,12 +2569,19 @@ function elegirTemp(t){
   S.carta = Object.assign({}, c, {r:r, g:g, temp:temp, pedida:t}); S.revelada = false;
 }
 function repartirSecreto(i){
-  const sec = X().secretos, otro = S.p[1-i].secreto;
+  const sec = X().secretos, otro = dosDe('cita') ? null : S.p[1-i].secreto;
   let ks = sec.map((s, k) => k).filter(k => k !== otro && okVetos(sec[k]));
+  // con dos móviles, cada persona roba de su mitad: así no se repiten sin saber la del otro
+  if(dosDe('cita')){ const m = ks.filter(k => k % 2 === i); if(m.length) ks = m; }
   if(!ks.length) ks = sec.map((s, k) => k).filter(k => k !== otro);
   S.p[i].secreto = azar(ks); S.p[i].cumplido = false;
 }
 function listaOraculo(max){
+  if(S.modo === 'cita'){
+    let l = (A().deseos || []).filter(okVetos).map(d => d.x);
+    if(max && l.length > max){ l = l.slice().sort(() => Math.random() - .5).slice(0, max); }
+    return dosDe('cita') ? l : l.concat(S.or.propios.map(s => s.trim()).filter(Boolean));
+  }
   // en la furgo o en la tienda no hay ducha ni espejo grande
   const fuera = S.modo === 'escapada' && S.alo !== 'hotel';
   let base = ORACULO.filter(d => !d.modo || d.modo === S.modo).filter(okVetos).filter(d => !(fuera && d.tags.some(t => t === 'agua' || t === 'espejo'))).map(d => d.x);
@@ -2050,7 +2638,9 @@ function porNivel(l, obj){
 }
 function candidatas(f, para){
   const fuera = S.eg.vetadas || {};   // lo que se ha rechazado no vuelve
-  const l = (X().props[f] || []).filter(p => !fuera[p.id] && (f === 'viaje' ? p.para === 'copi' : (para === 'ambos' ? p.para === 'ambos' : p.para === 'uno')));
+  let l = (X().props[f] || []).filter(p => !fuera[p.id] && (f === 'viaje' ? p.para === 'copi' : (para === 'ambos' ? p.para === 'ambos' : p.para === 'uno')));
+  // con dos móviles, cada persona tiene su mitad de cada mazo: así no se repiten entre móviles
+  if(dosEsc() && f !== 'viaje'){ const mitad = para === 'ambos' ? S.dos.yo : para; l = l.filter(p => paridad(p.id) === mitad); }
   const fr = para === 'ambos' ? frenoTags(0).concat(frenoTags(1)) : frenoTags(otroDe(para));
   return l.filter(p => okVetos(p) && !(p.tags || []).some(tg => fr.includes(tg)));
 }
@@ -2090,7 +2680,7 @@ function planificar(desde, forzar){
   const ini = inicioTrasPausa(desde != null ? desde : ahora + minAzar(F.primera));
   const limite = ahora + F.horizonte * MIN, reserv = reservadas(), nuevos = [];
   if(f === 'explora'){
-    [0, 1].forEach(i => { nuevos.push.apply(nuevos, cadenaRetos(i, ini + (forzar ? 0 : i * minAzar([0.5, 2])), limite, reserv, forzar)); });
+    [0, 1].forEach(i => { if(dosEsc() && i !== S.dos.yo) return; nuevos.push.apply(nuevos, cadenaRetos(i, ini + (forzar ? 0 : i * minAzar([0.5, 2])), limite, reserv, forzar)); });
   } else {
     let t = ini, k = 0;
     while(t < limite && nuevos.length < 30){
@@ -2098,18 +2688,21 @@ function planificar(desde, forzar){
       if(!esNoche(t) || primero){
         const quien = (g.turno + k) % 2;
         if(f === 'viaje'){
-          const para = g.conduce >= 0 ? 'copi' : quien;
-          const p = elegirProp(f, para, reserv, t);
-          if(p) nuevos.push(itemAgenda('prop', para, p, t));
+          const para = g.conduce >= 0 ? 'copi' : quien, lee = para === 'copi' ? copiloto() : quien;
+          if(!dosEsc() || lee === S.dos.yo){
+            const p = elegirProp(f, para, reserv, t);
+            if(p) nuevos.push(itemAgenda('prop', para, p, t));
+          }
         } else {
           // en la llegada y en la cena: o algo para compartir, o una para cada persona casi a la vez
           const nA = libres(f, 'ambos', reserv), nU = Math.min(libres(f, 0, reserv), libres(f, 1, reserv));
           const pA = nU < 1 ? 1 : Math.min(0.6, Math.max(0.2, nA / (nA + nU * 2 || 1)));
-          if(nA && Math.random() < pA){
+          if(nA && Math.random() < (dosEsc() ? pA / 2 : pA)){
             const p = elegirProp(f, 'ambos', reserv, t);
             if(p) nuevos.push(itemAgenda('prop', 'ambos', p, t));
           } else {
             [quien, 1 - quien].forEach((i, n) => {
+              if(dosEsc() && i !== S.dos.yo) return;
               const tt = t + (n && !primero ? minAzar([0.3, 2.5]) : 0);
               const p = elegirProp(f, i, reserv, tt);
               if(p) nuevos.push(itemAgenda('prop', i, p, tt));
@@ -2190,7 +2783,7 @@ function empezarEscapada(){
   S.finRevelado = false; S.alcobaMazo = false; S.finalSuave = false;
   const ahora = Date.now();
   S.eg = {fase:'viaje', sub:'', t0:ahora, t0Fase:ahora, conduce:S.conduce, agenda:[], ranuras:{}, retos:[null, null],
-    escalon:[2, 2], rechazos:[0, 0], vetadas:{}, pausa:null, nid:1, turno:S.inicio, trasPerdidos:false};
+    escalon:[2, 2], rechazos:[0, 0], vetadas:{}, pausa:null, nid:1, turno:S.inicio, trasPerdidos:false, hechos:[0, 0], otro:null, bal:null};
   prepararCanal();
   cancelarAvisos();   // por si quedaba algo de otra escapada
   cambiarFase('viaje');
@@ -2228,6 +2821,7 @@ function prepararCanal(){
   enCola(() => ln.createChannel({id:'propuestas', name:'Propuestas de la escapada', description:'Un aviso discreto cuando llega una propuesta o un reto', importance:3, visibility:0, vibration:true}));
 }
 function textoAviso(a){
+  if(dosEsc()) return a.k === 'reto' ? 'Un reto nuevo para ti' : (a.para === 'ambos' ? 'Algo para compartir' : (a.para === 'copi' ? 'Algo para leer en voz alta' : 'Algo para ti'));
   if(a.k === 'reto') return 'Un reto nuevo para ' + nom(a.para);
   if(a.para === 'ambos') return 'Algo para compartir';
   const i = a.para === 'copi' ? copiloto() : a.para;
@@ -2290,6 +2884,7 @@ function iniciarMusica(){
 function listasAhora(){
   if(S.pant !== 'escena' || !S.modo) return [];
   if(S.modo === 'escapada') return (S.eg && LISTAS_ESCAPADA[S.eg.fase]) || [];
+  if(S.modo === 'trio') return (S.tr && escTrio().lista) || [];
   const e = esc();
   return (e && e.lista) || [];
 }
@@ -2301,6 +2896,7 @@ function colaDe(listas){
 /* ¿la escena se acaba con su música? */
 function minutosEscena(){
   if(S.modo === 'escapada' || S.pant !== 'escena') return 0;
+  if(S.modo === 'trio'){ const e = S.tr && escTrio(); return e && e.tipo !== 'final' && e.min ? e.min : 0; }
   const e = esc();
   return e && e.tipo !== 'final' && e.min ? e.min : 0;
 }
@@ -2516,7 +3112,7 @@ function trasPapeles(){
 }
 function trasCarta(){
   const e = esc(); S.abierto = false;
-  if(e.personajes){ S.fase = 'personajes'; S.pj = {who:0, ver:false}; }
+  if(e.personajes){ S.fase = 'personajes'; S.pj = dosDe('cita') ? {who:S.dos.yo, ver:true} : {who:0, ver:false}; }
   else if(e.tipo !== 'final' && aPapeles(e)){}
   else if(e.tipo === 'guiada'){ S.fase = 'pasos'; S.t0 = Date.now(); }
   else if(e.tipo === 'mazo'){ S.fase = 'juego'; S.t0 = Date.now(); S.carta = null; S.agotado = false; }
@@ -2529,8 +3125,358 @@ function siguiente(){
   ir('escena');
 }
 
+/* ---------- dos móviles: la llave ----------
+   Emparejar no usa la red: quien crea la partida enseña un QR («la llave») con todo lo que el
+   otro móvil necesita y una clave nueva. Lo que se cruza después (la cuenta de la escapada, los
+   deseos de la cita) viaja en otro QR, cifrado con esa clave (AES-GCM) si el navegador puede. */
+const PREF_LLAVE = 'DLL1';
+let ultimaLlave = '';   // el último texto enseñado en un QR, por si hay que enviarlo como texto
+function b64u(bytes){ let s = ''; for(let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function deB64u(s){ s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while(s.length % 4) s += '='; const b = atob(s), out = new Uint8Array(b.length); for(let i = 0; i < b.length; i++) out[i] = b.charCodeAt(i); return out; }
+function aleatorio(n){ const a = new Uint8Array(n); crypto.getRandomValues(a); return a; }
+/* reparte de forma estable: con dos móviles, cada persona tiene su mitad de cada mazo */
+function paridad(id){ return hashId(id) % 2; }
+function dosDe(t){ return !!(S.dos && S.dos.t === t); }
+function dosEsc(){ return dosDe('esc'); }
+function nuevaLlave(t, yo){ return {t:t, id:b64u(aleatorio(6)), k:b64u(aleatorio(16)), yo:yo}; }
+function textoLlave(d){ return PREF_LLAVE + ':' + b64u(new TextEncoder().encode(JSON.stringify(d))); }
+function leerLlave(txt){
+  const m = /^DLL1:([A-Za-z0-9_-]+)$/.exec(String(txt || '').trim());
+  if(!m) return null;
+  try{
+    const d = JSON.parse(new TextDecoder().decode(deB64u(m[1])));
+    return d && d.v === 1 && typeof d.id === 'string' && typeof d.k === 'string' && (d.yo === 0 || d.yo === 1) && Array.isArray(d.n) && d.n.length === 2 ? d : null;
+  }catch(e){ return null; }
+}
+function cifradoPosible(){ return !!(window.crypto && crypto.subtle && window.isSecureContext !== false); }
+async function claveDos(){ return crypto.subtle.importKey('raw', deB64u(S.dos.k), {name:'AES-GCM'}, false, ['encrypt', 'decrypt']); }
+async function textoCruce(obj){
+  const datos = new TextEncoder().encode(JSON.stringify(obj)), id = S.dos.id;
+  if(cifradoPosible()){
+    try{
+      const iv = aleatorio(12), c = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv:iv, additionalData:new TextEncoder().encode(id)}, await claveDos(), datos));
+      const out = new Uint8Array(12 + c.length); out.set(iv); out.set(c, 12);
+      return PREF_LLAVE + '~' + id + '.' + b64u(out);
+    }catch(e){}
+  }
+  return PREF_LLAVE + '=' + id + '.' + b64u(datos);
+}
+async function leerCruce(txt){
+  const m = /^DLL1([~=])([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(String(txt || '').trim());
+  if(!m) throw new Error(/^DLL1:/.test(String(txt || '').trim()) ? 'es-llave' : 'no-es');
+  if(!S.dos || m[2] !== S.dos.id) throw new Error('otra');
+  const b = deB64u(m[3]);
+  if(m[1] === '=') return JSON.parse(new TextDecoder().decode(b));
+  if(!cifradoPosible()) throw new Error('sin-cifrado');
+  const p = await crypto.subtle.decrypt({name:'AES-GCM', iv:b.slice(0, 12), additionalData:new TextEncoder().encode(S.dos.id)}, await claveDos(), b.slice(12));
+  return JSON.parse(new TextDecoder().decode(new Uint8Array(p)));
+}
+
+/* el QR, en SVG: negro sobre blanco y con margen, que es lo que mejor leen las cámaras */
+function svgQR(texto){
+  ultimaLlave = texto;
+  if(typeof qrcode !== 'function') return '<p class="aviso">Este navegador no puede dibujar el código. Envía la llave como texto.</p>';
+  const q = qrcode(0, 'M'); q.addData(texto); q.make();
+  const n = q.getModuleCount(), b = 4, lado = n + 2 * b;
+  let d = '';
+  for(let r = 0; r < n; r++){
+    for(let c = 0; c < n; c++){
+      if(!q.isDark(r, c)) continue;
+      let k = c; while(k + 1 < n && q.isDark(r, k + 1)) k++;
+      d += 'M' + (c + b) + ' ' + (r + b) + 'h' + (k - c + 1) + 'v1h-' + (k - c + 1) + 'z';
+      c = k;
+    }
+  }
+  return '<div class="qr-caja"><svg class="qr" viewBox="0 0 ' + lado + ' ' + lado + '" shape-rendering="crispEdges" role="img" aria-label="Código QR"><rect width="' + lado + '" height="' + lado + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg></div>';
+}
+
+/* el escáner: la cámara de atrás, BarcodeDetector si existe y, si no, jsQR */
+const ESC = {stream:null, t:0, det:null, cb:null, cv:null, vivo:false};
+function pararEscaner(){
+  ESC.vivo = false; clearTimeout(ESC.t);
+  if(ESC.stream){ ESC.stream.getTracks().forEach(t => { try{ t.stop(); }catch(e){} }); ESC.stream = null; }
+}
+function vEscaner(titulo, nota){
+  return '<h2>' + h(titulo) + '</h2><div class="visor"><video id="visor" playsinline muted autoplay></video><span class="marco" aria-hidden="true"></span></div>' +
+    '<p class="sub" id="visor-estado" role="status">' + h(nota) + '</p>' +
+    '<details class="plegable"><summary>¿No va la cámara?</summary><p class="sub">Pide que te envíen la llave como texto y pégala aquí. Por Quick Share o Bluetooth no sale de aquí; por una app de mensajes, pasa por internet.</p>' +
+    '<textarea id="pegar-llave" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="La llave, como texto"></textarea>' +
+    '<button class="btn" data-a="llave-pegada">Usar esta llave</button></details>' +
+    '<button class="btn fant" data-a="escaner-cerrar">Cancelar</button>';
+}
+async function abrirEscaner(titulo, nota, alLeer){
+  pararEscaner();
+  ESC.cb = alLeer;
+  abrirVelo(vEscaner(titulo, nota));
+  const est = t => { const el = document.getElementById('visor-estado'); if(el) el.textContent = t; };
+  if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)){ est('Aquí no se puede usar la cámara. Abajo puedes pegar la llave como texto.'); return; }
+  let stream;
+  try{ stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}, audio:false}); }
+  catch(e){ est('Sin permiso para la cámara. Puedes darlo en los ajustes del móvil, o pegar la llave como texto.'); return; }
+  const v = document.getElementById('visor');
+  if(!v || ESC.cb !== alLeer){ stream.getTracks().forEach(t => t.stop()); return; }
+  ESC.stream = stream; v.srcObject = stream;
+  try{ await v.play(); }catch(e){}
+  ESC.vivo = true;
+  try{ ESC.det = ('BarcodeDetector' in window) ? new BarcodeDetector({formats:['qr_code']}) : null; }catch(e){ ESC.det = null; }
+  ESC.cv = ESC.cv || document.createElement('canvas');
+  const paso = async () => {
+    if(!ESC.vivo) return;
+    let txt = null;
+    try{
+      if(v.readyState >= 2 && v.videoWidth){
+        if(ESC.det){ const r = await ESC.det.detect(v); if(r && r.length) txt = r[0].rawValue; }
+        else if(typeof jsQR === 'function'){
+          const w = Math.min(720, v.videoWidth), hh = Math.round(v.videoHeight * w / v.videoWidth);
+          ESC.cv.width = w; ESC.cv.height = hh;
+          const cx = ESC.cv.getContext('2d', {willReadFrequently:true});
+          cx.drawImage(v, 0, 0, w, hh);
+          const r = jsQR(cx.getImageData(0, 0, w, hh).data, w, hh, {inversionAttempts:'dontInvert'});
+          if(r) txt = r.data;
+        }
+      }
+    }catch(e){ ESC.det = null; }
+    if(!ESC.vivo) return;
+    if(txt && /^DLL1/.test(txt)){ pararEscaner(); entregarLectura(txt); return; }
+    if(txt) est('Ese código no es una llave de Doble Llave.');
+    ESC.t = setTimeout(paso, 160);
+  };
+  paso();
+}
+function entregarLectura(txt){ const cb = ESC.cb; ESC.cb = null; if(cb) cb(String(txt).trim()); }
+async function compartirLlave(){
+  const txt = ultimaLlave; if(!txt) return;
+  const sh = plugin('Share');
+  try{
+    if(sh){ await sh.share({title:'Doble Llave', text:txt, dialogTitle:'Enviar la llave'}); return; }
+    if(navigator.share){ await navigator.share({title:'Doble Llave', text:txt}); return; }
+  }catch(e){ return; }
+  try{ await navigator.clipboard.writeText(txt); abrirVelo('<h2>Llave copiada</h2><p>Pégala en el otro móvil, en «¿No va la cámara?».</p><button class="btn prim" data-a="cerrar">Cerrar</button>'); }catch(e){}
+}
+function errorLlave(txt){
+  abrirVelo('<h2>Esta llave no abre nada</h2><p>' + h(txt || 'El código no es una llave de Doble Llave, o está incompleto.') + '</p>' +
+    '<button class="btn prim" data-a="unirme">Probar otra vez</button><button class="btn fant" data-a="cerrar">Cerrar</button>');
+}
+
+/* unirse: el otro móvil reconstruye la partida con lo que trae la llave */
+function unirseCon(txt){
+  if(/^DLL1[~=]/.test(txt)){ errorLlave('Esto es un cruce de una partida que ya está en marcha, no una llave para unirse. Ábrelo desde la partida.'); return; }
+  const d = leerLlave(txt);
+  if(!d){ errorLlave(); return; }
+  if(d.t === 'esc') unirseEscapada(d);
+  else if(d.t === 'cita' && typeof unirseCita === 'function') unirseCita(d);
+  else errorLlave('Esta llave es de una versión del juego que este móvil no conoce. Actualizad la app en los dos móviles.');
+}
+function tagsDe(l){ return (l || []).map(k => ETIQUETAS[k] && ETIQUETAS[k].id).filter(Boolean); }
+function indicesTags(l){ return l.map(id => ETIQUETAS.findIndex(t => t.id === id)).filter(k => k >= 0); }
+function baseUnion(d){
+  const g = cargar(); S = nuevo(); S.guardada = g;
+  S.p[0].nombre = String(d.n[0] || '').slice(0, 40); S.p[1].nombre = String(d.n[1] || '').slice(0, 40);
+  S.vetos = tagsDe(d.vt);
+  S.dos = {t:d.t, id:d.id, k:d.k, yo:1 - d.yo};
+  S.unido = true; S.creada = Date.now();
+}
+function unirseEscapada(d){
+  if(!comboOk(d.est, d.alo)){ errorLlave('Esta escapada es de una combinación que este móvil no conoce. Actualizad la app en los dos móviles.'); return; }
+  baseUnion(d);
+  S.modo = 'escapada'; S.amb = 'escapada'; S.est = d.est; S.alo = d.alo;
+  [0, 1].forEach(i => { S.p[i].frenos = ((d.fr || [])[i] || []).map(k => FRENOS[k] && FRENOS[k].id).filter(Boolean); });
+  S.conduce = [0, 1, -1].includes(d.c) ? d.c : 0;
+  cerrarVelo(); ir('llegada');
+}
+function llaveEscapada(){
+  return {v:1, t:'esc', id:S.dos.id, k:S.dos.k, yo:S.dos.yo, n:[S.p[0].nombre.trim(), S.p[1].nombre.trim()], est:S.est, alo:S.alo, c:S.conduce,
+    vt:indicesTags(S.vetos), fr:[0, 1].map(i => S.p[i].frenos.map(id => FRENOS.findIndex(f => f.id === id)).filter(k => k >= 0))};
+}
+function vDosMoviles(cosa){
+  if(S.unido) return '';
+  const dos = S.dosModo === 'dos';
+  const que = cosa === 'cita'
+    ? 'Con dos, cada persona tiene sus cartas, su misión y sus respuestas en su móvil, y lo que coincide se descubre cruzando un QR.'
+    : 'Con dos, a cada persona le llegan sus propuestas y sus retos en su móvil, y la cuenta de lo hecho se cruza con un QR.';
+  return '<h3>¿Un móvil o dos?</h3><p class="sub">' + h(que) + ' No hace falta conexión ni la misma wifi.</p>' +
+    '<div class="chips" role="group" aria-label="Cuántos móviles">' + [['uno', 'Un móvil'], ['dos', 'Dos móviles']].map(o => '<button class="chip marca" aria-pressed="' + ((S.dosModo || 'uno') === o[0]) + '" data-a="dos-modo" data-m="' + o[0] + '">' + h(o[1]) + '</button>').join('') + '</div>' +
+    (dos ? '<p class="sub">Este móvil es de:</p><div class="chips" role="group" aria-label="De quién es este móvil">' + [0, 1].map(i => '<button class="chip marca" aria-pressed="' + (S.dosYo === i) + '" data-a="dos-yo" data-i="' + i + '">' + h(nom(i)) + '</button>').join('') + '</div>' : '');
+}
+function vUnido(){
+  const yo = S.dos.yo;
+  return '<p class="regla"><b>Este móvil es de ' + h(nom(yo)) + '.</b> Te has unido con la llave del móvil de ' + h(nom(1 - yo)) + '.</p>';
+}
+function vLlave(){
+  const cita = S.modo === 'cita', otro = 1 - S.dos.yo;
+  const txt = textoLlave(cita ? llaveCita() : llaveEscapada());
+  return '<main class="page"><h2 data-foco tabindex="-1">La llave ' + (cita ? 'de la cita' : 'de la escapada') + '</h2>' +
+    '<p>' + h(nom(otro)) + ': abre Doble Llave en tu móvil, toca «Unirme con una llave» y escanea este código.</p>' + svgQR(txt) +
+    '<p class="sub">Lleva ' + (cita ? 'la cita' : 'la escapada') + ' entera y una clave para lo que crucéis después. No pasa por internet.</p>' +
+    '<details class="plegable"><summary>¿No va la cámara?</summary><p class="sub">Envíala como texto. Por Quick Share o Bluetooth no sale de aquí; por una app de mensajes, pasa por internet.</p><button class="btn" data-a="compartir-llave">Enviar la llave como texto</button></details>' +
+    '<button class="btn prim" data-a="llave-lista">Ya la ha escaneado: ' + (cita ? 'empezar' : 'salimos') + '</button>' +
+    '<button class="btn fant" data-a="llave-volver">Volver</button></main>';
+}
+
+/* los cruces: cada móvil enseña su QR y escanea el del otro */
+async function abrirCruce(tipo, recibido){
+  const yo = S.dos.yo, otro = 1 - yo;
+  let obj;
+  if(tipo === 'cuenta') obj = {t:'cuenta', de:yo, h:(S.eg.hechos || [0, 0])[yo], ts:Date.now()};
+  else obj = {t:'deseos', de:yo, m:marcasCita(yo)};
+  const txt = await textoCruce(obj);
+  const que = tipo === 'cuenta' ? 'la cuenta de lo que ha hecho cada cual' : 'lo que ha marcado cada cual, cifrado';
+  abrirVelo('<h2>Cruzad las llaves</h2>' +
+    (recibido ? '<p class="guardado">Ya tienes la de ' + h(nom(otro)) + '.</p><p class="sub">Si su móvil aún no ha leído esta, que la escanee ahora.</p>'
+              : '<p class="sub">Escanea la de ' + h(nom(otro)) + ' con este móvil, y que su móvil escanee esta. Lleva ' + h(que) + '.</p>') +
+    svgQR(txt) +
+    (recibido ? '<button class="btn prim" data-a="cerrar">Hecho</button>' : '<button class="btn prim" data-a="cruce-escanear" data-t="' + tipo + '">Escanear la de ' + h(nom(otro)) + '</button>') +
+    '<details class="plegable"><summary>¿No va la cámara?</summary><button class="btn" data-a="compartir-llave">Enviar esta como texto</button></details>' +
+    (recibido ? '' : '<button class="btn fant" data-a="cerrar">Cerrar</button>'));
+}
+async function recibirCruce(tipo, txt){
+  let obj;
+  try{ obj = await leerCruce(txt); }
+  catch(e){
+    const m = e && e.message;
+    abrirVelo('<h2>No es su llave</h2><p>' + h(m === 'otra' ? 'Esa llave es de otra partida.' : m === 'es-llave' ? 'Eso es la llave para unirse, no el cruce: pedid el cruce desde la partida.' : m === 'sin-cifrado' ? 'Este móvil no puede descifrarla. Usad la app instalada en los dos móviles.' : 'No se ha podido leer.') + '</p>' +
+      '<button class="btn prim" data-a="cruce-escanear" data-t="' + tipo + '">Probar otra vez</button><button class="btn fant" data-a="cerrar">Cerrar</button>');
+    return;
+  }
+  const otro = 1 - S.dos.yo;
+  if(!obj || obj.de !== otro || obj.t !== tipo){ abrirVelo('<h2>No encaja</h2><p>Esa llave no es la de ' + h(nom(otro)) + ' para esto.</p><button class="btn prim" data-a="cruce-escanear" data-t="' + tipo + '">Probar otra vez</button><button class="btn fant" data-a="cerrar">Cerrar</button>'); return; }
+  if(tipo === 'cuenta'){ S.eg.otro = {h:Math.max(0, +obj.h || 0), t:Date.now()}; }
+  else recibirDeseosCita(obj);
+  guardarPartida(); render();
+  abrirCruce(tipo, true);
+}
+
+/* ---------- la balanza de la escapada ----------
+   Cuenta lo que cada cual ha hecho: retos cumplidos y propuestas personales hechas. Lo rechazado
+   o caducado no cuenta: decir que no nunca resta. Se mira en la cena y en la alcoba. */
+const EQUILIBRIO = [
+  {t:'La caricia que te toca', x:'La siguiente caricia es tuya: elige dónde, tómate tu tiempo y que {O} solo tenga que sentirla.'},
+  {t:'Cinco minutos', x:'Ofrécele a {O} cinco minutos de masaje donde más lo necesite: el cuello, los pies o la espalda. Elige {O}.'},
+  {t:'Lo mejor de hoy', x:'Pregúntale a {O} qué es lo que más le ha gustado de hoy, y repítelo en cuanto estéis a solas.'},
+  {t:'El primer beso', x:'El primer beso de la alcoba lo das tú, y decides cuánto dura.'},
+  {t:'Al oído', x:'Cuéntale a {O}, al oído, algo que te mueres por hacerle esta noche. Que elija si es ahora o más tarde.'},
+  {t:'Donde no se lo espera', x:'Pídele a {O} que cierre los ojos un minuto y bésale donde no se lo espere: el cuello, la muñeca, detrás de la oreja.'},
+  {t:'Algo pequeño', x:'Prepárale a {O} algo pequeño sin decir por qué: una bebida, la cama abierta, una canción.'},
+  {t:'Por debajo de la mesa', x:'En la cena, busca su pie o su mano por debajo de la mesa y no lo sueltes hasta el postre.'}
+];
+const PRIVILEGIOS = [
+  'Elegir la música de lo que queda de noche.',
+  'Elegir el sitio de la cena, o el plato para compartir.',
+  'Elegir quién empieza en la alcoba, y si con Seda o con Brasa.',
+  'Elegir el plan de mañana por la mañana.',
+  'Elegir el orden en la alcoba: primero las cartas que escribisteis o primero el mazo.',
+  'Pedir un beso ahora mismo, donde quieras. Si a {O} no le gusta el sitio, eliges otro.',
+  'Elegir tu lado de la cama.'
+];
+function cuentas(){
+  const g = S.eg; g.hechos = g.hechos || [0, 0];
+  if(!dosEsc()) return g.hechos.slice();
+  if(!g.otro) return null;
+  const c = [0, 0], yo = S.dos.yo; c[yo] = g.hechos[yo]; c[1 - yo] = g.otro.h; return c;
+}
+function vBalanza(){
+  const g = S.eg, c = cuentas(), dos = dosEsc(), yo = dos ? S.dos.yo : null;
+  let s = '<section class="balanza" aria-label="La balanza"><h3>La balanza</h3>';
+  if(!c){
+    return s + '<p class="sub">Cada móvil lleva la cuenta de lo que hace su persona. Para ver hacia dónde se inclina, cruzad las llaves.</p>' +
+      '<button class="btn" data-a="cruzar" data-t="cuenta">Cruzar las llaves</button><p class="nota">Lo que se rechaza o caduca no cuenta: decir que no nunca resta.</p></section>';
+  }
+  const clave = c.join('-');
+  if(!g.bal || g.bal.k !== clave){
+    const pr = PRIVILEGIOS.map((_, k) => k).sort(() => Math.random() - .5).slice(0, 3);
+    g.bal = {k:clave, prop:Math.floor(Math.random() * EQUILIBRIO.length), priv:pr, elegido:null, hecho:false};
+  }
+  const b = g.bal, dif = c[0] - c[1];
+  const cuando = dos && g.otro ? '<p class="nota">Con el último cruce, a las ' + h(hora(g.otro.t)) + '.</p>' : '';
+  if(!dif){
+    s += '<p>La balanza está quieta: ' + h(nom(0)) + ' y ' + h(nom(1)) + ' vais a la par, ' + c[0] + ' a ' + c[1] + '.</p>' + cuando;
+  } else {
+    const L = dif > 0 ? 0 : 1, T = 1 - L, sx = (t, o) => h(String(t).replace(/\{O\}/g, nom(o)));
+    s += '<p>La balanza se inclina hacia ' + h(nom(L)) + ': ' + c[L] + ' cosas hechas, frente a ' + c[T] + '.</p>' + cuando;
+    if(!dos || yo === T){
+      const p = EQUILIBRIO[b.prop];
+      s += b.hecho ? '<p class="guardado">' + h(nom(T)) + ' ya ha equilibrado un poco la balanza.</p>'
+        : '<article class="carta prop"><p class="para">Para ' + h(nom(T)) + ', si quiere equilibrarla</p><h3>' + sx(p.t, L) + '</h3><p class="texto">' + sx(p.x, L) + '</p></article>' +
+          '<div class="fila"><button class="btn" data-a="bal-otra">Otra</button><button class="btn prim" data-a="bal-hecho" data-i="' + T + '">Hecho</button></div>';
+    }
+    if(!dos || yo === L){
+      s += '<p class="sub" style="margin-top:1rem">Para ' + h(nom(L)) + ', un privilegio pequeño, si quiere. Se elige uno:</p>' +
+        (b.elegido != null ? '<p class="regla"><b>' + h(nom(L)) + ' elige:</b> ' + sx(PRIVILEGIOS[b.elegido], T) + '</p>'
+          : '<div class="chips" role="group" aria-label="Privilegios">' + b.priv.map(k => '<button class="chip" data-a="bal-priv" data-k="' + k + '">' + sx(PRIVILEGIOS[k], T) + '</button>').join('') + '</div>');
+    }
+  }
+  if(dos) s += '<button class="btn fant" data-a="cruzar" data-t="cuenta">Cruzar las llaves otra vez</button>';
+  return s + '<p class="nota">Cuenta los retos cumplidos y las propuestas personales hechas. Lo que se rechaza o caduca no cuenta: decir que no nunca resta.</p></section>';
+}
+
+/* ---------- la primera cita: con uno o con dos móviles ---------- */
+function hashId(id){ let x = 2166136261; const s = String(id); for(let i = 0; i < s.length; i++){ x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return x >>> 0; }
+function idDeseo(x){ const d = ((A() || {}).deseos || []).find(d => d.x === x); return d ? d.id : null; }
+function deseosComunes(){ return (S.or.coinc || []).map(idDeseo).filter(Boolean); }
+function llaveCita(){ return {v:1, t:'cita', id:S.dos.id, k:S.dos.k, yo:S.dos.yo, n:[S.p[0].nombre.trim(), S.p[1].nombre.trim()], vt:indicesTags(S.vetos), r:S.citaReal ? 1 : 0}; }
+function unirseCita(d){
+  baseUnion(d);
+  S.modo = 'cita'; S.amb = 'cita'; S.citaReal = d.r !== 0; S.checks = {};
+  cerrarVelo(); ir('llegada');
+}
+function marcasCita(yo){ const m = S.or.marcas[yo] || {}; return Object.keys(m).filter(k => m[k]).map(Number); }
+function recibirDeseosCita(obj){
+  const otro = 1 - S.dos.yo, o = S.or;
+  if(!o.lista.length) o.lista = listaOraculo();
+  o.marcas[otro] = {};
+  (obj.m || []).forEach(k => { if(k >= 0 && k < o.lista.length) o.marcas[otro][k] = true; });
+  o.coinc = o.lista.filter((x, k) => o.marcas[0][k] && o.marcas[1][k]);
+  o.paso = 'res';
+}
+function vLlegadaCita(){
+  const x = X(), hechos = x.material.filter((_, k) => S.checks[k]).length, dos = S.unido || S.dosModo === 'dos';
+  return '<main class="page"><h2 data-foco tabindex="-1">Antes de la cita</h2>' + (S.unido ? vUnido() : '') +
+    '<h3>Quién llega primero</h3><p>Quien llegue primero abre la primera carta' + (dos ? ' en su móvil, y la otra persona, en el suyo.' : ' en esta pantalla.') + '</p>' +
+    (S.citaReal ? '<h3>Si os acabáis de conocer</h3><p>Un sitio público para empezar, y cada cual con su forma de volver. Saber que te puedes ir cuando quieras es lo que deja quedarse.</p>'
+                : '<h3>Si jugáis a que es la primera</h3><p>Llegad como si no os conocierais. En la primera escena, cada cual elige quién es esta noche.</p>') +
+    (dos ? '<h3>Con dos móviles</h3><p class="sub">Cada cual lleva en el suyo sus cartas, su misión y su lista. Las puertas se abren con las llaves o los puños, como siempre, y la música mejor en un solo móvil.</p>' : '') +
+    vEligeMusica() +
+    '<h3>La lista</h3><p class="sub">' + hechos + ' de ' + x.material.length + ' cosas marcadas como listas.</p><button class="btn" data-a="ver-lista">Ver la lista</button>' +
+    '<p class="nota" style="margin-top:1rem">La pantalla intentará no apagarse mientras jugáis. Si la app se cierra, la partida sigue donde estaba.</p>' +
+    '<button class="btn prim" data-a="empezar">' + (S.dosModo === 'dos' && !S.unido ? 'Crear la llave para el otro móvil' : 'Empezar la cita') + '</button></main>';
+}
+function vPersonajesCita(i, P){
+  const real = S.citaReal;
+  if(!S.pj.ver) return vCortina(i, 'pj-mostrar', real ? 'Vas a recibir tu misión secreta para esta cita.' : 'Vas a elegir quién eres esta noche, un nombre y tu misión secreta.');
+  let s = '<main class="page"><h2 data-foco tabindex="-1">' + h(nom(i)) + (real ? ', tu misión' : ', ¿quién eres esta noche?') + '</h2>';
+  if(!real){
+    s += '<div role="radiogroup" aria-label="Quién eres esta noche">' + A().mascaras.map((m, k) => '<label class="masc"><input type="radio" name="masc' + i + '" value="' + k + '" data-campo="p' + i + '.mascara"' + (P.mascara === k ? ' checked' : '') + '><span><b>' + h(m.n) + '</b><span class="desc">' + h(m.quien) + '. ' + h(m.como) + '.</span></span></label>').join('') + '</div>' +
+      '<h3>Tu nombre esta noche</h3><input type="text" data-campo="p' + i + '.personaje" value="' + h(P.personaje) + '" placeholder="' + h(A().phNombre) + '" autocomplete="off" aria-label="Tu nombre esta noche">' +
+      '<button class="btn fant" data-a="azar-nombre" data-i="' + i + '">Otro nombre al azar</button>';
+  }
+  s += '<h3>Tu misión</h3>' + (P.secreto != null ? vSecretoBloque(i) : '<p class="sub">Un objetivo secreto para esta cita. Al final se revela.</p><button class="btn" data-a="robar-secreto" data-i="' + i + '">Robar una misión</button>') +
+    '<button class="btn prim" data-a="pj-ok"' + (P.secreto != null ? '' : ' disabled') + '>' + (dosDe('cita') ? 'Listo' : 'Listo: ocultar') + '</button></main>';
+  return s;
+}
+function vFinalCita(){
+  const O = A().oraculo, dos = dosDe('cita'), quienes = dos ? [S.dos.yo] : [0, 1];
+  let sec;
+  if(!S.finRevelado) sec = '<button class="btn" data-a="final-revelar">' + (dos ? 'Revelar mi misión' : 'Revelar las misiones') + '</button>';
+  else sec = quienes.map(i => {
+      const P = S.p[i]; if(P.secreto == null) return '';
+      const s = X().secretos[P.secreto];
+      return '<div class="secreto-final"><p style="margin:0 0 .3rem"><b>' + h(nom(i)) + ': ' + h(s.t) + '</b></p><p class="sub">' + h(s.o) + '</p>' +
+        '<button class="chip marca" aria-pressed="' + P.cumplido + '" data-a="final-cumplido" data-i="' + i + '">' + (P.cumplido ? 'Conseguida' : '¿Conseguida?') + '</button></div>';
+    }).join('') + (dos ? '<p class="nota">La misión de ' + h(nom(1 - S.dos.yo)) + ' está en su móvil: que la lea en voz alta.</p>' : '');
+  const deseos = S.or.hecho
+    ? (S.or.coinc.length ? '<ul class="deseos">' + S.or.coinc.map(x => '<li>' + h(x) + '</li>').join('') + '</ul>' : '<p class="sub">Esta vez la lista calló, y no pasa nada.</p>')
+    : '<p class="sub">No abristeis la lista secreta: las cartas que quedan se quedan en lo que vale para cualquiera.</p>';
+  return '<main class="page"><h2 data-foco tabindex="-1">Antes de que Celestina se retire</h2>' +
+    '<h3>Las misiones</h3>' + sec +
+    '<h3>Lo que dijo ' + h(O.corto) + '</h3>' + deseos +
+    ((esc().cartas || []).length ? '<button class="btn" data-a="alcoba-mazo">Seguir con las últimas cartas</button>' + (dos ? '<p class="nota centro">Cada cual roba de su móvil, por turnos.</p>' : '') : '') +
+    '<p class="cierre">Solo vuestros NO siguen en pie, y una pregunta: «¿te gusta?».</p>' +
+    '<button class="btn prim" data-a="fin">Terminar el juego</button></main>';
+}
+
 /* ---------- acciones ---------- */
 function accion(a, d, el){
+  if(a.slice(0, 2) === 't-' && S.tr && accionTrio(a, d)){ guardarPartida(); return; }
   switch(a){
     case 'nueva': S.confOlvidar = false; ir('elegir-modo'); break;
     case 'seguir-partida': {
@@ -2545,7 +3491,13 @@ function accion(a, d, el){
       if(!S.confBorrar){ S.confBorrar = true; render(); }
       else { borrarPartida(); S.confBorrar = false; render(); }
       break;
-    case 'elegir-modo': S.modo = d.m; if(d.m === 'escapada'){ S.amb = 'escapada'; ir('elegir-est'); } else { S.amb = null; ir('elegir-amb'); } break;
+    case 'elegir-modo':
+      S.modo = d.m;
+      if(d.m === 'escapada'){ S.amb = 'escapada'; ir('elegir-est'); }
+      else if(d.m === 'trio'){ S.amb = 'trio'; S.tr = nuevoTrio(); S.vetos = []; ir('trio'); }
+      else if(d.m === 'cita'){ S.amb = 'cita'; S.checks = {}; S.creada = Date.now(); prepararPropias(); guardar(); ir('preparacion'); }
+      else { S.amb = null; ir('elegir-amb'); }
+      break;
     case 'elegir-amb':
       S.amb = d.amb; S.checks = {}; S.creada = Date.now(); prepararPropias(); guardar();
       ir('preparacion'); break;
@@ -2571,21 +3523,38 @@ function accion(a, d, el){
       if(!S.p[0].nombre.trim() || !S.p[1].nombre.trim()){ S.err = 'Escribid los dos nombres; pueden ser apodos.'; render(); return; }
       S.err = ''; ir('noes'); break;
     case 'veto': alternar(S.vetos, d.t, !S.vetos.includes(d.t)); render(); break;
-    case 'noes-ok': S.priv = {who:0, ver:false}; ir('privado'); break;
+    case 'noes-ok': S.priv = {who:0, ver:false}; ir(S.modo === 'cita' && (S.dosModo === 'dos' || S.unido) ? 'llegada' : 'privado'); break;
+    case 'cita-real': S.citaReal = d.v === '1'; render(); break;
     case 'priv-mostrar': S.priv.ver = true; ir('privado'); break;
     case 'priv-ok':
       if(S.priv.who === 0){ S.priv = {who:1, ver:false}; ir('privado'); }
       else ir(M().pideFrenos ? 'frenos' : 'llegada');
       break;
     case 'frenos-ok': ir('llegada'); break;
-    case 'empezar': if(S.modo === 'escapada') empezarEscapada(); else empezar(); break;
+    case 'empezar':
+      if(S.dosModo === 'dos' && !S.unido && (S.modo === 'escapada' || S.modo === 'cita')){ if(!S.dos || S.dos.yo !== S.dosYo) S.dos = nuevaLlave(S.modo === 'escapada' ? 'esc' : 'cita', S.dosYo); ir('llave'); break; }
+      if(S.modo === 'escapada') empezarEscapada(); else empezar(); break;
+    case 'llave-lista': if(S.modo === 'escapada') empezarEscapada(); else empezar(); break;
+    case 'llave-volver': ir('llegada'); break;
+    case 'dos-modo': S.dosModo = d.m === 'dos' ? 'dos' : 'uno'; if(S.dosModo === 'uno') S.dos = null; render(); break;
+    case 'dos-yo': S.dosYo = +d.i === 1 ? 1 : 0; render(); break;
+    case 'unirme': abrirEscaner('Escanea la llave', 'Apunta a la llave que enseña el otro móvil.', unirseCon); break;
+    case 'escaner-cerrar': cerrarVelo(); break;
+    case 'llave-pegada': { const t = ($velo.querySelector('#pegar-llave') || {}).value; if(t && t.trim()){ pararEscaner(); entregarLectura(t); } break; }
+    case 'compartir-llave': compartirLlave(); break;
+    case 'cruzar': if(S.dos) abrirCruce(d.t, false); break;
+    case 'cruce-escanear': { const tipo = d.t; abrirEscaner('Escanea su llave', 'Apunta a la llave que enseña el móvil de ' + nom(1 - S.dos.yo) + '.', txt => recibirCruce(tipo, txt)); break; }
+    case 'bal-otra': if(S.eg && S.eg.bal){ S.eg.bal.prop = (S.eg.bal.prop + 1) % EQUILIBRIO.length; render(); } break;
+    case 'bal-hecho': { const g = S.eg; g.hechos = g.hechos || [0, 0]; g.hechos[+d.i]++; const c = cuentas(); if(g.bal){ g.bal.hecho = true; if(c) g.bal.k = c.join('-'); } guardarPartida(); render(); break; }
+    case 'bal-priv': if(S.eg && S.eg.bal){ S.eg.bal.elegido = +d.k; guardarPartida(); render(); } break;
+    case 'e-ahora-no': delete S.eg.ranuras[d.s]; cerrarVelo(); render(); break;
     case 'romper': romper(el); break;
     case 'carta-ok': trasCarta(); break;
     case 'pj-mostrar': S.pj.ver = true; ir('escena'); break;
     case 'azar-nombre': S.p[+d.i].personaje = azar(A().nombres) + ' ' + azar(A().apellidos); render(); break;
     case 'robar-secreto': repartirSecreto(+d.i); render(); break;
     case 'pj-ok':
-      if(S.pj.who === 0){ S.pj = {who:1, ver:false}; }
+      if(S.pj.who === 0 && !dosDe('cita')){ S.pj = {who:1, ver:false}; }
       else if(!aPapeles(esc())){ S.fase = 'pasos'; S.t0 = Date.now(); }
       ir('escena'); break;
     case 'pp-mostrar': S.pp.ver = true; ir('escena'); break;
@@ -2619,7 +3588,9 @@ function accion(a, d, el){
     case 'or-movil': S.or.lista = listaOraculo(); S.or.marcas = [{}, {}]; S.or.coinc = []; S.or.paso = S.or.lista.length ? 'c0' : 'res'; ir('escena'); break;
     case 'or-cartas': S.or.lista = listaOraculo(6); S.or.i = 0; S.or.coinc = []; S.or.paso = S.or.lista.length ? 'cartas' : 'res'; ir('escena'); break;
     case 'or-mostrar': S.or.paso = S.or.paso === 'c0' ? 'm0' : 'm1'; ir('escena'); break;
+    case 'or-dos': S.or.lista = listaOraculo(); S.or.marcas = [{}, {}]; S.or.coinc = []; S.or.paso = S.or.lista.length ? 'm' + S.dos.yo : 'res'; ir('escena'); break;
     case 'or-listo':
+      if(dosDe('cita') && (S.or.paso === 'm0' || S.or.paso === 'm1')){ S.or.paso = 'cruce'; ir('escena'); break; }
       if(S.or.paso === 'm0') S.or.paso = 'c1';
       else { S.or.coinc = S.or.lista.filter((x, k) => S.or.marcas[0][k] && S.or.marcas[1][k]); S.or.paso = 'res'; }
       ir('escena'); break;
@@ -2640,7 +3611,7 @@ function accion(a, d, el){
       abrirVelo(vRojo()); break;
     case 'fichas': abrirVelo(vFichas()); break;
     case 'ficha': { const P = S.p[+d.i]; P.fichas = Math.max(0, P.fichas + (+d.d)); abrirVelo(vFichas()); break; }
-    case 'secreto': abrirVelo(vQuienSecreto()); break;
+    case 'secreto': abrirVelo(dosDe('cita') ? vSecretoModal(S.dos.yo) : vQuienSecreto()); break;
     case 'secreto-de': abrirVelo(vCortinaModal(+d.i)); break;
     case 'secreto-ver': abrirVelo(vSecretoModal(+d.i)); break;
     case 'cumplido': S.p[+d.i].cumplido = !S.p[+d.i].cumplido; abrirVelo(vSecretoModal(+d.i)); break;
@@ -2670,7 +3641,7 @@ function accion(a, d, el){
     case 'e-girar': { const it = S.eg.ranuras[d.s]; if(it) it.leida = true; render(); break; }
     case 'e-ver': abrirVelo(vCortinaProp(d.s)); break;
     case 'e-mostrar': { const it = S.eg.ranuras[d.s]; if(it) it.leida = true; abrirVelo(vPropModal(d.s)); render(); break; }
-    case 'e-hecho': delete S.eg.ranuras[d.s]; cerrarVelo(); render(); break;
+    case 'e-hecho': if((d.s === '0' || d.s === '1') && S.eg.ranuras[d.s]){ S.eg.hechos = S.eg.hechos || [0, 0]; S.eg.hechos[+d.s]++; } delete S.eg.ranuras[d.s]; cerrarVelo(); render(); break;
     case 'e-otra': {
       const g = S.eg, k = d.s, para = (k === 'copi' || k === 'ambos') ? k : +k;
       const p = elegirProp(g.fase, para, reservadas(), Date.now());
@@ -2682,13 +3653,13 @@ function accion(a, d, el){
       if(S.eg.fase === 'explora') replanRetos(+d.i, Date.now(), true);
       else { quitarAgenda(() => true); planificar(Date.now(), true); }
       tickEsc(true); render(); break;
-    case 'e-reto-ver': abrirVelo(vCortinaReto(+d.i)); break;
+    case 'e-reto-ver': if(dosEsc()){ const r = S.eg.retos[+d.i]; if(r) r.visto = true; abrirVelo(vRetoModal(+d.i)); render(); } else abrirVelo(vCortinaReto(+d.i)); break;
     case 'e-reto-mostrar': { const r = S.eg.retos[+d.i]; if(r) r.visto = true; abrirVelo(vRetoModal(+d.i)); render(); break; }
     case 'e-reto-suave': { const r = S.eg.retos[+d.i]; if(r && r.estado === 'activo') r.estado = 'suave'; abrirVelo(vRetoModal(+d.i)); render(); break; }
     case 'e-reto-cumplido': case 'e-reto-no': {
       const i = +d.i, g = S.eg, r = g.retos[i];
       if(r && (r.estado === 'activo' || r.estado === 'suave')){
-        if(a === 'e-reto-cumplido'){ r.estado = 'cumplido'; g.escalon[i] = Math.min(4, g.escalon[i] + 1); }
+        if(a === 'e-reto-cumplido'){ r.estado = 'cumplido'; g.escalon[i] = Math.min(4, g.escalon[i] + 1); g.hechos = g.hechos || [0, 0]; g.hechos[i]++; }
         else { r.estado = 'rechazado'; g.escalon[i] = Math.max(1, g.escalon[i] - 1); g.rechazos[i]++; (g.vetadas = g.vetadas || {})[r.id] = true; }
         replanRetos(i, Date.now() + minAzar(ESCAPADA.fases.explora.pausa));
       }
@@ -2741,6 +3712,8 @@ function setCampo(c, v){
   if((m = c.match(/^inv\.(de|para|cuando|nota)$/))){ S.inv[m[1]] = v; guardar(); refrescarInvitacion(); return; }
   if((m = c.match(/^or\.p([01])$/))){ S.or.propios[+m[1]] = v; return; }
   if((m = c.match(/^or\.m([01])\.(\d+)$/))){ S.or.marcas[+m[1]][+m[2]] = v; return; }
+  if((m = c.match(/^tr\.n\.([012])$/)) && S.tr){ S.tr.n[+m[1]] = v; return; }
+  if((m = c.match(/^tr\.lim\.([012])$/)) && S.tr){ S.tr.marcas[S.tr.quien][+m[1]] = +v; return; }
 }
 
 /* ---------- vistas ---------- */
@@ -2761,6 +3734,8 @@ function render(){
     case 'privado': v = vPrivado(); break;
     case 'frenos': v = vFrenos(); break;
     case 'llegada': v = vLlegada(); break;
+    case 'llave': v = vLlave(); break;
+    case 'trio': v = vPantallaTrio(); break;
     case 'escena': v = vEscena() + vBarra(); break;
     case 'fin': v = vFin(); break;
   }
@@ -2803,12 +3778,17 @@ function vInicio(){
     '<p class="lead">Juegos de rol para dos, para encender una noche poco a poco. Cada puerta se abre con dos llaves, y una es tuya.</p>' +
     partida + guardada +
     '<button class="btn' + (g || pa ? '' : ' prim') + '" data-a="nueva">' + (g ? 'Preparar otra noche' : 'Preparar una noche') + '</button>' +
+    '<button class="btn fant" data-a="unirme">Unirme con una llave</button><p class="nota centro">Para jugar con dos móviles: escanea la llave que enseña el otro.</p>' +
     '<p class="nota privacidad">Funciona sin conexión y todo se queda en este dispositivo: la noche que preparéis y, mientras dura, la partida, para poder seguir si se cierra. Lo que el Oráculo pregunta en secreto no se guarda nunca, y al terminar la partida se borra lo que escribisteis en ella.</p></main>';
 }
 function vElegirModo(){
   return '<main class="page"><h2 data-foco tabindex="-1">Elige cómo se enciende la noche</h2>' +
     ORDEN_MODOS.filter(([m]) => Object.keys(AMBIENTES).some(k => AMBIENTES[k].modos[m])).map(([m, num, cl]) =>
       '<button class="invit" data-a="elegir-modo" data-m="' + m + '"><span class="mini-lacre' + (cl ? ' ' + cl : '') + '" aria-hidden="true">' + num + '</span><b>' + h(MODOS[m].nombre) + '</b><span class="txt">' + h(MODOS[m].corto) + '</span></button>').join('') +
+    '<h3>Para tres</h3>' +
+    '<button class="invit" data-a="elegir-modo" data-m="trio"><span class="mini-lacre t3" aria-hidden="true">3</span><b>' + h(TRIO.nombre) + '</b><span class="lugar">' + h(TRIO.lugar) + '</span><span class="txt">' + h(MODOS.trio.corto) + '</span></button>' +
+    '<h3>Para una primera cita</h3>' +
+    '<button class="invit" data-a="elegir-modo" data-m="cita"><span class="mini-lacre ci" aria-hidden="true">C</span><b>' + h(MODOS.cita.nombre) + '</b><span class="lugar">' + h(AMBIENTES.cita.lugar) + '</span><span class="txt">' + h(MODOS.cita.corto) + '</span></button>' +
     '<h3>Fuera de casa</h3>' +
     '<button class="invit" data-a="elegir-modo" data-m="escapada"><span class="mini-lacre e" aria-hidden="true">' + MONTE + '</span><b>' + h(MODOS.escapada.nombre) + '</b><span class="txt">' + h(MODOS.escapada.corto) + '</span></button>' +
     (S.guardada ? '<p class="nota">Si preparas otra noche, sustituirá a la que tenéis guardada.</p>' : '') +
@@ -2854,6 +3834,9 @@ function vNombres(){
     '<p class="sub">Vuestros nombres de verdad o un apodo. Los de personaje llegan después, con ' + masc().las + '.</p>' +
     '<label class="campo">Una persona<input type="text" data-campo="p0.nombre" value="' + h(S.p[0].nombre) + '" autocomplete="off" maxlength="24"></label>' +
     '<label class="campo">La otra persona<input type="text" data-campo="p1.nombre" value="' + h(S.p[1].nombre) + '" autocomplete="off" maxlength="24"></label>' +
+    (S.modo === 'cita' ? '<h3>¿Primera cita de verdad?</h3><div class="chips" role="group" aria-label="Qué cita es">' +
+      [[true, 'Sí, nos acabamos de conocer'], [false, 'No: jugamos a que lo es']].map(o => '<button class="chip marca" aria-pressed="' + (S.citaReal === o[0]) + '" data-a="cita-real" data-v="' + (o[0] ? 1 : 0) + '">' + h(o[1]) + '</button>').join('') + '</div>' +
+      '<p class="sub">' + (S.citaReal ? 'Sin personajes: cada cual es quien es, y lleva una misión secreta.' : 'Cada cual elegirá quién es esta noche, con nombre inventado, y llevará una misión secreta.') + '</p>' + vDosMoviles('cita') : '') +
     (S.err ? '<p class="aviso" role="alert">' + h(S.err) + '</p>' : '') +
     '<button class="btn prim" data-a="nombres-ok">Seguir</button></main>';
 }
@@ -2929,6 +3912,7 @@ function vFrenos(){
 }
 function vLlegada(){
   if(S.modo === 'escapada') return vAntesDeSalir();
+  if(S.modo === 'cita') return vLlegadaCita();
   const x = X(), hechos = x.material.filter((_, k) => S.checks[k]).length;
   return '<main class="page"><h2 data-foco tabindex="-1">Antes de llamar a la puerta</h2>' +
     '<h3>Las cartas del final</h3><p>Cada persona tiene su carta escrita y cerrada en un sobre pequeño. Si no, ahora es el momento: no se abren hasta el final.</p>' +
@@ -2942,6 +3926,7 @@ function vLlegada(){
 
 function vEscena(){
   if(S.modo === 'escapada') return vEscapada();
+  if(S.modo === 'trio') return vTrio();
   const e = esc();
   switch(S.fase){
     case 'carta': return vCarta(e);
@@ -2982,6 +3967,7 @@ function vSecretoBloque(i){
 }
 function vPersonajes(){
   const i = S.pj.who, P = S.p[i];
+  if(S.modo === 'cita') return vPersonajesCita(i, P);
   if(!S.pj.ver) return vCortina(i, 'pj-mostrar', 'Vas a elegir ' + masc().una + ', nombre y Secreto.');
   return '<main class="page"><h2 data-foco tabindex="-1">' + h(nom(i)) + ', elige ' + masc().tu + '</h2>' +
     '<div role="radiogroup" aria-label="' + masc().aria + '">' + A().mascaras.map((m, k) => '<label class="masc"><input type="radio" name="masc' + i + '" value="' + k + '" data-campo="p' + i + '.mascara"' + (P.mascara === k ? ' checked' : '') + '><span><b>' + h(m.n) + '</b><span class="desc">' + h(m.quien) + '. ' + h(m.como) + '.</span></span></label>').join('') + '</div>' +
@@ -3022,14 +4008,17 @@ function vJuegoA(e, final){
   let cuerpo;
   if(S.agotado){
     cuerpo = '<div class="vacio"><p>' + (S.modo === 'rol' ? 'No quedan giros en esta escena.' : 'No quedan cartas en esta escena.') + '</p><p class="sub">Seguid ' + (S.modo === 'rol' ? 'con la historia' : 'sin cartas') + ' hasta que acabe la música, o id a la Puerta.</p></div>';
+  } else if(!S.carta && dosDe('cita')){
+    cuerpo = '<div class="turno"><p class="quien">Tus cartas, ' + h(quien(S.dos.yo)) + '</p><p class="sub">Os vais turnando: cuando te toque, roba una carta de tu móvil y léela en silencio antes de decir nada.</p></div><button class="btn prim" data-a="robar">Robar carta</button>';
   } else if(!S.carta){
     cuerpo = S.modo === 'rol'
       ? '<div class="turno"><p class="quien">Turno de ' + h(quien(S.turno)) + '</p><p class="sub">Si la historia necesita un empujón, roba un giro y léelo en silencio antes de decir nada.</p></div><button class="btn prim" data-a="robar">Robar un giro</button>'
       : '<div class="turno"><p class="quien">Turno de ' + h(quien(S.turno)) + '</p><p class="sub">Roba una carta y léela en silencio antes de decir nada.</p></div><button class="btn prim" data-a="robar">Robar carta</button>';
   } else if(!S.revelada){
-    cuerpo = vDorso('Para ' + quien(S.turno), 'Tócala para leerla en silencio.');
+    cuerpo = vDorso('Para ' + quien(dosDe('cita') ? S.dos.yo : S.turno), 'Tócala para leerla en silencio.');
   } else {
-    cuerpo = vCartaCara(S.carta, {para:quien(S.turno), viewer:S.turno}) +
+    const qt = dosDe('cita') ? S.dos.yo : S.turno;
+    cuerpo = vCartaCara(S.carta, {para:quien(qt), viewer:qt}) +
       '<div class="fila"><button class="btn" data-a="cambiar">Cambiar carta</button><button class="btn prim" data-a="hecho">Hecho</button></div>' +
       (S.carta.extra ? '<button class="btn" data-a="encontrado">' + h(A().encontrado.boton) + '</button>' : '');
   }
@@ -3107,11 +4096,17 @@ function vOraculo(){
       '<p class="sub">Si queréis, añadid hasta dos deseos vuestros antes de empezar.</p>' +
       '<label class="campo">Un deseo vuestro<input type="text" data-campo="or.p0" value="' + h(o.propios[0]) + '" placeholder="Esta noche, …" autocomplete="off"></label>' +
       '<label class="campo">Otro deseo vuestro<input type="text" data-campo="or.p1" value="' + h(o.propios[1]) + '" placeholder="Esta noche, …" autocomplete="off"></label>' +
-      '<button class="btn prim" data-a="or-movil">Consultar con este dispositivo</button>' +
+      (dosDe('cita') ? '<button class="btn prim" data-a="or-dos">Marcar en tu móvil</button>' : '<button class="btn prim" data-a="or-movil">Consultar con este dispositivo</button>') +
       '<button class="btn" data-a="or-cartas">Consultar con cinco cartas (seis deseos al azar)</button>' +
       '<button class="btn fant" data-a="or-salir">Ahora no</button></main>';
   }
   if(o.paso === 'c0' || o.paso === 'c1'){ const i = o.paso === 'c0' ? 0 : 1; return vCortina(i, 'or-mostrar', cap(O.corto) + ' te va a preguntar en secreto.'); }
+  if(o.paso === 'cruce'){
+    return '<main class="page"><h2 data-foco tabindex="-1">Cruzad las llaves</h2>' +
+      '<p>Lo que has marcado está en este móvil, y lo de ' + h(nom(1 - S.dos.yo)) + ', en el suyo. Para ver qué coincide, cada móvil escanea la llave del otro.</p>' +
+      '<p class="sub">Viaja cifrado, y solo aparecerá lo que hayáis marcado las dos personas.</p>' +
+      '<button class="btn prim" data-a="cruzar" data-t="deseos">Cruzar las llaves</button><button class="btn fant" data-a="or-dos">Volver a marcar</button></main>';
+  }
   if(o.paso === 'm0' || o.paso === 'm1'){
     const i = o.paso === 'm0' ? 0 : 1;
     return '<main class="page"><h2 data-foco tabindex="-1">' + h(nom(i)) + ', ¿qué deseas?</h2>' +
@@ -3139,6 +4134,7 @@ function vOraculo(){
     '<button class="btn prim" data-a="or-fin">Volver a la escena</button></main>';
 }
 function vFinal(){
+  if(S.modo === 'cita') return vFinalCita();
   const F = X().fichas, O = A().oraculo;
   let sec;
   if(!S.finRevelado) sec = '<button class="btn" data-a="final-revelar">Revelar los Secretos</button>';
@@ -3160,7 +4156,9 @@ function vFinal(){
 }
 function vBarra(){
   if(S.modo === 'escapada') return '<nav class="barra" aria-label="Herramientas"><button data-a="pausa">Pausa</button><button class="rojo" data-a="rojo">Rojo</button><button data-a="e-fases">Fases</button><button data-a="ayuda">Ayuda</button></nav>';
-  return '<nav class="barra" aria-label="Herramientas"><button data-a="pausa">Pausa</button><button class="rojo" data-a="rojo">Rojo</button><button data-a="fichas">' + h(X().fichas.barra || X().fichas.nombre) + '</button><button data-a="secreto">Secreto</button><button data-a="ayuda">Ayuda</button></nav>';
+  if(S.modo === 'trio') return '<nav class="barra" aria-label="Herramientas"><button data-a="pausa">Pausa</button><button class="rojo" data-a="rojo">Rojo</button><button data-a="ayuda">Ayuda</button></nav>';
+  const F = X().fichas;
+  return '<nav class="barra" aria-label="Herramientas"><button data-a="pausa">Pausa</button><button class="rojo" data-a="rojo">Rojo</button>' + (F.nombre ? '<button data-a="fichas">' + h(F.barra || F.nombre) + '</button>' : '') + '<button data-a="secreto">' + (S.modo === 'cita' ? 'Misión' : 'Secreto') + '</button><button data-a="ayuda">Ayuda</button></nav>';
 }
 function vFin(){
   const viaje = S.modo === 'escapada';
@@ -3217,18 +4215,28 @@ function vEstadoAvisos(){
 function vAntesDeSalir(){
   const x = X(), hechos = x.material.filter((_, k) => S.checks[k]).length;
   const ops = [[0, nom(0)], [1, nom(1)], [-1, 'Nadie: vamos en tren o en autobús']];
-  return '<main class="page"><h2 data-foco tabindex="-1">Antes de salir</h2>' +
+  const dos = S.unido || S.dosModo === 'dos', dueño = S.unido ? 1 - S.dos.yo : S.dosYo;
+  return '<main class="page"><h2 data-foco tabindex="-1">Antes de salir</h2>' + (S.unido ? vUnido() : '') +
     '<h3>Las cartas de la alcoba</h3><p>Cada persona lleva su carta escrita y cerrada en un sobre. Va en la mochila y no se abre hasta la alcoba.</p>' +
+    (dos ? '<p class="sub">Las cartas de Perdidos y de la alcoba se juegan en un solo móvil, el de ' + h(nom(dueño)) + ': es el que guarda vuestras cartas secretas.</p>' : '') +
     '<h3>¿Quién conduce?</h3><p class="sub">Quien conduce, solo conduce: las propuestas del viaje las lee en voz alta quien va al lado. Se puede cambiar en cada parada.</p>' +
     '<div class="chips" role="group" aria-label="Quién conduce">' + ops.map(o => '<button class="chip marca" aria-pressed="' + (S.conduce === o[0]) + '" data-a="conduce" data-i="' + o[0] + '">' + h(o[1]) + '</button>').join('') + '</div>' +
+    vDosMoviles('escapada') +
     '<h3>Los avisos</h3>' + vEstadoAvisos() + vEligeMusica() +
     '<h3>La lista</h3><p class="sub">' + hechos + ' de ' + x.material.length + ' cosas marcadas como listas.</p>' +
     '<button class="btn" data-a="ver-lista">Ver la lista</button>' +
     '<p class="nota" style="margin-top:1rem">Si la app se cierra, la escapada sigue donde estaba: al volver a abrirla, aparece en su fase.</p>' +
-    '<button class="btn prim" data-a="empezar">Salimos: empezar la escapada</button></main>';
+    '<button class="btn prim" data-a="empezar">' + (S.dosModo === 'dos' && !S.unido ? 'Crear la llave para el otro móvil' : 'Salimos: empezar la escapada') + '</button></main>';
 }
 function lineaFase(){
   const g = S.eg, f = g.fase;
+  if(dosEsc()){
+    const yo = S.dos.yo;
+    if(f === 'viaje') return g.conduce < 0 ? 'Nadie conduce: cada móvil trae lo suyo.' : (g.conduce === yo ? 'Conduces tú: este móvil no te enseña nada hasta que lleguéis.' : 'Conduce ' + nom(g.conduce) + ': tú lees en voz alta.');
+    if(f === 'explora') return 'Tu reto está en este móvil; el de ' + nom(1 - yo) + ', en el suyo.';
+    if(f === 'llegada' || f === 'cena') return 'Lo que llega a este móvil es solo para ti.';
+    return '';
+  }
   if(f === 'viaje') return g.conduce >= 0 ? 'Conduce ' + nom(g.conduce) + ' y lee ' + nom(1 - g.conduce) + '.' : 'Nadie conduce: leéis por turnos.';
   if(f === 'llegada' || f === 'cena') return 'Lo personal, solo lo mira la persona a la que va.';
   if(f === 'explora') return 'Cada persona mira solo su reto.';
@@ -3243,13 +4251,14 @@ function vEscapada(){
     '<p class="ambiente">' + h(X().titulo) + '. ' + h(lineaFase()) + '</p></header>' + vMusica() +
     (f === 'cena' && g.trasPerdidos ? '<p class="gancho">Después de perderse, toca recuperar el aliento: agua, algo de abrigo y algo de comer. La tarde sigue, más tranquila.</p>' : '<p class="sub fase-intro">' + h(F.d) + '</p>') +
     vEscPausa() + (f === 'viaje' ? vEscConduce() : '') +
-    (f === 'explora' ? vEscRetos() : vRanuras()) +
+    (f === 'explora' ? vEscRetos() : vRanuras()) + (f === 'cena' ? vBalanza() : '') +
     vEscSalidas() + '</main>';
 }
 function vEscConduce(){
   const g = S.eg, ops = [[0, nom(0)], [1, nom(1)], [-1, 'Nadie']];
   return '<div class="chips" role="group" aria-label="Quién conduce"><span class="sub" style="align-self:center">Conduce:</span>' +
-    ops.map(o => '<button class="chip marca" aria-pressed="' + (g.conduce === o[0]) + '" data-a="conduce" data-i="' + o[0] + '">' + h(o[1]) + '</button>').join('') + '</div>';
+    ops.map(o => '<button class="chip marca" aria-pressed="' + (g.conduce === o[0]) + '" data-a="conduce" data-i="' + o[0] + '">' + h(o[1]) + '</button>').join('') + '</div>' +
+    (dosEsc() ? '<p class="nota">Cambiadlo en los dos móviles: el de quien conduce no avisa.</p>' : '');
 }
 function vEscPausa(){
   const p = S.eg.pausa;
@@ -3271,25 +4280,27 @@ function vPropCara(k, it){
 function vDorsoEsc(k){
   const lector = lectorDe(k);
   const tit = k === 'ambos' ? 'Para compartir' : 'Para ' + nom(lector == null ? 0 : lector);
-  const nota = k === 'ambos' ? 'Tocadla para leerla.' : (k === 'copi' ? 'Léela en voz alta. Quien conduce, solo escucha.' : 'Léela en voz alta.');
+  const nota = k === 'ambos' ? 'Tocadla para leerla.' : (k === 'copi' ? 'Léela en voz alta. Quien conduce, solo escucha.' : (dosEsc() && S.eg.fase !== 'viaje' ? 'Solo para ti.' : 'Léela en voz alta.'));
   return '<button class="dorso" data-a="e-girar" data-s="' + k + '"><span class="medallon" aria-hidden="true">' + sello() + '</span><span class="dorso-tit">' + h(tit) + '</span><span class="dorso-nota">' + h(nota) + '</span></button>';
 }
 function vRanuras(){
   const g = S.eg, f = g.fase, claves = ['copi', 'ambos', '0', '1'].filter(k => g.ranuras[k]);
+  if(dosEsc() && f === 'viaje' && g.conduce === S.dos.yo && !claves.length)
+    return '<div class="vacio"><p>Conduces tú.</p><p class="sub">Las propuestas del viaje le llegan a ' + h(nom(1 - S.dos.yo)) + '. Este móvil no avisa hasta que lleguéis.</p></div>';
   if(!claves.length){
     return '<div class="vacio"><p>Nada por ahora.</p><p class="sub">' + (f === 'viaje' ? 'Lo siguiente llegará solo. Disfrutad del camino.' : 'Lo siguiente llegará solo, con calma.') + '</p></div>' +
       (g.pausa ? '' : '<button class="btn fant" data-a="e-ya">Que llegue algo ahora</button>');
   }
   return claves.map(k => {
     const it = g.ranuras[k];
-    if(f !== 'viaje' && (k === '0' || k === '1')){
+    if(f !== 'viaje' && (k === '0' || k === '1') && !dosEsc()){
       const i = +k;
       return '<button class="invit" data-a="e-ver" data-s="' + k + '"><span class="mini-lacre e" aria-hidden="true">' + h(nom(i).charAt(0).toUpperCase()) + '</span><b>Para ' + h(nom(i)) + '</b><span class="txt">' +
         (it.leida ? 'Ya está leída. Cuando esté hecha, marcadla.' : 'Ha llegado algo solo para ' + h(nom(i)) + '. Que nadie más mire.') + '</span></button>';
     }
     if(!it.leida) return vDorsoEsc(k);
     return vPropCara(k, it) + '<div class="fila"><button class="btn" data-a="e-otra" data-s="' + k + '">Otra</button><button class="btn prim" data-a="e-hecho" data-s="' + k + '">Hecho</button></div>' +
-      '<button class="btn fant" data-a="e-hecho" data-s="' + k + '">Ahora no</button>';
+      '<button class="btn fant" data-a="e-ahora-no" data-s="' + k + '">Ahora no</button>';
   }).join('');
 }
 function vEscRetos(){
@@ -3307,7 +4318,7 @@ function vEscRetos(){
     }
     return '<section class="reto' + (vivo ? ' activo' : '') + '" aria-label="Reto de ' + h(nom(i)) + '"><p class="r-quien">' + h(nom(i)) + '</p><p class="r-estado">' + estado + '</p>' + btn + '</section>';
   };
-  return '<div class="retos">' + panel(0) + panel(1) + '</div>' +
+  return '<div class="retos">' + (dosEsc() ? panel(S.dos.yo) + '<p class="sub">El reto de ' + h(nom(1 - S.dos.yo)) + ' está en su móvil.</p>' : panel(0) + panel(1)) + '</div>' +
     '<p class="regla"><b>A solas de verdad:</b> lo que pase de un beso, solo donde nadie pueda veros ni llegar sin que lo oigáis.</p>';
 }
 function vEscSalidas(){
@@ -3346,7 +4357,7 @@ function vEscAlcoba(){
   if(g.sub === 'oraculo') return vOraculo();
   if(g.sub === 'mazo') return vJuegoB(e, true, '<button class="btn fant" data-a="e-dejar">Dejar las cartas</button>');
   return '<main class="page"><header class="cab"><p class="sala" data-foco tabindex="-1">' + h(e.nombre) + '</p><p class="ambiente">' + h(e.luz) + (musicaDisponible() ? '' : '. ' + h(e.musica)) + '.</p></header>' + vMusica() +
-    '<p>Las cartas que escribisteis antes de salir: abridlas ahora y leedlas en voz alta, si no lo habéis hecho ya.</p>' +
+    '<p>Las cartas que escribisteis antes de salir: abridlas ahora y leedlas en voz alta, si no lo habéis hecho ya.</p>' + vBalanza() +
     (S.or.hecho ? vDeseosHechos() : '<p class="sub">Si queréis, antes de las cartas: el oráculo descubre lo que deseáis a la vez sin delatar lo que solo desea una persona.</p><button class="btn" data-a="oraculo">' + h(A().oraculo.boton) + '</button>') +
     ((e.cartas || []).length ? '<button class="btn prim" data-a="e-mazo">Sacar las cartas de la alcoba</button>' : '') +
     '<p class="cierre">Solo vuestros NO siguen en pie hasta el amanecer, y la única pregunta: «¿te gusta?».</p>' +
@@ -3413,7 +4424,7 @@ function abrirVelo(html){
   $velo.hidden = false;
   const f = $velo.querySelector('button, input, textarea'); if(f) f.focus();
 }
-function cerrarVelo(){ $velo.hidden = true; $velo.innerHTML = ''; }
+function cerrarVelo(){ pararEscaner(); $velo.hidden = true; $velo.innerHTML = ''; }
 function vPausa(){ if(S.modo === 'escapada' && S.eg && ESCAPADA.fases[S.eg.fase].horizonte) return vPausaEsc(); return '<h2>Pausa</h2><p>Agua, un abrazo, respirad. La partida espera y nadie pierde nada.</p>' + (MU.on ? '<button class="btn" data-a="mu-on">Pausar la música</button>' : '') + '<button class="btn prim" data-a="cerrar">Volver</button>'; }
 function vRojo(){
   const viaje = S.modo === 'escapada';
@@ -3473,11 +4484,17 @@ document.addEventListener('change', campo);
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$velo.hidden) cerrarVelo(); });
 
 /* Atrás: durante la partida abre la Pausa; antes, vuelve a la pantalla anterior; en el inicio, sale. */
-const PREVIA = {'elegir-modo':'inicio', 'elegir-amb':'elegir-modo', 'elegir-est':'elegir-modo', 'elegir-alo':'elegir-est', 'preparacion':'inicio', 'nombres':'preparacion', 'noes':'nombres', 'privado':'noes', 'frenos':'noes', 'llegada':'noes', 'fin':'inicio'};
+const PREVIA = {'elegir-modo':'inicio', 'elegir-amb':'elegir-modo', 'elegir-est':'elegir-modo', 'elegir-alo':'elegir-est', 'preparacion':'inicio', 'nombres':'preparacion', 'noes':'nombres', 'privado':'noes', 'frenos':'noes', 'llegada':'noes', 'llave':'llegada', 'fin':'inicio'};
 let consumiendo = false;
 function atras(){
   if(!$velo.hidden){ cerrarVelo(); return true; }
   if(S.pant === 'escena'){ abrirVelo(vPausa()); return true; }
+  if(S.pant === 'trio' && S.tr){
+    const antes = {quienes:'prep', noes:'quienes', limites:'noes', resumen:'noes'}[S.tr.paso];
+    if(!antes){ ir('elegir-modo'); return true; }
+    if(antes === 'noes' && S.tr.paso === 'resumen'){ S.tr.pares = null; }
+    S.tr.paso = antes; S.tr.ver2 = false; S.tr.quien = 0; ir('trio'); return true;
+  }
   const prev = PREVIA[S.pant];
   if(!prev) return false;
   if(prev === 'inicio') accion('volver-inicio'); else ir(prev);

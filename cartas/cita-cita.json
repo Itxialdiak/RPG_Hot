@@ -1,0 +1,49 @@
+{
+  "cita/cita/preguntas": [
+    {"id":"cp1","t":"El mejor beso","n":1,"tags":[],"x":"Pregúntale a tu cita cuál es el mejor beso que recuerda: dónde fue, quién lo dio primero y qué tenía. Después, cuenta tú el tuyo."},
+    {"id":"cp2","t":"El sitio que nadie encuentra","n":1,"tags":[],"x":"Pregúntale qué parte de su cuerpo le gusta que le acaricien y casi nadie descubre. Escucha sin reírte, y guárdatelo."},
+    {"id":"cp3","t":"Tres cosas","n":1,"tags":[],"x":"Cuéntale tres cosas que te encienden y que no tienen nada que ver con el sexo. Una tiene que ser muy concreta."},
+    {"id":"cp4","t":"La canción","n":1,"tags":[],"x":"Pregúntale qué canción pondría si esta noche acabara en su casa. Si no tiene una, que la elija ahora y te diga por qué."},
+    {"id":"cp5","t":"Dos cumplidos","n":1,"tags":[],"x":"Hazle a tu cita un cumplido que no tenga nada que ver con su aspecto. Después, uno que sí, mirándole a los ojos."},
+    {"id":"cp6","t":"La fantasía pequeña","n":2,"tags":["confesion"],"x":"Pregúntale por una fantasía pequeña: algo que le gustaría que le hicieran en una cita y que nadie ha hecho todavía."},
+    {"id":"cp7","t":"Al oído","n":2,"tags":["voz"],"x":"Acércate y dile al oído qué es lo que más te ha gustado de su forma de hablar esta noche. Despacio, y sin apartarte enseguida."},
+    {"id":"cp8","t":"Despacio o deprisa","n":2,"tags":[],"x":"Pregúntale si en la cama le gusta más despacio o deprisa, y por qué. Después contesta tú, sin repetir su respuesta."},
+    {"id":"cp9","t":"Perder la noción","n":2,"tags":[],"x":"Pregúntale cuándo fue la última vez que alguien le hizo perder la noción del tiempo. Solo eso: dónde estaba y qué pasaba."}
+  ],
+  "cita/cita/gustos": [
+    {"id":"cg1","t":"La inicial","n":2,"tags":[],"x":"Coge su mano y dibuja en su palma, con un dedo, la inicial de algo que te gustaría hacerle esta noche. Que lo adivine. Si no lo adivina, díselo al oído."},
+    {"id":"cg2","t":"El sitio exacto","n":2,"tags":[],"x":"Dile a tu cita dónde te gusta que te besen: el sitio exacto, y por qué. Si te lo pide, señálalo con un dedo, por encima de la ropa."},
+    {"id":"cg3","t":"El primer beso","n":2,"tags":[],"x":"Si las dos personas queréis, este es el primer beso de la noche: corto, lento y sin prisa por el segundo. Si no, uno en la mejilla, muy cerca de la boca."},
+    {"id":"cg4","t":"Con la boca","n":3,"tags":["voz"],"x":"Pregúntale qué es lo que más le gusta que le hagan con la boca. Contesta tú después a la misma pregunta. Sin rodeos, pero en voz baja."},
+    {"id":"cg5","t":"Lo que nunca pides","n":3,"tags":["confesion"],"x":"Cuéntale algo que te gusta en la cama y que casi nunca te atreves a pedir. Pregúntale si tiene algo así."},
+    {"id":"cg6","t":"Bajo la mesa","n":2,"tags":[],"x":"Pon la mano en su rodilla, por debajo de la mesa, y déjala ahí hasta tu siguiente turno. Si te pide que la subas un poco, súbela un poco."},
+    {"id":"cg7","t":"Lo que imaginas","n":3,"tags":["voz","desnudez"],"x":"Dile, con todo el detalle que te atrevas, cómo te imaginas la primera vez que le quites la ropa. Que te diga si le gusta la idea."},
+    {"id":"cg8","t":"Perder la cabeza","n":3,"tags":[],"x":"Pregúntale qué le hace perder la cabeza: un sitio, un ritmo, una palabra. Y dile qué te la hace perder a ti."},
+    {"id":"cg9","t":"Una nota para ti","n":2,"tags":["voz"],"extra":true,"x":"Celestina te ha dejado una nota. Ábrela y léesela a tu cita al oído, despacio. Luego deja que conteste."}
+  ],
+  "cita/cita/camino": [
+    {"id":"cc1","t":"El portal","n":2,"tags":[],"x":"En el portal o en la puerta, bésale como si fuera el último beso de la noche. Luego dile que no lo es."},
+    {"id":"cc2","t":"El ascensor","n":2,"tags":["silencio"],"x":"En el ascensor o en la escalera, ni una palabra: solo miradas y una mano en su cintura. Al llegar, dile en qué has pensado durante el trayecto."},
+    {"id":"cc3","t":"La primera prenda","n":2,"tags":["prenda"],"x":"Quítale despacio la primera prenda: el abrigo, la chaqueta o lo que lleve encima. Después, deja que te quite una a ti."},
+    {"id":"cc4","t":"El cuello","n":3,"tags":[],"x":"Siéntate a su lado y bésale el cuello, despacio, mientras le cuentas qué es lo que más te ha gustado de la cita."},
+    {"id":"cc5","t":"Debajo de la ropa","n":3,"tags":[],"x":"Mete las manos por debajo de su ropa, por la espalda, sin ir más allá. Pregúntale si le gusta, y espera la respuesta."},
+    {"id":"cc6","t":"La pared","n":3,"tags":[],"x":"Pídele que se apoye en la pared y bésale como llevas toda la noche queriendo hacerlo. Si te pide más, más."},
+    {"id":"cc7","t":"El vientre","n":3,"tags":["prenda"],"x":"Desabróchale la camisa o súbele la camiseta lo justo para besarle el vientre. Después, vuelve a su boca."},
+    {"id":"cc8","t":"¿Qué quieres ahora?","n":2,"tags":[],"x":"Pregúntale, mirándole a los ojos, qué le gustaría que pasara ahora mismo. Hazlo, si a ti también te gusta."},
+    {"id":"cc9","t":"La pregunta que nunca sobra","n":2,"tags":[],"x":"Antes de seguir: ¿preservativos? Si no hay, decid en voz alta qué sí y qué no esta noche. Hablarlo también enciende."}
+  ],
+  "cita/cita/cama": [
+    {"id":"cf1","t":"Una prenda, un beso","n":4,"tags":["desnudez"],"d":"desnudar","x":"Desnudaos por turnos, una prenda cada vez. Cada prenda que cae se cobra con un beso en el sitio donde estaba."},
+    {"id":"cf2","t":"Sin saltarte nada","n":4,"tags":["intimo"],"x":"Recorre todo su cuerpo con las manos, sin prisa y sin saltarte nada, mientras te dice dónde quiere que te quedes."},
+    {"id":"cf3","t":"Con la boca","n":4,"tags":["intimo"],"d":"oral","x":"Dale placer con la boca, al ritmo que te marque. Que te vaya diciendo: más despacio, más deprisa, no pares."},
+    {"id":"cf4","t":"A la vez","n":4,"tags":["intimo"],"d":"manos","x":"Tocaos a la vez, cada mano en el sexo de la otra persona, sin dejar de miraros. Quien cierre antes los ojos, elige la siguiente carta."},
+    {"id":"cf5","t":"Al ritmo de quien recibe","n":4,"tags":["intimo"],"d":"penetracion","x":"Si queréis llegar a la penetración, con protección y como le guste a quien la recibe: esa persona marca el ritmo y dice cuándo cambiar o parar."},
+    {"id":"cf6","t":"El juguete","n":4,"tags":["juguete"],"d":"juguete","x":"Sacad el juguete. Quien lo vaya a disfrutar le enseña a la otra persona dónde y a qué ritmo le gusta, y luego se deja hacer."},
+    {"id":"cf7","t":"A ciegas","n":4,"tags":["venda"],"d":"venda","x":"Una persona se venda los ojos. La otra decide por dónde empieza; quien no ve solo puede decir «más» o «ahí»."},
+    {"id":"cf8","t":"Dilo mientras pasa","n":4,"tags":["voz","intimo"],"d":"hablar","x":"Mientras os tocáis, decid en voz alta lo que os gusta, justo cuando pasa. Sin eufemismos."},
+    {"id":"cf9","t":"La ducha","n":4,"tags":["agua","desnudez"],"d":"ducha","x":"Id a la ducha a la vez y enjabonaos de arriba abajo, despacio, sin dejar ningún sitio sin lavar."},
+    {"id":"cf10","t":"El masaje","n":4,"tags":["aceite","desnudez"],"d":"masaje","x":"Aceite en las manos y su cuerpo boca abajo: masaje lento, de los pies a la nuca, acercándote cada vez más a donde te pida."},
+    {"id":"cf11","t":"Lo que dijiste en la mesa","n":4,"tags":[],"x":"Haz ahora eso que en la mesa dijiste que te gustaría hacerle. Si no lo dijiste, dilo ahora, y hazlo si le gusta."},
+    {"id":"cf12","t":"Piel con piel","n":4,"tags":[],"x":"Abrazaos sin prisa, piel con piel, y contaos qué ha sido lo mejor de la noche. Puede ser el final, o el principio de otra ronda."}
+  ]
+}
