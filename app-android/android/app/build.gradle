@@ -17,8 +17,8 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // Clave de depuración fija del proyecto: así todas las APK salen con la misma firma y se pueden
-    // actualizar sin desinstalar (y sin perder lo guardado). Para publicar en una tienda, usad una clave de release propia.
+    // Clave fija del proyecto: todas las APK salen con la misma firma y se instalan encima de la anterior
+    // sin desinstalar (y sin perder lo guardado). No la cambiéis: con otra firma, Android obliga a desinstalar.
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
@@ -29,6 +29,8 @@ android {
     }
     buildTypes {
         release {
+            // La APK que se publica es la release (no depurable), firmada con la misma clave que todas las anteriores.
+            signingConfig signingConfigs.debug
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

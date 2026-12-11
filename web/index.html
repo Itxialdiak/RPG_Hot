@@ -3665,6 +3665,9 @@ const CLAVE_PARTIDA = 'doble-llave.partida.v1';
 const CAP = window.Capacitor || null;
 const NATIVA = !!(CAP && typeof CAP.isNativePlatform === 'function' && CAP.isNativePlatform());
 function plugin(n){ return NATIVA && CAP.Plugins ? (CAP.Plugins[n] || null) : null; }
+/* La versión de la APK (1.0.N): al pie del inicio, para ver de un vistazo si la actualización ha entrado. */
+let VERSION_APP = '';
+function textoVersion(){ return VERSION_APP ? 'Versión ' + VERSION_APP : ''; }
 const $app = document.getElementById('app');
 const $velo = document.getElementById('velo');
 let S = nuevo();
@@ -5089,7 +5092,8 @@ function vInicio(){
     partida + guardada +
     '<button class="btn' + (g || pa ? '' : ' prim') + '" data-a="nueva">' + (g ? 'Preparar otra noche' : 'Preparar una noche') + '</button>' +
     '<button class="btn fant" data-a="unirme">Unirme con una llave</button><p class="nota centro">Para jugar con dos móviles: escanea la llave que enseña el otro.</p>' +
-    '<p class="nota privacidad">Funciona sin conexión y todo se queda en este dispositivo: la noche que preparéis y, mientras dura, la partida, para poder seguir si se cierra. Lo que el Oráculo pregunta en secreto no se guarda nunca, y al terminar la partida se borra lo que escribisteis en ella.</p></main>';
+    '<p class="nota privacidad">Funciona sin conexión y todo se queda en este dispositivo: la noche que preparéis y, mientras dura, la partida, para poder seguir si se cierra. Lo que el Oráculo pregunta en secreto no se guarda nunca, y al terminar la partida se borra lo que escribisteis en ella.</p>' +
+    (NATIVA ? '<p class="nota centro" id="version-app">' + h(textoVersion()) + '</p>' : '') + '</main>';
 }
 function vElegirModo(){
   return '<main class="page"><h2 data-foco tabindex="-1">Elige cómo se enciende la noche</h2>' +
@@ -5814,6 +5818,10 @@ function armarAtras(){ try{ if(!(history.state && history.state.dl === 'guardia'
 if(NATIVA){
   const app = plugin('App');
   if(app && app.addListener) app.addListener('backButton', () => { if(!atras() && app.exitApp) app.exitApp(); });
+  if(app && app.getInfo) app.getInfo().then(i => {
+    VERSION_APP = (i && i.version) || '';
+    const el = document.getElementById('version-app'); if(el) el.textContent = textoVersion();
+  }).catch(() => {});
   // tocar un aviso abre la app: si la escapada estaba cerrada, se retoma en su fase
   const ln = LN();
   if(ln && ln.addListener) ln.addListener('localNotificationActionPerformed', () => {

@@ -143,7 +143,9 @@ Si abrís el HTML directamente como archivo en el móvil, algunos navegadores no
 3. Al terminar (unos 5 minutos; la primera vez algo más, porque descarga la música), la APK queda publicada en **Releases** con un enlace fijo que se puede abrir directamente en el móvil, sin cuenta de GitHub y sin zip: `https://github.com/<usuario>/<repositorio>/releases/download/apk/doble-llave.apk` (unos 80 MB con la música). También está como artefacto `doble-llave-apk` en la ejecución de Actions, dentro de un zip.
 4. En el móvil, abrid el archivo y permitid «instalar aplicaciones de origen desconocido» para esa app.
 
-Cada vez que cambie `doble-llave.html`, `app-android/` o la música, la APK se vuelve a compilar sola. Todas salen firmadas con la misma clave de depuración del proyecto (`app-android/android/app/debug.keystore`, contraseña pública `android`), así que una APK nueva se instala encima de la anterior sin perder lo guardado.
+Cada vez que cambie `doble-llave.html`, `app-android/` o la música, la APK se vuelve a compilar sola, con un número de versión mayor (1.0.N, con N el número de la compilación), que se ve al pie del inicio de la app y en el título de la Release. Para actualizar, basta con bajar la nueva e instalarla encima: no hace falta desinstalar la vieja y no se pierde lo guardado, porque todas salen firmadas con la misma clave del proyecto (`app-android/android/app/debug.keystore`, contraseña pública `android`). No la cambiéis: con otra firma, Android obliga a desinstalar. La que se publica es la compilación release, que no es depurable.
+
+Si al instalar Android dice que la app «entra en conflicto con un paquete existente», la copia instalada lleva otra firma o un número de versión mayor (por ejemplo, una compilada en vuestro ordenador con otra clave): hay que desinstalarla una vez, y desde ahí las siguientes se instalan encima.
 
 ### Opción B: en vuestro ordenador
 

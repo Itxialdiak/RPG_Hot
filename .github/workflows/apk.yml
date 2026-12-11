@@ -57,20 +57,20 @@ jobs:
       - name: Compilar la APK
         run: |
           chmod +x android/gradlew
-          cd android && ./gradlew assembleDebug --no-daemon
+          cd android && ./gradlew assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: doble-llave-apk
-          path: app-android/android/app/build/outputs/apk/debug/app-debug.apk
+          path: app-android/android/app/build/outputs/apk/release/app-release.apk
       - name: Publicar la APK para bajarla desde el móvil
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk doble-llave.apk
+          cp android/app/build/outputs/apk/release/app-release.apk doble-llave.apk
           gh release delete apk --yes --cleanup-tag 2>/dev/null || true
           gh release create apk doble-llave.apk \
             --target "$GITHUB_SHA" \
-            --title "Doble Llave para Android" \
-            --notes "Desde el móvil, toca doble-llave.apk para descargarla y ábrela para instalarla. Compilada el $(date -u +%Y-%m-%d) desde ${GITHUB_SHA::7}; cada compilación sustituye a la anterior."
+            --title "Doble Llave 1.0.$GITHUB_RUN_NUMBER" \
+            --notes "Desde el móvil, toca doble-llave.apk para descargarla y ábrela para instalarla. Si ya tienes la app, se instala encima: no hace falta desinstalar y no se pierde lo guardado. La versión (1.0.$GITHUB_RUN_NUMBER) aparece al pie del inicio de la app. Compilada el $(date -u +%Y-%m-%d) desde ${GITHUB_SHA::7}; cada compilación sustituye a la anterior."
