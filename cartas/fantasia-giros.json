@@ -34,5 +34,17 @@
   "fantasia/explicito/helechos": [
     {"id":"gb5","t":"El Ciervo Blanco","tags":["voz"],"x":"Entre los helechos aparece el ciervo blanco de Beltane, que solo se deja ver por quien desea sin miedo. Quien lea este giro dice en voz alta lo que más desea ahora mismo; si su pareja también lo desea, se cumple."},
     {"id":"gb6","t":"La Hora en que el Bosque Calla","tags":["silencio"],"x":"Llega la hora en que el Bosque calla. Durante media canción no se puede decir ni una palabra, pero se puede hacer todo lo demás."}
+  ],
+  "fantasia/piel/luciernagas": [
+    {"id":"gb1","t":"Las Luciérnagas se Posan","tags":[],"x":"Las luciérnagas se posan a vuestro alrededor y no hay que espantarlas. Durante media canción, nadie se mueve salvo las manos de quien lea este giro, que acarician la cara y el cuello de su pareja tan despacio que no se asuste ninguna luz."},
+    {"id":"gb2","t":"El Hada Curiosa","tags":["voz"],"x":"Un hada pequeña se ha escondido en el pelo de alguien y quiere saber qué pasa. En personaje, quien lea este giro le cuenta al oído a su pareja, muy bajo, lo que el hada vería si se quedara toda la noche."}
+  ],
+  "fantasia/piel/arroyo": [
+    {"id":"gb3","t":"La Nutria","tags":[],"x":"Una nutria sale del agua y os salpica. Por turnos, cada persona seca a su pareja con una toalla, despacio y entera, como si el agua del arroyo fuera un regalo que hay que recoger."},
+    {"id":"gb4","t":"El Puente de Piedras","tags":[],"x":"Para cruzar el arroyo hay que ir de piedra en piedra, de la mano. Haced como si cruzarais: id hasta el fondo de la habitación de la mano de vuestra pareja y, al llegar, un beso por cada piedra que hayáis contado."}
+  ],
+  "fantasia/piel/musgo": [
+    {"id":"gb5","t":"La Seta que Hace Hablar","tags":["confesion"],"x":"En el musgo crece una seta que hace decir la verdad a quien la huele. Por turnos, una pregunta cada persona sobre cómo le gusta que le toquen y dónde. Responde la persona, no el personaje."},
+    {"id":"gb6","t":"La Lluvia Fina","tags":[],"x":"Empieza a caer una lluvia tan fina que ni moja. Quien lea este giro hace llover sobre su pareja con las yemas de los dedos: toques muy breves por la espalda y los brazos, durante media canción, cada vez más despacio."}
   ]
 }

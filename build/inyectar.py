@@ -29,6 +29,9 @@ MODOS_NUEVOS = {
     "cotidiana/explicito": (["entrada", "sofa", "ducha"], "dormitorio"),
     "cotidiana/rol": (["cocina", "salon", "apagon"], "dormitorio"),
     "cita/cita": (["preguntas", "gustos", "camino"], "cama"),
+    "carnaval/piel": (["terciopelo", "logia", "aceites"], "alcoba"),
+    "fantasia/piel": (["luciernagas", "arroyo", "musgo"], "nido"),
+    "cotidiana/piel": (["sofa", "bano", "apagon"], "dormitorio"),
 }
 ESCENAS.update(MODOS_NUEVOS)
 PAQUETES = sorted({am.replace("/", "-") for am in ESCENAS})
@@ -44,6 +47,8 @@ GENERO = re.compile(r"\b(juntos|juntas|abrazados|abrazadas|quietos|quietas?|quie
 GENERO_OK = [
     "manos quietas", "dejar las manos quietas", "La Manos Quietas", "Las Manos Quietas",
     "las dos personas", "a la otra persona", "la otra persona", "boca pegada",
+    "las dos manos", "las dos tuyas", "todos los detalles", "todas las luces", "cada uno de sus dedos",
+    "cada una de sus líneas", "ninguna luz",
 ]
 # Las ataduras consentidas sí caben (con su propio NO); lo que se vigila es el lenguaje de dominación.
 SUMISION = re.compile(r"\b(mand[ao]s?|obedec\w*|orden[ae]s?|sumis\w*|domin(?!go)\w*|esposas|"
@@ -52,6 +57,35 @@ EXPLICITO = re.compile(r"\b(pene|vagina|vulva|cl[ií]toris|pez[oó]n\w*|genital\
                        r"masturb\w*|sexo oral|co[ñn]o|polla|culo|nalgas|teta\w*|pecho desnudo)\b", re.I)
 # Sin rodeos nombra las cosas (también sugiere la penetración), pero sin palabras soeces, sin anatomía con género
 # y sin instrucciones de dónde ni cómo: eso último no lo detecta una expresión regular y se revisa a mano.
+# A flor de piel: todo el cuerpo menos los genitales, sin penetración y sin buscar el orgasmo. Aquí no hay avisos:
+# cualquier palabra de esta lista, o una etiqueta que toque los genitales, es un error. «Genitales» solo vale
+# para dejarlos fuera («menos los genitales», «lejos de los genitales»…).
+SUAVE = re.compile(r"\b(pene|vagina|vulva|cl[ií]toris|testículo\w*|pez[oó]n\w*|teta\w*|culo|nalgas?|pubis|ingles?|entrepierna|"
+                   r"genital\w*|penetr\w*|orgasm\w*|corr[ea]rse|masturb\w*|sexo|oral|follar\w*|chupar\w*|mamada\w*|semen|eyacul\w*|"
+                   r"excita\w*|erecci\w*|"
+                   r"entre las piernas|zonas? íntimas?|interior de los muslos|cara interna del muslo|llegar al final|hasta el final)\b", re.I)
+GENITALES_FUERA = re.compile(r"\b(menos|salvo|excepto|lejos de|sin tocar|ni)( en| de)? los genitales\b", re.I)
+DUROS = {"intimo", "juguete", "solo", "borde"}
+
+
+def con_piel(c):
+    """La carta tal como sale a flor de piel: con su versión «piel», si la tiene."""
+    return dict(c, **c["piel"]) if c.get("piel") else c
+
+
+def avisos_piel(clave, c):
+    """Errores de A flor de piel en una carta o un giro (texto y etiquetas)."""
+    out = []
+    x = GENITALES_FUERA.sub("", c.get("t", "") + " " + c.get("x", ""))
+    for m in SUAVE.finditer(x):
+        out.append(f"A FLOR DE PIEL {clave} {c.get('id')}: «{m.group(0)}»")
+    for t in set(c.get("tags", [])) & DUROS:
+        out.append(f"A FLOR DE PIEL {clave} {c.get('id')}: etiqueta «{t}»")
+    if re.search(r"\bapetec", x):
+        out.append(f"A FLOR DE PIEL {clave} {c.get('id')}: la regla de la casa evita «¿te apetece?»")
+    return out
+
+
 EXPLICITO_DURO = re.compile(r"\b(pene|vagina|vulva|cl[ií]toris|testículo\w*|genital\w*|corr[ea]rse|"
                             r"co[ñn]o|polla|culo|teta\w*|follar\w*|chupar\w*|mamada\w*|semen|eyacul\w*)\b", re.I)
 
@@ -59,7 +93,7 @@ EXPLICITO_DURO = re.compile(r"\b(pene|vagina|vulva|cl[ií]toris|testículo\w*|ge
 def avisos_texto(clave, c):
     out = []
     x = c["t"] + " " + c["x"]
-    vocab = EXPLICITO_DURO if ("/explicito/" in clave or clave.startswith("cita/")) else EXPLICITO
+    vocab = EXPLICITO_DURO if ("/explicito/" in clave or clave.startswith("cita/")) else (SUAVE if "/piel/" in clave else EXPLICITO)
     for m in GENERO.finditer(x):
         trozo = x[max(0, m.start() - 12): m.end() + 12]
         if not any(ok.lower() in trozo.lower() for ok in GENERO_OK):
@@ -102,8 +136,26 @@ def main():
                 errores.append(f"Falta el mazo {k}")
                 continue
             esperado = ((6, 12) if am == "cita/cita" else (6, 9)) if esc == final else (8, 10)
-            if not esperado[0] <= len(lista) <= esperado[1]:
-                errores.append(f"{k}: {len(lista)} cartas (esperaba entre {esperado[0]} y {esperado[1]})")
+            normales = [c for c in lista if not c.get("solopiel")]
+            if not esperado[0] <= len(normales) <= esperado[1]:
+                errores.append(f"{k}: {len(normales)} cartas (esperaba entre {esperado[0]} y {esperado[1]})")
+            if am == "cita/cita":
+                # la cita a flor de piel: cada carta con su versión «piel», sin las que tocan los genitales
+                blandas = [con_piel(c) for c in lista if not c.get("nopiel")]
+                blandas = [c for c in blandas if not set(c["tags"]) & DUROS]
+                if not esperado[0] <= len(blandas) <= esperado[1]:
+                    errores.append(f"{k}: {len(blandas)} cartas a flor de piel (esperaba entre {esperado[0]} y {esperado[1]})")
+                for c in lista:
+                    if set(c.get("piel") or {}) - {"x", "t", "tags"}:
+                        errores.append(f"{k} {c['id']}: «piel» solo admite x, t y tags")
+                    for tg in (c.get("piel") or {}).get("tags", []):
+                        if tg not in etiquetas:
+                            errores.append(f"{k} {c['id']}: etiqueta desconocida «{tg}» en «piel»")
+                    if c.get("piel") or c.get("solopiel"):
+                        errores += avisos_piel(k, con_piel(c))
+                resumen.append(f"{k:32} a flor de piel: {len(blandas)} cartas, {sum(1 for c in lista if c.get('piel'))} con su versión propia")
+            elif any(c.get(x) for c in lista for x in ("piel", "solopiel", "nopiel")):
+                errores.append(f"{k}: «piel», «solopiel» y «nopiel» solo existen en la cita (el modo A flor de piel tiene sus propias cartas)")
             for c in lista:
                 for campo in ("id", "t", "tags", "x"):
                     if campo not in c:
@@ -130,8 +182,12 @@ def main():
                         errores.append(f"{k} {c['id']}: temp inválida")
                 if len(c["x"]) > 330:
                     avisos.append(f"LARGA    {k} {c['id']}: {len(c['x'])} caracteres")
-                avisos += avisos_texto(k, c)
-            if modo == "encender" and lista:
+                if modo == "piel":
+                    errores += avisos_piel(k, c)
+                    avisos += [a for a in avisos_texto(k, c) if not a.startswith("EXPLÍCITO")]
+                else:
+                    avisos += avisos_texto(k, c)
+            if modo in ("encender", "piel") and lista:
                 seda = sum(c.get("temp") == "seda" for c in lista)
                 brasa = len(lista) - seda
                 minimo = 3 if esc == final else 4
@@ -163,14 +219,19 @@ def main():
                     errores.append(f"giro {k} {g['id']}: {{R}} en un giro")
                 if len(g["x"]) > 330:
                     avisos.append(f"LARGO    giro {k} {g['id']}: {len(g['x'])} caracteres")
-                avisos += avisos_texto(k, g)
+                if "/piel/" in k:
+                    errores += avisos_piel(f"giro {k}", g)
+                    avisos += [a for a in avisos_texto(k, g) if not a.startswith("EXPLÍCITO")]
+                else:
+                    avisos += avisos_texto(k, g)
             giros[k] = v
     if giros:
         resumen.append(f"Giros de la historia: {sum(len(v) for v in giros.values())} en {len(giros)} escenas")
 
     # El trío (La tercera llave): cartas para tres, con a quién va cada una y qué parejas toca
     trio = {}
-    ESC_TRIO = {"juguetona": (["cocina", "ducha", "hamaca"], "cama"), "explicita": (["salon", "ducha", "alfombra"], "cama")}
+    ESC_TRIO = {"juguetona": (["cocina", "ducha", "hamaca"], "cama"), "explicita": (["salon", "ducha", "alfombra"], "cama"),
+                "piel": (["porche", "patio", "cojines"], "cama")}
     PARES = {"R", "T", "RT", "S1D", "S2D", "S1S2"}
     for ver, (mazos, final) in ESC_TRIO.items():
         datos = json.loads((RAIZ / "cartas" / f"trio-{ver}.json").read_text(encoding="utf-8"))
@@ -212,7 +273,13 @@ def main():
                 if len(c["x"]) > 330:
                     avisos.append(f"LARGA    {k} {c['id']}: {len(c['x'])} caracteres")
                 limpio = dict(c, t=re.sub(r"\{\w+\}", "", c["t"]), x=re.sub(r"\{\w+\}", "", c["x"]))
-                avisos += avisos_texto(f"trio/{'explicito' if ver == 'explicita' else ver}/{esc}", limpio)
+                if ver == "piel":
+                    errores += avisos_piel(k, limpio)
+                    if any(v > 1 for v in con.values()):
+                        errores.append(f"{k} {c['id']}: a flor de piel ninguna carta pasa de besos y caricias (con = 1)")
+                    avisos += [a for a in avisos_texto(k, limpio) if not a.startswith("EXPLÍCITO")]
+                else:
+                    avisos += avisos_texto(f"trio/{'explicito' if ver == 'explicita' else ver}/{esc}", limpio)
             trio[k] = lista
             sobreviven = sum(1 for c in lista if not {"desnudez", "intimo"} & set(c["tags"]))
             resumen.append(f"{k:32} {len(lista)} cartas · {sum(1 for c in lista if c.get('cfg'))} solo para tríos mixtos · sin Desnudez ni Zonas íntimas quedan {sobreviven}")

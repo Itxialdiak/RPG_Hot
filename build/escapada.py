@@ -9,13 +9,15 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from inyectar import GENERO, GENERO_OK, SUMISION, EXPLICITO  # mismos filtros que las cartas
+from inyectar import GENERO, GENERO_OK, SUMISION, EXPLICITO, SUAVE, GENITALES_FUERA, DUROS  # mismos filtros que las cartas
 
 ESTACIONES = ["primavera", "verano", "otono", "invierno"]
 ALOJAMIENTOS = ["hotel", "furgo", "acampada"]
 FASES_PROP = {"viaje": {"copi"}, "llegada": {"uno", "ambos"}, "explora": {"uno"}, "cena": {"uno", "ambos"}}
 FASES_MAZO = {"perdidos", "alcoba"}
 MINIMOS = {"viaje": 12, "llegada": 10, "explora": 16, "cena": 10, "perdidos": 8, "alcoba": 10}
+# A flor de piel: sin Perdidos, y sin lo que toca los genitales («nopiel» o etiquetas duras); «solopiel» solo sale ahí.
+MINIMOS_PIEL = {"viaje": 10, "llegada": 8, "explora": 12, "cena": 8, "alcoba": 8}
 
 
 def etiquetas_conocidas():
@@ -33,7 +35,7 @@ def revisar_texto(origen, it, avisos):
                 avisos.append(f"GÉNERO   {origen} {it['id']}.{campo}: «{m.group(0)}» … {trozo!r}")
         for m in SUMISION.finditer(txt):
             avisos.append(f"SUMISIÓN {origen} {it['id']}.{campo}: «{m.group(0)}»")
-        for m in EXPLICITO.finditer(txt):
+        for m in EXPLICITO.finditer(GENITALES_FUERA.sub('', txt)):
             avisos.append(f"EXPLÍCITO {origen} {it['id']}.{campo}: «{m.group(0)}»")
         m2 = re.search(r"(\{[RO]\}|tu pareja)\s+(enter|desnud|quiet|tumbad|sentad|dormid|vendad|atad)[oa]s?\b", txt)
         if m2:
@@ -82,6 +84,15 @@ def validar_item(origen, it, tags_ok, ids, errores, avisos):
     for t in it.get("tags", []):
         if t not in tags_ok:
             errores.append(f"{origen} {iid}: etiqueta desconocida «{t}»")
+    if it.get("solopiel") and it.get("nopiel"):
+        errores.append(f"{origen} {iid}: «solopiel» y «nopiel» a la vez")
+    if not (it.get("nopiel") or set(it.get("tags", [])) & DUROS):
+        # lo que puede salir a flor de piel no nombra los genitales (más que para dejarlos fuera)
+        for campo in ("t", "x", "suave"):
+            for m in SUAVE.finditer(GENITALES_FUERA.sub("", it.get(campo) or "")):
+                errores.append(f"A FLOR DE PIEL {origen} {iid}.{campo}: «{m.group(0)}» (márcala «nopiel» o reescríbela)")
+    elif it.get("solopiel"):
+        errores.append(f"{origen} {iid}: «solopiel» con una etiqueta que A flor de piel deja fuera")
     if len(x) > 330:
         avisos.append(f"LARGA    {origen} {iid}: {len(x)} caracteres")
     if len(it.get("suave", "")) > 260:
@@ -123,6 +134,19 @@ def cargar(completo=False):
             # piscinas compuestas: común + estación + alojamiento + combinación
             todas = [it for it in base["propuestas"] if (not it.get("est") or it["est"] == est) and (not it.get("alo") or it["alo"] == alo) and est not in it.get("noest", [])] + c.get("propuestas", [])
             tamaños = {}
+            blandas = [it for it in todas if not it.get("nopiel") and not set(it.get("tags", [])) & DUROS]
+            for f, minimo in MINIMOS_PIEL.items():
+                n = [it for it in blandas if it["f"] == f]
+                if len(n) < minimo:
+                    errores.append(f"{origen}: a flor de piel, {f} tiene {len(n)} (mínimo {minimo})")
+                if f == "alcoba":
+                    for tmp in ("seda", "brasa"):
+                        k = sum(1 for it in n if it.get("temp") == tmp)
+                        if k < 3:
+                            errores.append(f"{origen}: a flor de piel, la alcoba tiene {k} cartas {tmp} (mínimo 3)")
+            if sum(1 for it in blandas if it["f"] == "explora" and "aire" not in it.get("tags", [])) < 6:
+                errores.append(f"{origen}: a flor de piel quedan menos de 6 retos sin «Al aire libre»")
+            todas = [it for it in todas if not it.get("solopiel")]
             for f, minimo in MINIMOS.items():
                 n = [it for it in todas if it["f"] == f]
                 tamaños[f] = len(n)
@@ -136,7 +160,8 @@ def cargar(completo=False):
             sin_aire = sum(1 for it in todas if it["f"] == "explora" and "aire" not in it.get("tags", []))
             if sin_aire < 8:
                 errores.append(f"{origen}: solo {sin_aire} retos sin «Al aire libre» (si se veta, se quedan cortos)")
-            resumen.append(f"{origen:22} " + " · ".join(f"{f} {n}" for f, n in tamaños.items()) + f" · retos sin aire {sin_aire}")
+            resumen.append(f"{origen:22} " + " · ".join(f"{f} {n}" for f, n in tamaños.items()) + f" · retos sin aire {sin_aire}"
+                           + " · a flor de piel: " + " · ".join(f"{f} {sum(1 for it in blandas if it['f'] == f)}" for f in MINIMOS_PIEL))
             combos[f"{est}/{alo}"] = c
     datos = dict(base)
     datos["combos"] = combos

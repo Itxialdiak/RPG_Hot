@@ -1,0 +1,44 @@
+{
+  "trio/piel/porche": [
+    {"id":"pp1","t":"Tres manos","n":1,"tags":[],"con":{"R":1,"T":1,"RT":1},"x":"Sentaos {3} muy cerca y poned las manos una encima de otra, en el centro. Durante una canción, solo se mueven los pulgares, acariciando la mano que tengan más cerca."},
+    {"id":"pp2","t":"La cara de {R}","n":2,"tags":[],"con":{"R":1},"x":"Dibuja la cara de {R} con las yemas de los dedos, despacio: las cejas, la nariz, los pómulos, la boca. {T} mira y, al terminar, dice qué le ha gustado más ver."},
+    {"id":"pp3","t":"El pelo","n":1,"tags":[],"con":{"R":1,"RT":1},"x":"{R} se sienta delante de ti. Tú le peinas el pelo con los dedos, despacio, y {T} le acaricia las manos. Una canción, sin hablar."},
+    {"id":"pp4","t":"Al oído","n":2,"tags":["voz"],"con":{"R":1,"RT":1},"x":"Susúrrale a {R} al oído algo que te guste de su cara. Después, {T} le susurra otra cosa al otro oído. {R} elige quién le da el primer beso en la mejilla."},
+    {"id":"pp5","t":"La nuca","n":2,"tags":[],"con":{"R":1,"RT":1},"x":"Aparta el pelo de {R} y bésale la nuca, despacio, mientras {T} le sostiene las manos y le mira a los ojos."},
+    {"id":"pp6","t":"El pulso","n":2,"tags":[],"con":{"R":1,"T":1},"x":"Besa el interior de la muñeca de {R}, donde se nota el pulso, y luego la de {T}. Que {R} y {T} digan qué muñeca latía más deprisa."},
+    {"id":"pp7","t":"El brindis lento","n":1,"tags":[],"con":{"R":1,"T":1,"RT":1},"x":"Brindad {3} y bebed muy despacio, mirándoos de dos en dos. Quien aparte antes la mirada besa la mano de quien tenga a su derecha."},
+    {"id":"pp8","t":"Por encima de la ropa","n":3,"tags":[],"con":{"R":1,"RT":1},"x":"{R} se pone en medio. {T} y tú le acariciáis la espalda y los brazos por encima de la ropa, cada cual por un lado, muy despacio, durante una canción."},
+    {"id":"pp9","t":"El beso que pide {D}","n":3,"tags":[],"con":{"S1D":1,"S2D":1},"cfg":["ffm","mmf"],"x":"{D} elige un sitio de su cara o de su cuello, y {S1} y {S2} se lo besan a la vez, una boca a cada lado, hasta que {D} diga basta."}
+  ],
+  "trio/piel/patio": [
+    {"id":"pa1","t":"El aloe","n":2,"tags":["aceite"],"con":{"R":1},"x":"Úntale a {R} crema o aloe en los hombros, como después de un día de playa, despacio y con las dos manos. {T} decide cuándo está bien."},
+    {"id":"pa2","t":"Los pies de la arena","n":1,"tags":[],"con":{"R":1,"RT":1},"x":"Tú le lavas a {R} un pie en una palangana de agua tibia, y {T} le lava el que queda. Luego cada cual le seca el suyo, sin prisa."},
+    {"id":"pa3","t":"El mapa de la cala","n":2,"tags":[],"con":{"R":1},"x":"Dibuja con un dedo en la espalda de {R}, por encima o por debajo de la ropa, el mapa de la cala: la playa, las rocas, esta casa. {T} adivina qué estás dibujando."},
+    {"id":"pa4","t":"La prenda de arriba","n":3,"tags":["prenda"],"con":{"R":1,"RT":1},"x":"Si {R} quiere, quítale una prenda de arriba y bésale los hombros, mientras {T} le besa las manos. Nada más abajo de la cintura."},
+    {"id":"pa5","t":"Dos pares de manos","n":3,"tags":[],"con":{"R":1,"RT":1},"x":"{R} se tumba boca abajo. {T} y tú le masajeáis la espalda a la vez, cada cual un lado, de los hombros a la cintura y al mismo ritmo. {R} solo puede decir «más despacio» o «ahí»."},
+    {"id":"pa6","t":"El abanico","n":1,"tags":[],"con":{"R":1,"RT":1},"x":"Abanica a {R} con lo que tengas a mano mientras {T} le sopla despacio en la nuca. Cuando se le erice la piel, os cambiáis el sitio."},
+    {"id":"pa7","t":"Los brazos","n":2,"tags":[],"con":{"R":1,"T":1},"x":"Recorre a besos el brazo de {R}, de la mano al hombro, por la cara de dentro, donde la piel es más fina. Después, el de {T}. Que te digan qué brazo ha sido más lento."},
+    {"id":"pa8","t":"Mirar desde cerca","n":2,"tags":["voz"],"con":{"RT":1},"x":"{T} abraza a {R} por la espalda, por encima de la ropa, y le besa el cuello mientras tú miras desde muy cerca y les cuentas en voz baja lo que ves."},
+    {"id":"pa9","t":"Los hombros de {D}","n":3,"tags":["prenda"],"con":{"S1D":1,"S2D":1},"cfg":["ffm","mmf"],"x":"Si {D} quiere, {S1} y {S2} le quitan la prenda de arriba y le besan los hombros a la vez, cada cual el suyo, despacio, hasta que {D} diga basta."}
+  ],
+  "trio/piel/cojines": [
+    {"id":"pc1","t":"Cuatro manos","n":2,"tags":["aceite"],"con":{"R":1,"RT":1},"x":"{R} se tumba boca abajo en los cojines. {T} y tú le dais un masaje con aceite, cada cual por un lado: la espalda, los brazos y las piernas hasta la mitad del muslo. {R} solo dice «más» o «ahí»."},
+    {"id":"pc2","t":"Los pies y la cabeza","n":2,"tags":[],"con":{"R":1,"RT":1},"x":"Masajea los pies de {R} mientras {T} le acaricia la cabeza y la cara. Cuando {R} quiera, os cambiáis el sitio."},
+    {"id":"pc3","t":"El vientre","n":2,"tags":[],"con":{"R":1,"RT":1},"x":"Apoya la mejilla en el vientre de {R} y escucha cómo respira, mientras {T} le acaricia el pelo. Quedaos así una canción."},
+    {"id":"pc4","t":"La frontera","n":3,"tags":["aceite"],"con":{"R":1},"x":"Masajea con aceite las piernas de {R}, de los tobillos a la mitad del muslo y no más: la frontera de esta noche no se cruza. {T} vigila la frontera y avisa si te acercas."},
+    {"id":"pc5","t":"Besos en fila","n":3,"tags":[],"con":{"R":1,"T":1,"RT":1},"x":"Besa a {R} en el cuello. Sin separarte, {T} le besa el hombro. Después cambiáis de sitio, despacio, hasta que todo el mundo haya besado a todo el mundo en el cuello y en los hombros."},
+    {"id":"pc6","t":"¿De quién es esta mano?","n":2,"tags":["venda"],"con":{"R":1,"RT":1},"x":"{R} cierra los ojos. {T} y tú le acariciáis los brazos, la espalda y las piernas con la yema de los dedos, menos los genitales. {R} adivina qué mano es de quién."},
+    {"id":"pc7","t":"El mapa de {R}","n":3,"tags":["desnudez"],"con":{"R":1,"RT":1},"x":"Si {R} quiere quedarse sin ropa, {T} y tú recorréis su cuerpo a besos, cada cual por un lado, de los pies a la frente, menos los genitales. {R} dice cuándo se cambia de lado."},
+    {"id":"pc8","t":"Mirar","n":2,"tags":["voz"],"con":{"RT":1},"x":"{R} y {T} se acarician la cara y el cuello, muy despacio, mientras tú miras desde muy cerca. Puedes decir lo que quieres ver, pero no tocar hasta que acabe la canción."},
+    {"id":"pc9","t":"{D} en el centro","n":3,"tags":["aceite"],"con":{"S1D":1,"S2D":1},"cfg":["ffm","mmf"],"x":"{D} se tumba en el centro. {S1} y {S2} le untan de aceite a la vez, cada cual un lado del cuerpo, menos los genitales, hasta que {D} diga basta."}
+  ],
+  "trio/piel/cama": [
+    {"id":"pf1","t":"El abrazo de {3}","n":4,"tags":[],"con":{"R":1,"T":1,"RT":1},"x":"Tumbaos {3} en la cama, en un abrazo, y quedaos así una canción entera. Solo se mueven las manos, por la espalda y por el pelo."},
+    {"id":"pf2","t":"En medio","n":4,"tags":[],"con":{"R":1,"RT":1},"x":"{R} se tumba en medio. {T} y tú le abrazáis, cada cual por un lado, y respiráis a su ritmo hasta que nadie sepa quién respira por quién. Después, cambiad quién va en medio."},
+    {"id":"pf3","t":"Piel con piel","n":4,"tags":["desnudez"],"con":{"R":1,"T":1,"RT":1},"x":"Sin ropa, si a todo el mundo le gusta, meteos {3} bajo la sábana y quedaos piel con piel, con las manos en la espalda de quien tengáis al lado. Cuando el deseo apriete, respirad: esta noche se saborea sin hacer nada con él."},
+    {"id":"pf4","t":"Tres bocas","n":4,"tags":[],"con":{"R":1,"T":1,"RT":1},"x":"Besaos {3} muy despacio, de dos en dos y luego a la vez, hasta que no se sepa de quién es cada beso. Solo bocas, cuellos y manos en la cara."},
+    {"id":"pf5","t":"Lo mejor de la noche","n":4,"tags":["voz"],"con":{},"x":"Cuéntales a {R} y a {T}, en voz baja, qué ha sido lo mejor de la noche para ti. Después, que cada cual cuente lo suyo."},
+    {"id":"pf6","t":"El camino entero","n":4,"tags":["desnudez"],"con":{"R":1,"RT":1},"x":"Recorre a besos el cuerpo de {R}, de los pies a la frente, menos los genitales, mientras {T} le acaricia la cara. Despacio por todo lo demás."},
+    {"id":"pf7","t":"Lo que se queda esperando","n":4,"tags":["voz"],"con":{},"x":"Diles en voz alta a {R} y a {T} algo que te gustaría que pasara otra noche, y no lo hagáis: dejad que se quede esperando."}
+  ]
+}

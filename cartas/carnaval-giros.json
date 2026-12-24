@@ -34,5 +34,17 @@
   "carnaval/explicito/casino": [
     {"id":"gx5","t":"La Otra Cita","tags":["voz"],"x":"Llaman a la puerta del casino: es la otra cita de esta noche de quien lea este giro. En personaje, despáchala sin abrir, con la voz más tranquila del mundo, mientras su pareja se lo pone tan difícil como pueda."},
     {"id":"gx6","t":"El Último Ducado","tags":[],"x":"Habéis perdido en el Ridotto hasta el último ducado, y el casino se paga al salir. En personaje, quien lea este giro ofrece lo único que le queda: una hora entera de lo que su pareja le pida."}
+  ],
+  "carnaval/piel/terciopelo": [
+    {"id":"gv1","t":"El Relojero","tags":[],"x":"Llama a la puerta el relojero de la casa: quiere arreglar los relojes. En personaje, cada persona le da una razón para que vuelva mañana, y la razón tiene que ser algo que todavía quiere hacerle a su pareja esta noche, de lo que se puede."},
+    {"id":"gv2","t":"El Guante Perdido","tags":[],"x":"En una butaca aparece un guante de terciopelo que nadie reconoce. Quien lea este giro se lo pone, o hace como si lo llevara, y acaricia con él la cara y el cuello de su pareja durante media canción, sin decir una palabra."}
+  ],
+  "carnaval/piel/logia": [
+    {"id":"gv3","t":"La Góndola","tags":["voz"],"x":"Bajo la logia pasa una góndola y el gondolero canta. En personaje, quien lea este giro le cuenta a su pareja al oído, muy bajo, qué le gustaría que pasara en esa góndola si pudierais subir, sin saltarse la regla de esta noche."},
+    {"id":"gv4","t":"La Brisa del Lido","tags":[],"x":"Sube una brisa fresca desde el Lido. Abrazaos por la espalda y quedaos así hasta que pase, una canción entera, con las manos de quien abraza calentando la piel de su pareja."}
+  ],
+  "carnaval/piel/aceites": [
+    {"id":"gv5","t":"El Frasco sin Nombre","tags":["confesion"],"x":"En un estante hay un frasco sin etiqueta. Quien lo abre dice la verdad durante una canción. Por turnos, una pregunta cada persona sobre cómo le gusta que le toquen. Responde la persona, no el personaje."},
+    {"id":"gv6","t":"La Vela del Perfumista","tags":[],"x":"La vela del gabinete se consume y hay que esperar a que traigan otra. Mientras tanto, a oscuras, las manos siguen con lo que estaban haciendo, pero el doble de despacio."}
   ]
 }

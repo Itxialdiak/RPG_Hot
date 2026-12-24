@@ -68,7 +68,7 @@ TEMAS = {
                     for p in (500, 600) for s in ("normal", "italic")],
         "tit_peso": 600,
         "tinta": "#2B1B14", "gris": "#7A6A5E", "linea": "#D9CFC2", "oro": "#8C7142",
-        "modo": {"prohibicion": "#7C1D2B", "encender": "#A33D1B", "explicito": "#9C2A5A", "rol": "#3F3A78"},
+        "modo": {"prohibicion": "#7C1D2B", "encender": "#A33D1B", "explicito": "#9C2A5A", "rol": "#3F3A78", "piel": "#A4574E"},
         "seda": "#3F6A6E", "brasa": "#A33D1B",
     },
     "fantasia": {
@@ -77,7 +77,7 @@ TEMAS = {
                     for s in ("normal", "italic")],
         "tit_peso": 400,
         "tinta": "#1E2721", "gris": "#66705F", "linea": "#D3D6C6", "oro": "#6F7A55",
-        "modo": {"prohibicion": "#4F3868", "encender": "#9E4320", "explicito": "#8E2A4E", "rol": "#2E5E73"},
+        "modo": {"prohibicion": "#4F3868", "encender": "#9E4320", "explicito": "#8E2A4E", "rol": "#2E5E73", "piel": "#96544E"},
         "seda": "#356457", "brasa": "#9E4320",
     },
     "cotidiana": {
@@ -86,7 +86,7 @@ TEMAS = {
                     for p in (400, 600) for s in ("normal", "italic")],
         "tit_peso": 400,
         "tinta": "#2A2118", "gris": "#76695B", "linea": "#DDD3C4", "oro": "#8A6A3E",
-        "modo": {"prohibicion": "#86601A", "encender": "#A33D1B", "explicito": "#9A2D52", "rol": "#2F5873"},
+        "modo": {"prohibicion": "#86601A", "encender": "#A33D1B", "explicito": "#9A2D52", "rol": "#2F5873", "piel": "#A55A4D"},
         "seda": "#3E6577", "brasa": "#A33D1B",
     },
 }
@@ -331,8 +331,10 @@ def material_html(x):
 
 
 # ---------------------------------------------------------------- construcción
-MODOS_PDF = ["prohibicion", "encender", "explicito", "rol"]
-CUANTAS = {1: "una", 2: "dos", 3: "tres", 4: "cuatro"}
+MODOS_PDF = ["prohibicion", "encender", "explicito", "rol", "piel"]
+CUANTAS = {1: "una", 2: "dos", 3: "tres", 4: "cuatro", 5: "cinco"}
+TEMPERATURA = ("encender", "piel")   # modos en los que quien recibe elige Seda o Brasa
+DUROS = {"intimo", "juguete", "solo", "borde"}   # lo que A flor de piel deja fuera sin tener que vetarlo
 
 
 def construir(D, amb):
@@ -433,7 +435,7 @@ def construir(D, amb):
             f'<p class="lead">Las mismas reglas para las {n_av} aventuras, de la primera carta hasta el amanecer.</p>'
             f'<h2>Las señales</h2><dl class="def">{filas}</dl>'
             '<h2>Los NO</h2>'
-            '<p>Antes de empezar, leed juntos esta lista. Basta con que una persona marque algo: un NO no se explica ni se discute, y vale hasta el amanecer.</p>'
+            '<p>Antes de empezar, leed esta lista entre las dos personas. Basta con que una persona marque algo: un NO no se explica ni se discute, y vale hasta el amanecer.</p>'
             f'<ul class="casillas dos-col peq">{noes}</ul>'
             '<p class="peq">Quitad del juego las cartas que lleven algo marcado. Cada carta lo indica en su franja de abajo: miradla sin leer el resto, que la sorpresa también cuenta. Lo mismo con los giros, los Secretos, los deseos y las cartas de lo que enciende.</p>'
             '<p class="peq"><i>Fijo en todas las partidas:</i> nada de fotos ni vídeo.</p>'
@@ -481,7 +483,7 @@ def construir(D, amb):
         items = [
             (f"Recortad los {cosas} de esta aventura y separadlos por escena: cada uno lo dice arriba." if rol else
              "Recortad las cartas de esta aventura y separadlas por escena: cada carta lo dice arriba.") + " Barajad cada mazo y dejadlo boca abajo.",
-            f"Mirad juntos los NO y quitad lo que lleve algo marcado: {cosas}, " + ("giros de la historia, " if con_giros(x) else "") + f"Secretos y deseos {de(O['corto'])}.",
+            f"Repasad entre las dos personas los NO y quitad lo que lleve algo marcado: {cosas}, " + ("giros de la historia, " if con_giros(x) else "") + f"Secretos y deseos {de(O['corto'])}.",
             (f"Si queréis, cada persona escribe a solas hasta tres {cosas} secretos en las cartas en blanco, con la escena en la que quiere que salgan, y los baraja en ese mazo sin enseñarlos." if rol else
              "Si queréis, cada persona escribe a solas hasta tres cartas secretas en las cartas en blanco, con la escena en la que quiere que salgan, y las baraja en ese mazo sin enseñarlas."),
             "Cada carta que se lee en voz alta, en su sobre y por orden." + (f" {A['encontrado']['titulo'][:1].upper() + A['encontrado']['titulo'][1:]} va en un sobre aparte: solo se abre cuando un{'' if rol else 'a'} {cosa} lo pida." if m in hay_extra else ""),
@@ -555,7 +557,7 @@ def construir(D, amb):
             '<h2>Cómo funciona</h2><ul class="lista">' + "".join(f"<li>{e(r)}</li>" for r in M[m]["reglas"]) + "</ul>"
             '<h2>Antes de la noche</h2><ul class="casillas">'
             '<li>Recortad las cartas de esta aventura. Separadlas por escena y, dentro de cada una, en dos pilas: Seda y Brasa. Barajad cada pila y dejadla boca abajo.</li>'
-            f'<li>Mirad juntos los NO y quitad lo que lleve algo marcado: cartas, giros de la historia, cartas de lo que enciende, Secretos y deseos {e(de(O["corto"]))}.</li>'
+            f'<li>Repasad entre las dos personas los NO y quitad lo que lleve algo marcado: cartas, giros de la historia, cartas de lo que enciende, Secretos y deseos {e(de(O["corto"]))}.</li>'
             '<li>Cada persona coge una carta de Llave, la I o la II, y la deja delante. Sirve para saber a quién le toca recibir.</li>'
             f'<li>Las cartas que se leen en voz alta, en sus sobres y por orden. Los Secretos, barajados. Los giros de la historia, aparte. {e(CUANTAS.get(F["inicial"], F["inicial"]).capitalize())} fichas ({e(fichas_txt(F))}) para cada persona. Y dos llaves.</li></ul>'
             '</div>')
@@ -580,7 +582,7 @@ def construir(D, amb):
         ] + ([paso_giros()] if con_giros(x) else []) + [
             f'<b>{e(F["nombre"])}.</b> {e(F["explica"])}',
             f'<b>{e(O["nombre"])}.</b> En {e(lugar(orac))}, antes de la última puerta, consultadlo con las cinco cartas (página {{oraculo}}).',
-            f'<b>{e(final["corto"])}.</b> Abrid los sobres pequeños y revelad los Secretos: {e(premio(x))} Si queréis, seguid con las pilas {e(de(lugar(final)))}, con las mismas cartas de turno. Si no, ni cartas ni turnos: solo vuestros NO.',
+            f'<b>{e(final["corto"])}.</b> Abrid los sobres pequeños y revelad los Secretos: {e(premio(x))} Si queréis, seguid con las pilas {e(de(lugar(final)))}, con las mismas cartas de turno. Si no, ni cartas ni turnos: solo vuestros NO' + (', y la regla de esta noche: todo el cuerpo menos los genitales.' if m == 'piel' else '.'),
             '<b>El Libro de Visitas.</b> Esta noche o con el café de mañana, cada persona dice el momento que repetiría, una carta que cambiaría y algo que no se atrevió a pedir.',
         ]
         cuerpo3 = ('<div class="cuerpo"><h2 style="margin-top:0">La noche, paso a paso</h2><ol class="pasos peq">' + "".join(f"<li>{p}</li>" for p in pasos) + "</ol>"
@@ -592,7 +594,7 @@ def construir(D, amb):
 
     def pagina_mesa(m):
         x = X[m]
-        B, rol = m == "encender", m == "rol"
+        B, rol = m in TEMPERATURA, m == "rol"
         if rol:
             cosas = "Los giros de esta aventura, los papeles secretos, los Secretos y las cartas en blanco"
         else:
@@ -709,26 +711,29 @@ def construir(D, amb):
     def naipes_encender(m):
         x = X[m]
         out = []
+        pie_m = "Encender" if m == "encender" else nom(m)
+        piel = m == "piel"
+        regla = "Lo escribió así. Haz que pase, sin prisa y dentro de la regla:" if piel else "Lo escribió así. Haz que pase, sin prisa:"
         for s in x["escenas"]:
             for c in s.get("cartas", []):
-                out.append(naipe(e(s["nombre"]), temp(c["temp"]), e(c["t"]), f'<p>{e(con_pareja(c["x"]))}</p>', etiquetas(c), "Encender"))
-        out += giros_de(x, "Encender")
+                out.append(naipe(e(s["nombre"]), temp(c["temp"]), e(c["t"]), f'<p>{e(con_pareja(c["x"]))}</p>', etiquetas(c), pie_m))
+        out += giros_de(x, pie_m)
         for a in D["ACELERANTES"]:
-            out.append(naipe("Algo que enciende a tu pareja", "", e(a["label"]), f'<p>{e(con_pareja(a["carta"]))}</p>', etiquetas(a), "Lo que enciende"))
+            out.append(naipe("Algo que enciende a tu pareja", "", e(a["label"]), f'<p>{e(con_pareja((piel and a.get("cartaPiel")) or a["carta"]))}</p>', etiquetas(a), "Lo que enciende" + (" · A flor de piel" if piel else "")))
         for k in range(6):
-            out.append(naipe("Algo que enciende a tu pareja", "", "", '<p class="campo">Lo escribió así. Haz que pase, sin prisa:</p><div class="renglones"></div>', "", "Lo que enciende"))
+            out.append(naipe("Algo que enciende a tu pareja", "", "", f'<p class="campo">{regla}</p><div class="renglones"></div>', "", "Lo que enciende"))
         for k in range(6):
             out.append(naipe("Carta secreta", "", "",
-                             '<p class="campo">Escena: ______________</p><p class="campo">Seda □ &nbsp;&nbsp; Brasa □</p><p class="campo">Para regalar □ &nbsp;&nbsp; Para recibir □</p><p class="campo">De la Llave: I □ &nbsp;&nbsp; II □</p><div class="renglones"></div>', "", "Encender"))
+                             '<p class="campo">Escena: ______________</p><p class="campo">Seda □ &nbsp;&nbsp; Brasa □</p><p class="campo">Para regalar □ &nbsp;&nbsp; Para recibir □</p><p class="campo">De la Llave: I □ &nbsp;&nbsp; II □</p><div class="renglones"></div>', "", pie_m))
         for dueño in ("I", "II"):
             for quien in ("I", "I", "II", "II"):
-                out.append(naipe("Carta de turno", "", "", f'<div class="centro">{llaves_mini()}<div class="grande">{quien}</div><p>Recibe la Llave {quien}</p></div>', "", "Encender"))
+                out.append(naipe("Carta de turno", "", "", f'<div class="centro">{llaves_mini()}<div class="grande">{quien}</div><p>Recibe la Llave {quien}</p></div>', "", pie_m))
         for quien in ("I", "II"):
-            out.append(naipe("Llave", "", "", f'<div class="centro">{llaves_mini()}<div class="grande">{quien}</div><p class="peq">Déjala delante de ti. Tu montón de lo que te enciende va a su lado, boca abajo.</p></div>', "", "Encender"))
+            out.append(naipe("Llave", "", "", f'<div class="centro">{llaves_mini()}<div class="grande">{quien}</div><p class="peq">Déjala delante de ti. Tu montón de lo que te enciende va a su lado, boca abajo.</p></div>', "", pie_m))
         for sec in x["secretos"]:
-            out.append(secreto(sec, "Encender"))
+            out.append(secreto(sec, pie_m))
         for k in range((-len(out)) % 9):
-            out.append(naipe("Algo que enciende a tu pareja", "", "", '<p class="campo">Lo escribió así. Haz que pase, sin prisa:</p><div class="renglones"></div>', "", "Lo que enciende"))
+            out.append(naipe("Algo que enciende a tu pareja", "", "", f'<p class="campo">{regla}</p><div class="renglones"></div>', "", "Lo que enciende"))
         return out
 
     def naipes_oraculo():
@@ -737,6 +742,8 @@ def construir(D, amb):
             if d.get("modo") and d["modo"] not in modos:
                 continue
             pie = "Deseo · solo en " + nom(d["modo"]) if d.get("modo") else "Deseo"
+            if "piel" in modos and not d.get("modo") and (d.get("nopiel") or set(d.get("tags", [])) & DUROS):
+                pie += " · no en " + nom("piel")
             out.append(naipe(e(O["nombre"]), "", "", f'<p style="font-size:11pt;line-height:1.38;margin-top:6mm">{e(d["x"])}</p>', etiquetas(d), pie))
         for k in range(6):
             out.append(naipe(e(O["nombre"]), "", "", '<p style="font-size:11pt;margin-top:6mm">Esta noche, …</p><div class="renglones"></div>', "", "Deseo en blanco"))
@@ -755,12 +762,14 @@ def construir(D, amb):
         ]
         solo = [m for m in modos if any(d.get("modo") == m for d in D["ORACULO"])]
         aviso = (" y los que digan «solo en " + " o ".join(nom(m) for m in solo) + "» si jugáis otra aventura") if solo else ""
+        if "piel" in modos:
+            aviso += ", y los que digan «no en " + nom("piel") + "» si jugáis esa"
         return libro.hoja(
             '<div class="cuerpo">'
             f'<h1>{e(O["nombre"])}</h1>'
             '<p class="lead">Descubre lo que deseáis a la vez sin revelar lo que solo desea una persona: si tú quieres algo y tu pareja no, nunca sabrá que lo querías.</p>'
             '<h2>Antes de consultarlo</h2>'
-            f'<p>Quitad los deseos con algo marcado en los NO{e(aviso)}, barajad los demás y robad seis. Si queréis, añadid hasta dos escritos por vosotros en los deseos en blanco.</p>'
+            f'<p>Quitad los deseos con algo marcado en los NO{e(aviso)}, barajad los demás y robad seis. Si queréis, añadid hasta dos de vuestra cosecha en los deseos en blanco.</p>'
             '<h2>Con cinco cartas</h2><p>Para cada deseo, uno a uno, leedlo en voz alta y después:</p>'
             '<ol class="pasos">' + "".join(f"<li>{e(p)}</li>" for p in pasos) + "</ol>"
             '<p>Si el deseo es de las dos personas, dejadlo boca arriba a la vista. Si no, '
@@ -858,13 +867,14 @@ def construir(D, amb):
     paginas["comun"] = (ini, len(libro.paginas))
     for m in modos:
         ini = len(libro.paginas) + 1
-        if m == "encender":
+        if m in TEMPERATURA:
             reglas_encender(m)
-            refs["{privada}"] = hoja_privada(m)
+            if "{privada}" not in refs:
+                refs["{privada}"] = hoja_privada(m)
         else:
             reglas_turnos(m)
         cartas = [carta_escena(m, s) for s in X[m]["escenas"]]
-        naipes = hojas_de_naipes(libro, naipes_encender(m) if m == "encender" else naipes_turnos(m), ac[m], "")
+        naipes = hojas_de_naipes(libro, naipes_encender(m) if m in TEMPERATURA else naipes_turnos(m), ac[m], "")
         refs[f"{{cartas_{m}}}"] = rango(cartas)
         refs[f"{{naipes_{m}}}"] = rango(naipes)
         paginas[m] = (ini, len(libro.paginas))

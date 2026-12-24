@@ -34,5 +34,17 @@
   "cotidiana/explicito/ducha": [
     {"id":"gx11","t":"Se Acaba el Agua Caliente","tags":[],"x":"Se acaba el agua caliente. A partir de ahora el calor tiene que salir de vuestros cuerpos: durante una canción, nadie se separa ni un centímetro."},
     {"id":"gx12","t":"Las Siete en Punto","tags":["voz"],"x":"Suena el timbre: son las siete y es la cerrajería, puntual por una vez. Nadie va a abrir. Quien lea este giro le dice a su pareja al oído, sin eufemismos, por qué esta tarde ya no hacen falta las llaves, y se lo demuestra mientras el timbre insiste."}
+  ],
+  "cotidiana/piel/sofa": [
+    {"id":"gs1","t":"El Vecino del Quinto","tags":[],"x":"Llaman al timbre: es el vecino del quinto, que pregunta si tenéis sal. Nadie se mueve del sofá. Quien lea este giro dice en voz alta, en personaje, que no hay nadie en casa, mientras acaricia la cara de su pareja."},
+    {"id":"gs2","t":"La Película","tags":[],"x":"En la tele empieza una película que nadie va a ver. Mientras dure la primera escena, quien lea este giro acaricia el pelo de su pareja sin apartar los ojos de la pantalla, como si de verdad le interesara la película."}
+  ],
+  "cotidiana/piel/bano": [
+    {"id":"gw1","t":"El Agua se Enfría","tags":[],"x":"El calentador hace un ruido raro y el agua empieza a salir tibia. Mientras vuelve a calentarse, abrazaos envueltos en la misma toalla, sin hablar, hasta contar treinta respiraciones."},
+    {"id":"gw2","t":"El Bote sin Etiqueta","tags":["confesion"],"x":"En el armario del baño hay un bote de crema sin etiqueta. Quien lo abre dice la verdad durante una canción. Por turnos, una pregunta cada persona sobre cómo le gusta que le toquen. Responde la persona, no el personaje."}
+  ],
+  "cotidiana/piel/apagon": [
+    {"id":"gx1","t":"La Linterna sin Pilas","tags":[],"x":"La linterna se queda sin pilas. A oscuras del todo, durante media canción, quien lea este giro dibuja con un dedo en la espalda de su pareja la casa entera: las habitaciones, el pasillo y la puerta de enfrente."},
+    {"id":"gx2","t":"Voces en la Escalera","tags":["voz"],"x":"En la escalera, el vecindario comenta el apagón. En personaje, quien lea este giro le cuenta a su pareja al oído, muy bajo, qué diría esa gente si supiera cómo estáis pasando la tarde."}
   ]
 }

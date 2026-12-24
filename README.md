@@ -1,12 +1,14 @@
 # Doble Llave
 
-Juegos de rol para dos, para encender una noche (o una tarde) poco a poco. Tres ambientaciones (*La última noche de Carnaval*, *El Bosque del Velo* y *La puerta de enfrente*), cada una con cuatro modos: **Con prohibiciones**, **Encender poco a poco**, **Sin rodeos** y **Con guion**. Cada escena trae su música, dentro de la app.
+Juegos de rol para dos, para encender una noche (o una tarde) poco a poco. Tres ambientaciones (*La última noche de Carnaval*, *El Bosque del Velo* y *La puerta de enfrente*), cada una con cinco modos: **Con prohibiciones**, **Encender poco a poco**, **Sin rodeos**, **Con guion** y **A flor de piel**, el más suave: caricias por todo el cuerpo menos los genitales, sin penetración y sin buscar el orgasmo. Cada escena trae su música, dentro de la app.
 
 Y tres juegos aparte:
 
 - **Una escapada de verdad**, para un viaje real: sin personajes, con propuestas que llegan solas desde que salís de casa hasta la alcoba. Está pensado para la app de Android, que avisa aunque el móvil esté bloqueado, y se puede jugar con un móvil o con dos.
 - **La primera cita**, para una primera cita de verdad o para jugar a que lo es: preguntas que suben, una lista secreta de lo que os gusta a la vez y un final que solo propone eso. Pensada para dos móviles, se juega igual con uno.
-- **La tercera llave**, para tres personas: una versión para ir calentando y otra sin rodeos, y cada cual decide en secreto hasta dónde quiere llegar con cada una de las otras dos.
+- **La tercera llave**, para tres personas: una versión para ir calentando, otra sin rodeos y otra a flor de piel, y cada cual decide en secreto hasta dónde quiere llegar con cada una de las otras dos.
+
+La escapada y la cita también se pueden jugar a flor de piel: se elige en su preparación.
 
 El mismo juego existe de cuatro formas, todas sacadas de los mismos datos:
 
@@ -15,9 +17,9 @@ El mismo juego existe de cuatro formas, todas sacadas de los mismos datos:
 | Un solo archivo HTML | `doble-llave.html` | Abrirlo en cualquier navegador, sin instalar nada. |
 | Web instalable (PWA) | `web/` | Publicarla en una URL; en Android se instala como una app y funciona sin conexión. |
 | App de Android (APK) | `app-android/` | La misma web dentro de una app: botón Atrás, pantalla encendida mientras hay cartas, compartir nativo y los avisos de la escapada. |
-| Cuadernos para imprimir | `salida/*.pdf` | Jugar sin pantallas: reglas, cartas recortables, sobres, fichas. Uno por ambientación con sus cuatro modos (unas 80 páginas: se imprime solo el que se vaya a jugar). La escapada, la cita y el trío no tienen versión impresa: dependen de la app (los avisos, la lista que se cruza, los límites de cada par). |
+| Cuadernos para imprimir | `salida/*.pdf` | Jugar sin pantallas: reglas, cartas recortables, sobres, fichas. Uno por ambientación con sus cinco modos (unas 100 páginas: se imprime solo el que se vaya a jugar). La escapada, la cita y el trío no tienen versión impresa: dependen de la app (los avisos, la lista que se cruza, los límites de cada par). |
 
-## Los cuatro modos
+## Los cinco modos
 
 | Modo | Cómo se juega |
 |---|---|
@@ -25,24 +27,33 @@ El mismo juego existe de cuatro formas, todas sacadas de los mismos datos:
 | **Encender poco a poco** | En cada turno una persona recibe y elige la temperatura, Seda o Brasa; la otra lee la carta en silencio. Pensado para el deseo que llega cuando ya se está disfrutando. |
 | **Sin rodeos** | Por turnos, y el más explícito: las cartas llaman a las cosas por su nombre y sugieren más (también la penetración, siempre «si queréis» y al ritmo de quien recibe), sin palabras soeces, sin anatomía con género y sin instrucciones de dónde ni cómo. Cada escena pone una condición en vez de una prohibición (la ropa que cae no vuelve) y las fichas sirven para pedir más. |
 | **Con guion** | Más rol que cartas. Cada escena trae una situación, un papel secreto para cada persona (qué quiere su personaje, qué sabe y qué esconde) y un mazo de giros que empujan la historia y la temperatura. Los papeles se reparten al azar al empezar y se mantienen toda la noche; la historia es la misma de la ambientación, contada desde dentro: en Carnaval, una noche que quedó a medias hace un año; en el Bosque, un trato con las hadas que vence esta noche; en la tarde de lluvia, unas llaves que nunca se perdieron. |
+| **A flor de piel** | Como Encender (quien recibe elige Seda o Brasa), pero al revés que Sin rodeos: todo el cuerpo menos los genitales, de principio a fin. Sin penetración y sin buscar el orgasmo, para disfrutar de la piel sin meta y dejar que el deseo crezca. |
 
-En los tres modos con cartas, cada escena con mazo trae además dos **giros de la historia** («Un giro de la historia»): algo que pasa y un gesto para jugarlo en personaje. Son opcionales: quien quiera ir solo a las cartas, los deja pasar.
+En los cuatro modos con cartas, cada escena con mazo trae además dos **giros de la historia** («Un giro de la historia»): algo que pasa y un gesto para jugarlo en personaje. Son opcionales: quien quiera ir solo a las cartas, los deja pasar.
 
 Los NO tienen tres etiquetas nuevas, **Juguetes**, **Tocarse** y **Al borde**, que solo aparecen si alguna carta de la partida las usa. Si lo marcado deja una escena con menos de tres cartas (la Venda en la tercera escena, o Desnudez y Zonas íntimas en Sin rodeos), la app lo avisa antes de empezar.
 
+### A flor de piel
+
+La regla de la noche no cambia en ningún momento: los genitales se quedan fuera del juego. Lo demás se va abriendo escena a escena, y cada sala dice qué se toca: primero las manos, la cara, el cuello y el pelo, con lo demás por encima de la ropa; después los hombros, los brazos, la espalda y los pies, y la ropa que estorbe puede caer; en la tercera sala y en el final, todo el cuerpo menos los genitales, con aceite si queréis. Brasa no quiere decir acercarse: quiere decir más piel, más presión, más besos.
+
+- Las cartas son propias de este modo (`cartas/<ambientación>-piel.json`): Carnaval para los relojes en la Sala de Terciopelo, la Logia de la Luna y el Gabinete de los Aceites; el Bosque, la noche del rocío, en el Claro de las Luciérnagas, el Arroyo Tibio y el Lecho de Musgo; la tarde de lluvia, en el sofá, el baño y el apagón. Las fichas paran el reloj (que lo que pasa dure una canción más): Perlas, Vilanos y Ratitos.
+- Los NO no ofrecen Zonas íntimas, Juguetes, Tocarse ni Al borde: el modo ya los deja fuera. El oráculo trae sus propios deseos y quita los que no caben; lo que enciende a cada cual sale en su versión a flor de piel.
+- La última escena mantiene la regla hasta el amanecer. El deseo que se queda encendido no es una deuda: es parte del juego.
+
 ## La puerta de enfrente
 
-La ambientación cotidiana: una tarde, no una noche, y en vuestra casa tal como es. Un sábado de lluvia, alguien del rellano se queda sin llaves y llama a la puerta de enfrente; la cerrajería no llega hasta las siete. Se juega con papeles (no sois vosotros, sino gente del edificio: «la bici del portal», «el turno de noche»…), sin disfraces ni nada raro: una toalla, café, una manta, una vela para el apagón. Escribe las cartas «el edificio».
+La ambientación cotidiana: una tarde, no una noche, y en vuestra casa tal como es. Un sábado de lluvia, alguien del rellano se queda sin llaves y llama a la puerta de enfrente; la cerrajería no llega hasta las siete. Se juega con papeles (no jugáis como sois, sino como gente del edificio: «la bici del portal», «el turno de noche»…), sin disfraces ni nada raro: una toalla, café, una manta, una vela para el apagón. Escribe las cartas «el edificio».
 
-| | Con prohibiciones | Encender poco a poco | Sin rodeos | Con guion |
-|---|---|---|---|---|
-| El rellano | No os toquéis | La mirada y la palabra | Solo se habla, y claro | No os toquéis |
-| I | La cocina | La cocina | La entrada | La cocina |
-| II | El salón | El baño | El sofá | El salón |
-| III | El apagón | El apagón | La ducha | El apagón |
-| IV | El dormitorio | El dormitorio | El dormitorio | El dormitorio |
+| | Con prohibiciones | Encender poco a poco | Sin rodeos | Con guion | A flor de piel |
+|---|---|---|---|---|---|
+| El rellano | No os toquéis | La mirada y la palabra | Solo se habla, y claro | No os toquéis | Solo las manos y la palabra |
+| I | La cocina | La cocina | La entrada | La cocina | El sofá |
+| II | El salón | El baño | El sofá | El salón | El baño |
+| III | El apagón | El apagón | La ducha | El apagón | El apagón |
+| IV | El dormitorio | El dormitorio | El dormitorio | El dormitorio | El dormitorio |
 
-Las fichas son Favores (con prohibiciones y con guion), Antojos (encender) y Vales (sin rodeos); el oráculo, «las notas de la nevera». Tiene su cuaderno para imprimir, como las otras dos.
+Las fichas son Favores (con prohibiciones y con guion), Antojos (encender), Vales (sin rodeos) y Ratitos (a flor de piel); el oráculo, «las notas de la nevera». Tiene su cuaderno para imprimir, como las otras dos.
 
 ## La música
 
@@ -57,7 +68,7 @@ Cada escena suena con una o dos listas elegidas para ella (barroco y clavecín e
 
 Se elige la estación (primavera, verano, otoño o invierno) y dónde se duerme (hotel u hostal en un pueblo, furgoneta camperizada o acampada): 12 combinaciones, cada una con sus propuestas, sus cartas para perderse (12 o 13) y su alcoba (16 o 17). Las propuestas se componen por capas: comunes, de la estación, del alojamiento y de la combinación.
 
-El juego va por fases, y sois vosotros quienes marcáis en cuál estáis:
+El juego va por fases, y en cuál estáis lo marcáis en la app:
 
 | Fase | Qué pasa |
 |---|---|
@@ -69,6 +80,8 @@ El juego va por fases, y sois vosotros quienes marcáis en cuál estáis:
 | La alcoba | La carta del sitio, las cartas que escribisteis antes de salir, el oráculo si queréis y el mazo de la alcoba. |
 
 Con «Fases» se puede saltar a cualquiera, también hacia atrás: para el día siguiente o para el viaje de vuelta. «Pausa» detiene las propuestas media hora, una hora o hasta quitarla, y «Rojo» las pausa siempre. Si vetáis «Al aire libre», desaparecen Perdidos y los retos de fuera.
+
+**A flor de piel.** En la preparación se elige «Como siempre» o «A flor de piel». A flor de piel, no salen las propuestas, los retos ni las cartas que tocan los genitales o van hacia ellos (las que llevan Zonas íntimas, Juguetes, Tocarse o Al borde, y las marcadas `"nopiel"` en `escapada/`), Perdidos se queda para otra escapada y la alcoba suma ocho cartas propias (`"solopiel"` en `escapada/base.json`). Con dos móviles, la llave lleva la elección.
 
 ### Los avisos
 
@@ -105,6 +118,8 @@ Para una primera cita de verdad o para jugar a que lo es: se elige al empezar. J
 
 La lista secreta tiene trece deseos, de «besarnos sin mirar el reloj» a la penetración con protección. Cada cual marca a solas y solo aparece lo que habéis marcado las dos personas. Las cartas del final que dependen de un deseo (`"d"` en `cartas/cita-cita.json`) solo salen si ese deseo ha coincidido; sin lista, el final se queda en lo que vale para cualquiera. Con dos móviles, cada cual roba de su mitad del mazo y la lista se cruza con un QR; con uno, el móvil pasa de mano en mano con cortina. Hay una carta para hablar de preservativos antes de la cama, y si es una cita de verdad, la app recuerda llevar cada cual su forma de volver.
 
+**A flor de piel.** En la preparación se elige hasta dónde llega la cita. A flor de piel es la misma cita, con la regla de todo el cuerpo menos los genitales: la lista se queda en diez deseos (sin los que tocan los genitales, y con uno propio, los besos por la espalda), la carta de los preservativos se convierte en decir la regla en voz alta y la última carta solo propone caricias, besos y piel. Las cartas que lo necesitan traen su versión en `"piel"`, y las que solo existen a flor de piel van marcadas `"solopiel"`. Con dos móviles, la llave lleva la elección.
+
 ## La tercera llave
 
 Para tres personas y un solo móvil que va de mano en mano. Al empezar:
@@ -115,13 +130,15 @@ Para tres personas y un solo móvil que va de mano en mano. Al empezar:
 
 Cada carta dice qué parejas toca y con qué intensidad (`"con"` en `cartas/trio-*.json`), y la app la reparte entre quienes lo han permitido, o no la saca. Se lee en voz alta: en un trío, todo el mundo tiene que saber qué viene. Las puertas se abren con tres llaves, y la regla de la casa es que nadie se queda fuera.
 
-| Calentando | Sin rodeos |
-|---|---|
-| La terraza: nada de besos todavía | La terraza: nada de manos, una prenda menos cada cual |
-| La cocina: manos por encima de la ropa, besos en la cara y el cuello | El salón: lo que se quita, no vuelve |
-| La ducha de fuera: lo que se queda puesto lo decide quien lo lleva | La ducha: aquí no hay ropa |
-| La hamaca: una persona en el centro, las otras dos le cuidan | La alfombra: alguien en el centro, que solo recibe |
-| La cama grande | La cama grande: también penetración, entre quienes marcaron «todo» y si a quien la recibe le gusta |
+| Calentando | Sin rodeos | A flor de piel |
+|---|---|---|
+| La terraza: nada de besos todavía | La terraza: nada de manos, una prenda menos cada cual | La terraza: nada de besos todavía |
+| La cocina: manos por encima de la ropa, besos en la cara y el cuello | El salón: lo que se quita, no vuelve | El porche: manos, cara, cuello y pelo |
+| La ducha de fuera: lo que se queda puesto lo decide quien lo lleva | La ducha: aquí no hay ropa | El patio de la parra: también hombros, brazos, espalda y pies |
+| La hamaca: una persona en el centro, las otras dos le cuidan | La alfombra: alguien en el centro, que solo recibe | Los cojines: todo el cuerpo menos los genitales |
+| La cama grande | La cama grande: también penetración, entre quienes marcaron «todo» y si a quien la recibe le gusta | La cama grande: la regla sigue hasta el amanecer |
+
+A flor de piel, ninguna carta pasa de besos y caricias, así que entre cada par solo cuenta si se quiere contacto o solo mirar.
 
 ## Guardado
 
@@ -174,7 +191,7 @@ En Android, abrid la URL en Chrome → menú → **Instalar aplicación**. En iP
 
 ## Cambiar o añadir cartas
 
-Las cartas están en `cartas/<ambientación>-<modo>.json`, una por línea, y los giros de la historia en `cartas/<ambientación>-giros.json`. Las de la cita, en `cartas/cita-cita.json`, y las del trío en `cartas/trio-juguetona.json` y `cartas/trio-explicita.json`: en estas, `{R}` y `{T}` son las otras dos personas, `{S1}`, `{S2}` y `{D}` las del mismo sexo y la otra en los tríos mixtos, `{3}` el grupo, y `"con"` dice qué parejas toca cada carta (`R`, `T`, `RT`, `S1D`, `S2D`, `S1S2`) y si basta con besos y caricias (1) o hace falta «todo» (2). Las cartas que se leen en voz alta, los papeles de Con guion, los Secretos y el oráculo están en `build/plantilla.html`. Las de la escapada, en `escapada/`: `base.json` (lo común, lo de cada estación y lo de cada alojamiento, más las fases, la seguridad y el material) y un archivo por combinación, `<estación>-<alojamiento>.json`, con su título, sus consejos, sus cartas de Perdidos y de la alcoba y sus propuestas. `python3 build/escapada.py --completo` las valida por separado: tamaños por fase, equilibrio Seda/Brasa, versión suave de cada reto, retos de sobra sin «Al aire libre» y los mismos avisos de lenguaje que las cartas.
+Las cartas están en `cartas/<ambientación>-<modo>.json`, una por línea, y los giros de la historia en `cartas/<ambientación>-giros.json`. Las de la cita, en `cartas/cita-cita.json`, y las del trío en `cartas/trio-juguetona.json`, `cartas/trio-explicita.json` y `cartas/trio-piel.json`: en estas, `{R}` y `{T}` son las otras dos personas, `{S1}`, `{S2}` y `{D}` las del mismo sexo y la otra en los tríos mixtos, `{3}` el grupo, y `"con"` dice qué parejas toca cada carta (`R`, `T`, `RT`, `S1D`, `S2D`, `S1S2`) y si basta con besos y caricias (1) o hace falta «todo» (2). Las cartas que se leen en voz alta, los papeles de Con guion, los Secretos y el oráculo están en `build/plantilla.html`. Las de la escapada, en `escapada/`: `base.json` (lo común, lo de cada estación y lo de cada alojamiento, más las fases, la seguridad y el material) y un archivo por combinación, `<estación>-<alojamiento>.json`, con su título, sus consejos, sus cartas de Perdidos y de la alcoba y sus propuestas. `python3 build/escapada.py --completo` las valida por separado: tamaños por fase, equilibrio Seda/Brasa, versión suave de cada reto, retos de sobra sin «Al aire libre» y los mismos avisos de lenguaje que las cartas.
 
 Después de tocarlas:
 
@@ -184,7 +201,7 @@ node herramientas/construir-web.mjs    # regenera web/
 cd app-android && npm run sync         # actualiza la app
 ```
 
-`inyectar.py` comprueba el número de cartas por escena, el equilibrio Seda/Brasa, las etiquetas de los NO y avisa de lenguaje con género, de dominación o más explícito de lo que permite cada modo (Sin rodeos admite más vocabulario, pero no palabras soeces ni anatomía con género). Lo que no detecta una expresión regular, como una carta que dé instrucciones de dónde o cómo, se revisa a mano. Cada carta lleva sus etiquetas (Desnudez, Zonas íntimas, Ataduras…): si una carta pide algo, tiene que llevar su etiqueta, porque es lo que permite vetarla.
+`inyectar.py` comprueba el número de cartas por escena, el equilibrio Seda/Brasa, las etiquetas de los NO y avisa de lenguaje con género, de dominación o más explícito de lo que permite cada modo (Sin rodeos admite más vocabulario, pero no palabras soeces ni anatomía con género). En A flor de piel no avisa: da error si una carta, un giro o una versión `"piel"` lleva Zonas íntimas, Juguetes, Tocarse o Al borde, o nombra los genitales para algo que no sea dejarlos fuera («menos los genitales»), y `escapada.py` hace lo mismo con todo lo que la escapada deja salir a flor de piel. Lo que no detecta una expresión regular, como una carta que dé instrucciones de dónde o cómo, se revisa a mano. Cada carta lleva sus etiquetas (Desnudez, Zonas íntimas, Ataduras…): si una carta pide algo, tiene que llevar su etiqueta, porque es lo que permite vetarla.
 
 Para regenerar los PDF hace falta Python con Playwright y Chrome o Chromium:
 

@@ -1,0 +1,45 @@
+{
+  "cotidiana/piel/sofa": [
+    {"id":"ms1","temp":"seda","t":"Los Pies Fríos","tags":[],"x":"Que {R} ponga los pies en tu regazo, bajo la manta. Masajéalos con los pulgares, del talón a los dedos, apretando un poco más donde suspire. Cuando estén calientes, bésale el empeine."},
+    {"id":"ms2","temp":"seda","t":"El Pelo","tags":[],"x":"Que {R} apoye la cabeza en tus piernas. Acaríciale el pelo de la frente a la nuca, despacio, como a alguien a quien le está entrando el sueño. Cada pocas pasadas, rasca muy suave detrás de las orejas."},
+    {"id":"ms3","temp":"seda","t":"El Teclado","tags":[],"x":"Bajo la manta, coge la mano de {R} y recorre con un dedo cada uno de sus dedos, el dorso, los nudillos y la palma, como quien aprende un teclado nuevo. Sin mirar: solo por el tacto."},
+    {"id":"ms4","temp":"seda","t":"La Cara a Oscuras","tags":[],"x":"Con las yemas de los dedos, dibuja la cara de {R} como si quisieras aprendértela para reconocerla a oscuras: las cejas, la nariz, los pómulos, la boca. Despacio, y dos veces."},
+    {"id":"ms5","temp":"seda","t":"La Lluvia","tags":["silencio"],"x":"Durante una canción nadie habla: solo se oye la lluvia. Mientras tanto, acaricia el brazo de {R} por encima de la ropa, de la muñeca al hombro, al ritmo de las gotas en la ventana."},
+    {"id":"ms6","temp":"brasa","t":"El Cuello del Jersey","tags":[],"x":"Aparta el cuello del jersey de {R} lo justo y besa su cuello, de la oreja al hombro, muy despacio y con la boca entreabierta. Una canción entera, sin ir a ningún otro sitio."},
+    {"id":"ms7","temp":"brasa","t":"Un Beso de Sofá","tags":[],"x":"Bésale en la boca como se besa en un sofá un sábado de lluvia: largo, sin prisa y sin ningún plan para después. Si alguien se ríe, se empieza otra vez."},
+    {"id":"ms8","temp":"brasa","t":"Lo que Callaste en el Ascensor","tags":["voz"],"x":"Dile a {R} al oído lo que pensabas de su cara cada mañana en el ascensor y nunca le dijiste. Después, besa cada cosa que hayas nombrado."},
+    {"id":"ms9","temp":"brasa","t":"Por Encima del Jersey","tags":[],"x":"Abraza a {R} por detrás, en el sofá, y recorre su espalda con las dos manos por encima de la ropa, apretando un poco, de los hombros a la cintura. Mientras tanto, besa su nuca."}
+  ],
+  "cotidiana/piel/bano": [
+    {"id":"mb1","temp":"seda","t":"El Champú","tags":["agua"],"x":"Lávale el pelo a {R}, en la ducha o en el lavabo, con agua caliente y mucha espuma. Masajea su cabeza con las yemas de los dedos, despacio, y aclárale con la mano de visera para que no le caiga en los ojos."},
+    {"id":"mb2","temp":"seda","t":"El Espejo Empañado","tags":[],"x":"Escribe con el dedo en el espejo empañado algo que te guste de {R}. Mientras lo lee, rodéale con los brazos por la espalda y apoya la barbilla en su hombro."},
+    {"id":"mb3","temp":"seda","t":"La Toalla del Radiador","tags":["prenda"],"x":"Quítale a {R} una prenda de arriba, si quiere, y envuélvele los hombros con la toalla caliente del radiador. Sécale despacio a través de la toalla, aunque no haya agua que secar."},
+    {"id":"mb4","temp":"seda","t":"Los Nudos de la Semana","tags":[],"x":"Ponte detrás de {R} y masajea sus hombros con los pulgares, buscando los nudos de la semana, uno a uno. Cuando encuentres uno, quédate ahí hasta que se deshaga."},
+    {"id":"mb5","temp":"brasa","t":"El Vapor","tags":["prenda"],"x":"Con el baño lleno de vapor, quítale a {R} una prenda de arriba, si quiere, y besa la piel que aparece: los hombros, los brazos, la espalda. Ni un beso más abajo de la cintura todavía."},
+    {"id":"mb6","temp":"brasa","t":"La Espuma","tags":["agua","desnudez"],"x":"Si os gusta, meteos a la vez en la ducha. Enjabona la espalda, los hombros y los brazos de {R} con las manos llenas de espuma, despacio, y aclárale con el agua bien caliente. Esta vez, solo eso."},
+    {"id":"mb7","temp":"brasa","t":"La Crema","tags":["aceite"],"x":"Unta crema o aceite en la espalda de {R}, a la vista o por debajo de la ropa, con las dos manos y todo el peso de tu cuerpo, de la nuca a la cintura. Después, con las uñas, el mismo camino muy suave."},
+    {"id":"mb8","temp":"brasa","t":"Las Gotas","tags":[],"x":"Si {R} sale de la ducha, sécale sin toalla: con la boca, gota a gota, por los hombros, la espalda y los brazos. Lo que no alcances con la boca, con la toalla caliente."},
+    {"id":"mb9","temp":"brasa","t":"Bajo el Agua","tags":["agua","desnudez"],"x":"Bajo el agua caliente, ponte detrás de {R} y deja que la ducha os caiga a la vez sobre los hombros. Tus manos, en su cintura; tu boca, en su nuca. Una canción entera."}
+  ],
+  "cotidiana/piel/apagon": [
+    {"id":"mp1","temp":"seda","t":"A Ciegas","tags":[],"x":"A oscuras del todo, busca la mano de {R} sin hablar y, desde ahí, encuentra lo demás: el brazo, el hombro, el cuello, la cara. Al llegar a la boca, un beso, y vuelta a empezar por la mano."},
+    {"id":"mp2","temp":"seda","t":"La Linterna","tags":[],"x":"Con la linterna o la vela, ilumina un trozo de piel de {R} y acarícialo solo mientras esté iluminado: un hombro, una mano, una rodilla, el cuello. Cuando muevas la luz, la caricia la sigue."},
+    {"id":"mp3","temp":"seda","t":"La Crema a Oscuras","tags":["aceite"],"x":"Unta crema en las piernas de {R}, de los tobillos a las rodillas, con las palmas enteras y sin prisa. Al llegar a las rodillas, vuelve a los tobillos: a oscuras, todo dura el doble."},
+    {"id":"mp4","temp":"seda","t":"La Respiración","tags":[],"x":"Apoya la mano abierta en el vientre de {R}, por encima o por debajo de la ropa, y déjala ahí sin moverla. Respira al ritmo de su vientre una canción entera, y dile al oído cuándo has dejado de distinguir qué respiración es de quién."},
+    {"id":"mp5","temp":"seda","t":"Los Costados","tags":["pluma"],"x":"Con {R} boca abajo, recorre sus costados con las yemas de los dedos, de las axilas a las caderas, tan suave que dude de si le estás tocando. Si se ríe, más despacio todavía."},
+    {"id":"mp6","temp":"brasa","t":"La Espalda a Oscuras","tags":["aceite"],"x":"Con {R} boca abajo, masajea su espalda con crema o aceite y con todo el peso de tu cuerpo, de la nuca a la cintura y vuelta. Después, recorre el mismo camino con la boca, vértebra a vértebra."},
+    {"id":"mp7","temp":"brasa","t":"Hasta la Mitad","tags":["aceite"],"x":"Masajea con crema los muslos de {R}, por fuera y por detrás, hasta la mitad y no más: la frontera de esta tarde no se cruza. Al llegar a ella, para, respira y vuelve a bajar despacio."},
+    {"id":"mp8","temp":"brasa","t":"El Corazón","tags":[],"x":"Apoya la cabeza en el pecho de {R} y escucha su corazón. Después besa su pecho despacio, alrededor del corazón, y sube hasta el cuello, mientras tu mano acaricia su vientre sin bajar del ombligo."},
+    {"id":"mp9","temp":"brasa","t":"Por Sorpresa","tags":[],"x":"Besa los pies de {R}, los tobillos y la parte de atrás de las rodillas, despacio, mientras tus manos le sujetan los tobillos. A oscuras, cada beso llega por sorpresa."}
+  ],
+  "cotidiana/piel/dormitorio": [
+    {"id":"mf1","temp":"seda","t":"La Siesta","tags":[],"x":"Tumbaos bajo la manta y deja que {R} apoye la cabeza en tu pecho. Acaríciale la espalda de arriba abajo, muy despacio, como si quisieras que se durmiera. Si se duerme, has ganado."},
+    {"id":"mf2","temp":"seda","t":"Los Calcetines","tags":["prenda"],"x":"Quítale a {R} los calcetines, si todavía los lleva, y caliéntale los pies entre los tuyos bajo la sábana. Mientras tanto, acaríciale la cara."},
+    {"id":"mf3","temp":"seda","t":"Lo Mejor de la Tarde","tags":["voz"],"x":"Mientras acaricias el pelo de {R}, cuéntale en voz baja qué ha sido lo mejor de la tarde para ti, con todos los detalles. Después, que te cuente lo suyo."},
+    {"id":"mf4","temp":"seda","t":"La Ventana","tags":[],"x":"Subid un poco la persiana y mirad llover desde la cama. Mientras tanto, dibuja con un dedo en la espalda de {R} las gotas que bajan por el cristal, una a una."},
+    {"id":"mf5","temp":"brasa","t":"Frente con Frente","tags":["desnudez"],"x":"Sin ropa, si os gusta, tumbaos cara a cara bajo la sábana, frente con frente, y besaos muy despacio mientras las manos recorren la espalda de la otra persona. Cuando el deseo apriete, respirad y seguid igual: esta tarde se saborea sin hacer nada con él."},
+    {"id":"mf6","temp":"brasa","t":"El Mapa Entero","tags":["desnudez"],"x":"Recorre a besos el cuerpo entero de {R}, de los pies a la frente, menos los genitales: los tobillos, las rodillas, las caderas, el vientre, el pecho, el cuello. Ve despacio por todo lo demás, y que se note."},
+    {"id":"mf7","temp":"brasa","t":"Las Caderas","tags":["aceite"],"x":"Con un poco de crema, masajea las caderas y la parte baja de la espalda de {R} con las dos manos, en círculos lentos y profundos. Pregúntale si le gusta más fuerte o más suave, y quédate en lo que diga."},
+    {"id":"mf8","temp":"brasa","t":"La Visita Pendiente","tags":["voz"],"x":"Bésale largo y sin prisa, con las manos en su cara. Después dile al oído algo que quieras hacerle otra tarde, y no lo hagáis: dejad la visita pendiente."}
+  ]
+}

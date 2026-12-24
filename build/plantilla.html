@@ -72,6 +72,7 @@ a.btn{text-decoration:none;box-sizing:border-box}
 .mini-lacre.ci{background:radial-gradient(circle at 35% 30%,#d9667c,#9E2B45 50%,#4C1121)}
 .mini-lacre.t3{background:radial-gradient(circle at 35% 30%,#4fb0bc,#1F6C7A 50%,#0E3640)}
 .mini-lacre.r{background:radial-gradient(circle at 35% 30%,#8a78bd,#4A3A7A 50%,#231A3D)}
+.mini-lacre.p{background:radial-gradient(circle at 35% 30%,#eab0a1,#B8695F 50%,#5E2C27)}
 .mini-lacre svg{width:20px;height:20px}
 .guardada{margin:0 0 1.6rem;padding:1.1rem 1.2rem;border:1px solid var(--oro);border-radius:14px;text-align:left;background:rgba(255,255,255,.04)}
 .guardada .g-tit{margin:0 0 .3rem;font-style:italic;font-size:1.3rem;line-height:1.25;color:var(--pergamena)}
@@ -199,6 +200,7 @@ body.amb-cotidiana.encender .modal{background:#2a1610}
 body.amb-cotidiana .barra{background:rgba(17,11,8,.92)}
 body.m-explicito{--acento:#EA94A2; --lacre:#8E1430; --lacre-2:#45081A; --lacre-luz:#c84a63;}
 body.m-rol{--lacre:#4A3A7A; --lacre-2:#231A3D; --lacre-luz:#8a78bd;}
+body.m-piel{--acento:#F2BBA9; --lacre:#B8695F; --lacre-2:#5E2C27; --lacre-luz:#eab0a1;}
 .btn.giro{border-style:dashed}
 .carta.papel{min-height:0}
 .modal .pergamino{margin:0 0 1rem}
@@ -309,6 +311,8 @@ body.amb-escapada .barra{background:rgba(6,12,22,.92)}
    carnaval/explicito:   ridotto, aretino, casino, alcoba · carnaval/rol: salon, galeria, biblioteca, alcoba
    fantasia/explicito:   hogueras, mayo, helechos, amanecer · fantasia/rol: corro, lago, gruta, enramada
    cotidiana/explicito:  entrada, sofa, ducha, dormitorio · cotidiana/rol: cocina, salon, apagon, dormitorio
+   carnaval/piel: terciopelo, logia, aceites, alcoba · fantasia/piel: luciernagas, arroyo, musgo, nido
+   cotidiana/piel: sofa, bano, apagon, dormitorio
 ------------------------------------------------------------------------ */
 const CARTAS_PROPIAS = [];
 
@@ -355,7 +359,7 @@ const ANTES = [
 const ORACULO = [
   {x:"Esta noche, la venda vuelve al final, y quien la lleve no sabrá qué viene después.", tags:["venda"]},
   {x:"Esta noche, nos exploramos por turnos: una persona se deja y la otra descubre, y luego al revés.", tags:[]},
-  {x:"Esta noche, nadie tiene prisa por terminar: el final llega cuando llegue, o no llega, y está bien.", tags:[]},
+  {x:"Esta noche, nadie tiene prisa por terminar: el final llega cuando llegue, o no llega, y está bien.", tags:[], nopiel:true},
   {x:"Esta noche, decimos en voz alta lo que queremos, con las palabras exactas.", tags:["voz"]},
   {x:"Esta noche, nos contamos al oído lo que sentimos mientras pasa.", tags:["voz"]},
   {x:"Esta noche, besos por todo el cuerpo, sin saltarnos ningún rincón.", tags:["intimo"]},
@@ -363,11 +367,11 @@ const ORACULO = [
   {x:"Esta noche, nos miramos en el espejo mientras nos tocamos.", tags:["espejo"]},
   {x:"Esta noche, acabamos en la ducha, a la vez.", tags:["agua","desnudez"]},
   {x:"Esta noche, no todo pasa en la cama.", tags:[]},
-  {x:"Esta noche, ese juguete que tenemos guardado sale del cajón.", tags:[]},
+  {x:"Esta noche, ese juguete que tenemos guardado sale del cajón.", tags:["juguete"]},
   {x:"Esta noche, la luz se queda encendida.", tags:[]},
   {x:"Esta noche, por turnos, una persona se deja atar las muñecas y la otra se encarga de todo.", tags:["atar"]},
   {x:"Esta noche, repetimos la carta que más nos ha gustado, sin límite de canciones.", tags:[]},
-  {x:"Esta noche, cada persona propone algo que nunca hayamos probado.", tags:[]},
+  {x:"Esta noche, cada persona propone algo que nunca hayamos probado.", tags:[], nopiel:true},
   {x:"Esta noche, dormimos sin ropa y en un abrazo.", tags:["desnudez"]},
   /* solo en Sin rodeos */
   {x:"Esta noche, sexo oral sin prisa, por turnos.", tags:["intimo"], modo:"explicito"},
@@ -377,27 +381,36 @@ const ORACULO = [
   {x:"Esta noche, una persona lleva a la otra al borde varias veces antes de dejarle llegar.", tags:["borde"], modo:"explicito"},
   {x:"Esta noche, decimos en voz alta lo que sentimos, sin bajar la voz.", tags:["voz"], modo:"explicito"},
   {x:"Esta noche, nos damos placer con la boca a la vez.", tags:["intimo"], modo:"explicito"},
-  {x:"Esta noche, frente al espejo, de principio a fin.", tags:["espejo"], modo:"explicito"}
+  {x:"Esta noche, frente al espejo, de principio a fin.", tags:["espejo"], modo:"explicito"},
+  /* a flor de piel (también en la cita y la escapada cuando se juegan así) */
+  {x:"Esta noche, un masaje de pies sin prisa, por turnos.", tags:[], modo:"piel"},
+  {x:"Esta noche, besos por la espalda, de la nuca a la cintura.", tags:[], modo:"piel"},
+  {x:"Esta noche, respiramos a la vez durante una canción entera, frente con frente.", tags:[], modo:"piel"},
+  {x:"Esta noche, cada persona enseña una caricia que le guste y que nunca le hayan hecho.", tags:["guia"], modo:"piel"},
+  {x:"Esta noche, aceite en la espalda y en las piernas, sin mirar el reloj.", tags:["aceite"], modo:"piel"},
+  {x:"Esta noche, buscamos dónde se nos pone la piel de gallina.", tags:[], modo:"piel"},
+  {x:"Esta noche, nos lavamos el pelo, por turnos.", tags:["agua"], modo:"piel"},
+  {x:"Esta noche, nos decimos en voz baja qué caricia nos ha gustado más, justo después.", tags:["voz"], modo:"piel"}
 ];
 
 const ACELERANTES = [
-  {id:"masaje", label:"Un masaje sin prisa", carta:"Un masaje lento, de los que no tienen prisa por terminar. Empieza tú por donde quieras; {R} decide hasta dónde llegas y cuándo paras.", tags:[]},
+  {id:"masaje", label:"Un masaje sin prisa", carta:"Un masaje lento, de los que no tienen prisa por terminar. Empieza tú por donde quieras; {R} decide hasta dónde llegas y cuándo paras.", tags:[], cartaPiel:"Un masaje lento, de los que no tienen prisa por terminar. Empieza tú por donde quieras, lejos de los genitales; {R} decide cuándo paras."},
   {id:"cuello", label:"Besos en el cuello y la nuca", carta:"Besos lentos en el cuello y la nuca de {R}, con la boca entreabierta, durante una canción entera. Sin prisa por ir a ningún otro sitio.", tags:[]},
   {id:"besos", label:"Besos largos en la boca", carta:"Un beso largo y lento en la boca de {R}, de los que hacen olvidar el reloj. Cuando termine, otro más largo.", tags:[]},
-  {id:"palabras", label:"Oír lo que te gusta de mí", carta:"Dile a {R} lo que más te gusta de su cuerpo, una cosa cada vez, mientras tus manos lo señalan y tu boca lo confirma.", tags:["voz"]},
-  {id:"deseo", label:"Notar que me deseas", carta:"Dile a {R} al oído cuánto le deseas ahora mismo y qué te provoca. Después, demuéstraselo con las manos y con la boca, sin pedir nada a cambio.", tags:["voz"]},
-  {id:"mirada", label:"Que me mires con deseo", carta:"Mira a {R} de arriba abajo, despacio y sin tocar, como si quisieras aprendértelo de memoria, y dile lo que ves que te gusta. Después, toca solo lo que hayas nombrado.", tags:["voz"]},
-  {id:"desnudar", label:"Que me desnudes despacio", carta:"Quítale a {R} una sola prenda, tan despacio como puedas, besando cada trozo de piel que vaya apareciendo. Lo demás, otro rato.", tags:["prenda"]},
-  {id:"caricias", label:"Caricias suaves por todo el cuerpo", carta:"Recorre con las yemas de los dedos todo lo que {R} te deje, muy despacio, como quien lee en braille una historia que le gusta.", tags:[]},
+  {id:"palabras", label:"Oír lo que te gusta de mí", carta:"Dile a {R} lo que más te gusta de su cuerpo, una cosa cada vez, mientras tus manos lo señalan y tu boca lo confirma.", tags:["voz"], cartaPiel:"Dile a {R} lo que más te gusta de su cuerpo, una cosa cada vez, mientras tus manos lo señalan y tu boca lo confirma, en todo lo que esta noche se puede tocar."},
+  {id:"deseo", label:"Notar que me deseas", carta:"Dile a {R} al oído cuánto le deseas ahora mismo y qué te provoca. Después, demuéstraselo con las manos y con la boca, sin pedir nada a cambio.", tags:["voz"], cartaPiel:"Dile a {R} al oído cuánto le deseas ahora mismo y qué te provoca. Después, demuéstraselo con las manos y con la boca por todo su cuerpo menos los genitales, sin pedir nada a cambio."},
+  {id:"mirada", label:"Que me mires con deseo", carta:"Mira a {R} de arriba abajo, despacio y sin tocar, como si quisieras aprendértelo de memoria, y dile lo que ves que te gusta. Después, toca solo lo que hayas nombrado.", tags:["voz"], cartaPiel:"Mira a {R} de arriba abajo, despacio y sin tocar, como si quisieras aprendértelo de memoria, y dile lo que ves que te gusta. Después, toca solo lo que hayas nombrado y esta noche se pueda tocar."},
+  {id:"desnudar", label:"Que me desnudes despacio", carta:"Quítale a {R} una sola prenda, tan despacio como puedas, besando cada trozo de piel que vaya apareciendo. Lo demás, otro rato.", tags:["prenda"], cartaPiel:"Quítale a {R} una sola prenda, tan despacio como puedas, besando cada trozo de piel que vaya apareciendo, menos los genitales. Lo demás, otro rato."},
+  {id:"caricias", label:"Caricias suaves por todo el cuerpo", carta:"Recorre con las yemas de los dedos todo lo que {R} te deje, muy despacio, como quien lee en braille una historia que le gusta.", tags:[], cartaPiel:"Recorre con las yemas de los dedos todo el cuerpo de {R} menos los genitales, muy despacio, como quien lee en braille una historia que le gusta."},
   {id:"calor", label:"Calor: mantas, toallas calientes, abrazos", carta:"Calor: una toalla caliente sobre los hombros, una manta compartida y tu cuerpo contra su espalda. Cuida de {R} como de quien más esperabas esta noche.", tags:[]},
   {id:"tiempo", label:"Saber que no hay prisa", carta:"Para el reloj: durante una canción, haz lo que estés haciendo a la mitad de velocidad, como si tuvierais toda la noche. La tenéis.", tags:[]},
   {id:"risa", label:"Reírnos a la vez", carta:"Haz reír a {R}: una tontería, un recuerdo, una mala imitación. Cuando se ría, bésale a media risa. La risa también es una caricia.", tags:[]},
-  {id:"iniciativa", label:"Que tomes tú la iniciativa", carta:"Toma tú la iniciativa: decide lo siguiente sin preguntar y hazlo con ganas, con atención a cada señal de {R}. Si oyes «ámbar», más despacio.", tags:[]},
-  {id:"atar", label:"Dejarme hacer, con las muñecas atadas", carta:"Si {R} quiere, átale las muñecas por delante con un pañuelo, flojo y fácil de soltar, y dedícate a su cuerpo una canción entera sin esperar nada a cambio. «Rojo» lo deshace al instante.", tags:["atar"]},
-  {id:"guiar", label:"Decir yo cómo me gusta", carta:"Durante una canción, {R} te guía con palabras o con sus manos sobre las tuyas: dónde, cómo, a qué ritmo. Escucha y sigue.", tags:["guia"]},
-  {id:"fantasia", label:"Escuchar una fantasía", carta:"Cuéntale al oído a {R} una fantasía en la que salga su nombre, con detalles y sin prisa por llegar al final. Que tus manos vayan contando la misma historia.", tags:["voz"]},
+  {id:"iniciativa", label:"Que tomes tú la iniciativa", carta:"Toma tú la iniciativa: decide lo siguiente sin preguntar y hazlo con ganas, con atención a cada señal de {R}. Si oyes «ámbar», más despacio.", tags:[], cartaPiel:"Toma tú la iniciativa: decide lo siguiente sin preguntar, dentro de la regla de esta noche, y hazlo con ganas, con atención a cada señal de {R}. Si oyes «ámbar», más despacio."},
+  {id:"atar", label:"Dejarme hacer, con las muñecas atadas", carta:"Si {R} quiere, átale las muñecas por delante con un pañuelo, flojo y fácil de soltar, y dedícate a su cuerpo una canción entera sin esperar nada a cambio. «Rojo» lo deshace al instante.", tags:["atar"], cartaPiel:"Si {R} quiere, átale las muñecas por delante con un pañuelo, flojo y fácil de soltar, y dedícate una canción entera a su cuerpo, todo menos los genitales, sin esperar nada a cambio. «Rojo» lo deshace al instante."},
+  {id:"guiar", label:"Decir yo cómo me gusta", carta:"Durante una canción, {R} te guía con palabras o con sus manos sobre las tuyas: dónde, cómo, a qué ritmo. Escucha y sigue.", tags:["guia"], cartaPiel:"Durante una canción, {R} te guía con palabras o con sus manos sobre las tuyas: dónde, cómo, a qué ritmo, por todo su cuerpo menos los genitales. Escucha y sigue."},
+  {id:"fantasia", label:"Escuchar una fantasía", carta:"Cuéntale al oído a {R} una fantasía en la que salga su nombre, con detalles y sin prisa por llegar al final. Que tus manos vayan contando la misma historia.", tags:["voz"], cartaPiel:"Cuéntale al oído a {R} una fantasía en la que salga su nombre, con detalles y sin prisa por llegar al final. Que tus manos vayan contando la misma historia por su piel, menos los genitales."},
   {id:"luz", label:"Luz baja y velas", carta:"Baja las luces, enciende las velas y vuelve a empezar lo que estabais haciendo, más despacio y más cerca.", tags:[]},
-  {id:"recuerdo", label:"Recordar nuestras mejores noches", carta:"Recuérdale a {R}, en voz baja, la mejor noche que hayáis compartido: dónde, cómo empezó, qué fue lo que más te gustó. Después, repite una parte.", tags:["voz"]}
+  {id:"recuerdo", label:"Recordar nuestras mejores noches", carta:"Recuérdale a {R}, en voz baja, la mejor noche que hayáis compartido: dónde, cómo empezó, qué fue lo que más te gustó. Después, repite una parte.", tags:["voz"], cartaPiel:"Recuérdale a {R}, en voz baja, la mejor noche que hayáis compartido: dónde, cómo empezó, qué fue lo que más te gustó. Después, repite una parte de las que caben esta noche."}
 ];
 
 const FRENOS = [
@@ -473,12 +486,38 @@ const MODOS = {
     invitacion: "un juego de rol erótico para dos: una historia por escenas, con un papel secreto para cada persona y giros que suben la temperatura. Las palabras las pone cada cual, y salir del personaje está permitido siempre. Cada puerta solo se abre si las dos personas quieren.",
     pideFrenos: false
   },
+  piel: {
+    nombre: "A flor de piel",
+    corto: "Caricias, besos y piel con piel por todo el cuerpo menos los genitales. Sin penetración y sin buscar el orgasmo: para disfrutar sin meta y dejar que el deseo crezca.",
+    reglas: [
+      "Una noche para todo el cuerpo menos una parte: los genitales se quedan fuera del juego de principio a fin. No hay penetración ni se busca el orgasmo. Lo que se busca es disfrutar de la piel, sin meta y sin prisa.",
+      "En cada turno, una persona recibe. Elige la temperatura, Seda o Brasa, y quien da lee la carta en silencio. Quien recibe solo tiene que sentir; quien da, disfrutar de tocar.",
+      "Brasa no es acercarse a los genitales: es más piel, más presión, más besos.",
+      "Cada escena abre un poco más el cuerpo: primero las manos y la cara; después los hombros, la espalda y los pies; al final, todo menos los genitales.",
+      "Si el deseo aprieta, se respira y se sigue donde se estaba: el deseo que se queda encendido también es parte del juego.",
+      "Antes de empezar, cada persona apunta en secreto lo que le enciende y lo que le frena. Lo que enciende aparece como cartas sorpresa; lo que frena se le enseña a la pareja para evitarlo.",
+      "Cada persona empieza con tres monedas: gastar una es parar el reloj, que lo que está pasando dure una canción más. Si tu pareja dice que no, la moneda vuelve.",
+      "La regla de la casa: no se pregunta «¿te apetece?». Se pregunta «¿te gusta?».",
+      "Entre escena y escena, la Puerta: con las dos llaves se sigue; si falta una, la noche termina en un final suave."
+    ],
+    invitacion: "un juego de rol erótico para dos, con cartas y personajes, hecho de caricias: todo el cuerpo menos los genitales, sin prisa y sin meta. Nada es obligatorio: cualquier carta se cambia sin explicaciones, y cada puerta solo se abre si las dos personas quieren.",
+    pideFrenos: true, reglaCasa: true
+  },
   cita: {
     nombre: "Primera cita",
-    corto: "Para una primera cita, de verdad o jugando a que lo es: preguntas que van subiendo, lo que os gusta a la vez y una puerta que solo se abre con dos llaves.",
+    corto: "Para una primera cita, de verdad o jugando a que lo es: preguntas que van subiendo, lo que os gusta a la vez y una puerta que solo se abre con dos llaves. También a flor de piel.",
     reglas: [
       "Se juega por turnos: quien roba una carta la lee en silencio y la hace. Si no le gusta, la cambia, sin explicaciones.",
       "Cada escena tiene su regla: al principio solo las manos; después, los besos; al final, lo que queráis las dos personas.",
+      "Puede ser vuestra primera cita de verdad o un juego. Si jugáis, cada cual elige quién es esta noche. En los dos casos, cada persona tiene una misión secreta.",
+      "Antes de la tercera puerta, la lista secreta: cada cual marca lo que le gustaría que pasara esta noche, y solo aparece lo que habéis marcado las dos personas. La última escena solo propone eso.",
+      "Con dos móviles, cada cual lleva sus cartas, su misión y su lista en el suyo, y lo que coincide se descubre cruzando un QR. Con uno, se pasa de mano en mano.",
+      "Aquí no se pregunta «¿te apetece?». Se pregunta «¿te gusta?»."
+    ],
+    reglasPiel: [
+      "Esta cita es a flor de piel: todo el cuerpo menos los genitales, sin penetración y sin buscar el orgasmo. De todo se puede hablar; tocar, todo lo demás.",
+      "Se juega por turnos: quien roba una carta la lee en silencio y la hace. Si no le gusta, la cambia, sin explicaciones.",
+      "Cada escena tiene su regla: al principio solo las manos; después, los besos; al final, la piel entera, menos los genitales.",
       "Puede ser vuestra primera cita de verdad o un juego. Si jugáis, cada cual elige quién es esta noche. En los dos casos, cada persona tiene una misión secreta.",
       "Antes de la tercera puerta, la lista secreta: cada cual marca lo que le gustaría que pasara esta noche, y solo aparece lo que habéis marcado las dos personas. La última escena solo propone eso.",
       "Con dos móviles, cada cual lleva sus cartas, su misión y su lista en el suyo, y lo que coincide se descubre cruzando un QR. Con uno, se pasa de mano en mano.",
@@ -488,7 +527,7 @@ const MODOS = {
     pideFrenos: false, reglaCasa: true
   }
 };
-const ORDEN_MODOS = [['prohibicion', 'I', ''], ['encender', 'II', 'b'], ['explicito', 'III', 'x'], ['rol', 'IV', 'r']];
+const ORDEN_MODOS = [['prohibicion', 'I', ''], ['encender', 'II', 'b'], ['explicito', 'III', 'x'], ['rol', 'IV', 'r'], ['piel', 'V', 'p']];
 /* Con prohibiciones, Sin rodeos y Con guion se juegan por turnos; Encender, eligiendo temperatura. */
 function turnos(){ return S.modo === 'prohibicion' || S.modo === 'explicito' || S.modo === 'rol' || S.modo === 'cita'; }
 
@@ -889,6 +928,95 @@ carnaval: {
             "La campana de San Marcos todavía no ha sonado. Y esta vez, cuando suene, nadie se va."
           ], firma:"— V. (voi: quienes leéis esto)"}
       ]
+    },
+
+    piel: {
+      titulo: "Ca’ Velluto: la noche sin relojes",
+      gancho: "Venecia, la última noche de Carnaval. Esta noche Ca’ Velluto ha parado todos sus relojes: terciopelo, aceite y piel con piel por todo el cuerpo menos los genitales, sin prisa por llegar a ninguna parte.",
+      etiquetaRegla: "Lo que se toca",
+      fichas: {nombre:"Perlas", una:"una perla", inicial:3, explica:"Gastar una perla es parar el reloj: que lo que está pasando dure una canción más, o que vuelva a empezar. Le das la perla a tu pareja; si dice que no, te la devuelve."},
+      premio: "Si lo cumples, al final lo revelas y ganas una perla más.",
+      material: [
+        "Dos antifaces que dejen la boca libre",
+        "Una venda",
+        "Dos llaves",
+        "Seis perlas, botones o monedas: tres por persona",
+        "Un trozo de terciopelo o de seda, o una prenda muy suave: una bufanda, un jersey",
+        "Un peine o un cepillo",
+        "Aceite de masaje y una toalla grande para proteger la cama",
+        "Una pluma, si no está vetada",
+        "Fruta y algo para brindar en dos copas, con o sin alcohol",
+        "Una manta",
+        "Dos sobres pequeños para las cartas del final",
+        "Música para cada sala",
+        "Para el Oráculo con cartas: 3 rojas y 2 negras de la misma baraja (opcional)"
+      ],
+      secretos: [
+        {t:"La Carta Náutica", m:"Trazas cartas náuticas para la flota de la República, y esta noche te falta una costa por dibujar.", o:"Recorrer con un dedo su espalda entera, de un hombro al otro y de la nuca a la cintura, sin levantarlo ni una vez."},
+        {t:"La Piel de Gallina", m:"En los salones dicen que tu voz eriza la piel de quien la oye.", o:"Que se le ponga la piel de gallina tres veces esta noche, y decírselo cada vez."},
+        {t:"El Retrato", m:"El Dux te ha encargado el retrato de unas manos, y todavía no has encontrado las que quieres pintar.", o:"Besar uno a uno los dedos de sus dos manos, sin saltarte ni uno, y decirle cuál te ha gustado más."},
+        {t:"El Suspiro", m:"Coleccionas suspiros en frascos de cristal de Murano.", o:"Que tu pareja suspire de gusto sin darse cuenta, y decírselo después en voz baja."},
+        {t:"El Gato del Rialto", m:"En Venecia se dice que tus manos hacen dormir hasta a los gatos del Rialto.", o:"Que tu pareja se quede tan a gusto en tus brazos que cierre los ojos durante una canción entera."},
+        {t:"La Promesa", m:"Juraste en San Marcos que esta noche no tendrías prisa por nada.", o:"Que tu pareja te pida «no pares» durante una caricia que no tenga nada de prisa."},
+        {t:"La Profecía", m:"Una gitana del Rialto te dijo que esta noche alguien te enseñaría a respirar.", o:"Respirar a la vez durante una canción entera, frente con frente, sin hablar."},
+        {t:"El Recuerdo", m:"De cada noche que no quieres olvidar te llevas un recuerdo.", o:"Que tu pareja te diga qué caricia de esta noche quiere que le repitas otro día, y prometérsela.", tags:["voz"]}
+      ],
+      escenas: [
+        {id:"antecamara", nombre:"Antecámara", corto:"Antecámara", sobre:"Sobre 0: la Invitación", tipo:"guiada", personajes:true, fecha:true, min:10,
+          luz:"Toda la luz encendida", musica:"Clavicémbalo o cuerda tranquila",
+          lectura:"Lo abre y lo lee en voz alta quien esperaba dentro.",
+          carta:[
+            "Venecia, Martes de Carnaval de 1757.",
+            "Esta noche he parado todos los relojes de Ca’ Velluto: los de arena, los de péndulo y el de la torre. Mientras sigan parados, aquí no se va a ninguna parte. Se está.",
+            "He invitado a dos personas que no se conocen. Una llegó antes y espera junto al fuego; la otra acaba de llamar a mi puerta. No os he invitado a un baile ni a un banquete, sino a algo más raro en Venecia: una noche entera para la piel, sin ninguna prisa por terminarla.",
+            "Mi palacio tiene esta noche una regla que no se rompe: todo el cuerpo se puede besar y acariciar, menos los genitales. No hay penetración ni se busca el orgasmo. El deseo puede encenderse, y ojalá se encienda; aquí no se apaga, se disfruta.",
+            "Y una costumbre de la casa: no se pregunta «¿te apetece?». Se pregunta «¿te gusta?».",
+            "Poneos las máscaras y elegid un nombre que no sea el vuestro. Sabréis quién soy al final de la noche."
+          ], firma:"— V.",
+          regla:"Solo las manos y la palabra. Aquí todavía no hay cartas: cuatro gestos para empezar despacio.",
+          pasos:[
+            {t:"Presentaos", d:"Con vuestro nombre falso y una mentira sobre quién sois."},
+            {t:"El brindis", d:"Cada persona brinda por un sitio de su piel que le gustaría que encontraran esta noche, sin decir cuál."},
+            {t:"Las manos", d:"Por turnos, coge las manos de tu pareja y míralas como un joyero mira una pieza: las palmas, los nudillos, las uñas. Di en voz alta una cosa que te guste de ellas."},
+            {t:"El reloj parado", d:"Frente con frente, cerrad los ojos y respirad a la vez diez veces, despacio. Nadie cuenta en voz alta: os seguís por el aliento."}
+          ],
+          cerrada:"Quitaos las máscaras, terminad la copa y quedaos hablando, con las manos cogidas. Los relojes pueden esperar a otra noche."},
+        {id:"terciopelo", nombre:"I. La Sala de Terciopelo", corto:"Sala de Terciopelo", sobre:"Sobre I: la Sala de Terciopelo", tipo:"mazo", min:20,
+          luz:"Apagad una luz", musica:"Cuerda lenta y voces cálidas",
+          carta:[
+            "Habéis cruzado la primera puerta. Esta es la sala que da nombre al palacio: paredes, butacas y cortinas de terciopelo granate, tan suave que dan ganas de tocarlo todo con la mejilla.",
+            "Aquí el tacto empieza por donde empieza siempre: las manos, la cara, el cuello, el pelo. Lo demás se toca a través de la ropa, como quien acaricia un terciopelo. Quien recibe elige la temperatura, Seda o Brasa, y solo tiene que sentir."
+          ],
+          regla:"Las manos, la cara, el cuello y el pelo. Lo demás, por encima de la ropa.",
+          cerrada:"Sentaos en la misma butaca, en un abrazo, y dejad que suene una canción más, sin cartas. Si la puerta sigue cerrada, la noche termina en el terciopelo, y es un buen sitio para terminarla."},
+        {id:"logia", nombre:"II. La Logia de la Luna", corto:"Logia de la Luna", sobre:"Sobre II: la Logia de la Luna", tipo:"mazo", min:20,
+          luz:"Apagad otra luz", musica:"Piano nocturno o guitarra lenta",
+          carta:[
+            "La logia de Ca’ Velluto se asoma al Gran Canal. A esta hora el agua está negra y en calma, la luna se refleja en ella y desde abajo solo llega, de vez en cuando, el remo de una góndola.",
+            "La noche está templada y la ropa empieza a sobrar. Aquí ya se pueden acariciar también los hombros, los brazos, la espalda y los pies. Lo que estorbe puede caer, prenda a prenda, si quien la lleva quiere."
+          ],
+          regla:"También los hombros, los brazos, la espalda y los pies. La ropa que estorbe puede caer, si quien la lleva quiere.",
+          cerrada:"Abrazaos por la espalda junto a una ventana y mirad la noche durante una canción entera. Si la puerta sigue cerrada, la noche termina aquí, al fresco."},
+        {id:"aceites", nombre:"III. El Gabinete de los Aceites", corto:"Gabinete de los Aceites", sobre:"Sobre III: el Gabinete de los Aceites", tipo:"mazo", oraculo:true, min:25,
+          luz:"Penumbra y velas", musica:"Ambiental: agua, cuerdas, piano lento",
+          carta:[
+            "Detrás de una puerta pequeña está el gabinete donde el perfumista de la casa guarda sus aceites: almendra, rosa, ámbar, bergamota. Huele a especias del puerto y a madera vieja, y hay una mesa baja cubierta de toallas calientes.",
+            "Aquí se acaricia todo el cuerpo menos los genitales, con aceite si queréis: los pies, las piernas, el vientre, el pecho, la espalda. Las manos van despacio y, cuando llegan a la frontera, vuelven atrás. La regla de la casa sigue en pie.",
+            "Antes de la última puerta, consultad al Oráculo de los Corazones."
+          ],
+          regla:"Todo el cuerpo menos los genitales. Las manos llegan hasta la frontera y vuelven.",
+          cerrada:"Envolveos en una toalla caliente o una manta y quedaos en un abrazo, sin cartas. Contaos lo mejor de la noche. El Oráculo guardará vuestros deseos para otra vez."},
+        {id:"alcoba", nombre:"IV. Alcoba", corto:"Alcoba", sobre:"Sobre IV: la Alcoba", tipo:"final", min:0,
+          luz:"Casi a oscuras", musica:"La vuestra",
+          carta:[
+            "Habéis cruzado cuatro puertas con dos llaves, y en ninguna habéis tenido prisa. Nadie ha arrastrado a nadie hasta aquí: habéis llegado a vuestro ritmo.",
+            "Quitaos las máscaras y miraos.",
+            "Os prometí que sabríais quién soy. Abrid los sobres pequeños, los que guardáis desde antes de que empezara el Carnaval, y leed lo que hay dentro. ¿Lo veis? Nunca hubo anfitrión: cada cual invitó a quien tiene delante.",
+            "Los relojes siguen parados, y la regla de esta noche también: todo el cuerpo menos los genitales, hasta el amanecer. Si queréis, la Alcoba aún guarda cartas: seguid eligiendo Seda o Brasa. Si no, ni cartas ni turnos: solo vuestros NO, la pregunta de la casa y la piel.",
+            "El deseo que se queda encendido no es una deuda: es una promesa.",
+            "La campana de San Marcos todavía no ha sonado."
+          ], firma:"— V. (voi: quienes leéis esto)"}
+      ]
     }
   }
 },
@@ -1285,6 +1413,95 @@ fantasia: {
             "A partir de aquí no hay votos ni papeles, aunque podéis seguir en personaje si os gusta. Si queréis, la Enramada aún guarda giros; si no, solo vuestros NO, que valen hasta el amanecer.",
             "El trato se cumple aquí, o no se cumple nunca. Todavía falta mucho para que salga el sol."
           ], firma:"— La Corte del Crepúsculo (es decir: quienes leéis esto)"}
+      ]
+    },
+
+    piel: {
+      titulo: "El Bosque del Velo: la noche del rocío",
+      gancho: "La noche en que las dos lunas se detienen sobre el Bosque y el rocío tarda horas en posarse. Musgo, agua tibia y piel con piel por todo el cuerpo menos los genitales, sin prisa por llegar a ninguna parte.",
+      etiquetaRegla: "Lo que se toca",
+      fichas: {nombre:"Vilanos", una:"un vilano", inicial:3, explica:"Soplar un vilano es pedir que el tiempo se pare: que lo que está pasando dure una canción más, o que vuelva a empezar. Le das el vilano a tu pareja; si dice que no, te lo devuelve."},
+      premio: "Si lo cumples, al final lo revelas y ganas un vilano más.",
+      material: [
+        "Dos antifaces que dejen la boca libre (mejor si son de animales)",
+        "Una venda",
+        "Dos llaves, cuanto más antiguas mejor: son de hierro",
+        "Seis piedrecitas, semillas o monedas: tres vilanos por persona",
+        "Un cuenco de agua tibia, un paño y una toalla",
+        "Aceite de masaje y una toalla grande para proteger la cama",
+        "Una pluma o una hoja suave, si no están vetadas",
+        "Fruta, un poco de miel y dos copas",
+        "Una manta grande",
+        "Velas o luces cálidas para el final",
+        "Dos sobres pequeños para las cartas del final",
+        "Música para cada camino",
+        "Para el Pozo con cartas: 3 rojas y 2 negras de la misma baraja (opcional)"
+      ],
+      secretos: [
+        {t:"La Corteza", m:"Las dríades te enseñaron a leer los árboles con las yemas de los dedos.", o:"Recorrer con un dedo su espalda entera, de un hombro al otro y de la nuca a la cintura, sin levantarlo ni una vez."},
+        {t:"El Escalofrío", m:"Dicen en el Reino que tu aliento eriza la piel de quien lo siente.", o:"Que se le ponga la piel de gallina tres veces esta noche, y decírselo cada vez."},
+        {t:"El Nido", m:"Eres de los pájaros que tejen el nido antes de saber quién vendrá.", o:"Que tu pareja se quede tan a gusto en tus brazos que cierre los ojos durante una canción entera."},
+        {t:"El Eco", m:"Guardas ecos en una caracola desde hace siglos.", o:"Que tu pareja suspire de gusto sin darse cuenta, y decírselo después en voz baja."},
+        {t:"El Voto del Musgo", m:"Le prometiste al musgo que esta noche no tendrías prisa por nada.", o:"Que tu pareja te pida «no pares» durante una caricia que no tenga nada de prisa."},
+        {t:"El Aliento del Bosque", m:"Sabes respirar al ritmo de los árboles.", o:"Respirar a la vez durante una canción entera, frente con frente, sin hablar."},
+        {t:"La Huella", m:"Sigues rastros que nadie más ve.", o:"Encontrar un sitio de su piel que le encante que acaricien y que no supieras, y volver a él al final de la noche."},
+        {t:"La Semilla", m:"Guardas semillas de las mejores noches para plantarlas otro día.", o:"Que tu pareja te diga qué caricia de esta noche quiere que le repitas otro día, y prometérsela.", tags:["voz"]}
+      ],
+      escenas: [
+        {id:"umbral", nombre:"El Umbral", corto:"Umbral", sobre:"Primera carta: la Invitación", tipo:"guiada", personajes:true, fecha:true, min:10,
+          luz:"Toda la luz encendida", musica:"Algo tranquilo de fondo",
+          lectura:"La abre y la lee en voz alta quien esperaba dentro.",
+          carta:[
+            "La noche del rocío.",
+            "Esta noche las dos lunas se detienen sobre el Bosque y el rocío tarda horas en posarse. Dicen que, mientras no se pose, el tiempo del Reino no avanza: quien cruza el Velo esta noche tiene todas las horas que quiera.",
+            "No os invitamos a una fiesta ni a un rito, sino a algo que el Bosque sabe hacer mejor que nadie: estar. Aquí la piel se despierta despacio, como se abren las flores de noche, y nadie tiene que llegar a ninguna parte.",
+            "El Bosque tiene una ley para esta noche, y no se rompe: todo el cuerpo se puede besar y acariciar, menos los genitales. No hay penetración ni se busca el orgasmo. El deseo puede encenderse, y ojalá se encienda; aquí no se apaga, se disfruta.",
+            "Y la ley más antigua del Bosque sigue en pie: no se pregunta «¿te apetece?». Se pregunta «¿te gusta?».",
+            "Poneos las máscaras que os presta el Bosque y elegid un nombre que no sea el vuestro. Sabréis quién os invita al final de la noche."
+          ], firma:"— El Bosque",
+          regla:"Solo las manos y la palabra. Aquí todavía no hay cartas: cuatro gestos para empezar despacio.",
+          pasos:[
+            {t:"Presentaos", d:"Con vuestro nombre del Bosque y una mentira sobre de dónde venís."},
+            {t:"El brindis", d:"Cada persona brinda por un sitio de su piel que le gustaría que el Bosque encontrara esta noche, sin decir cuál."},
+            {t:"Las palmas", d:"Palma con palma, sin entrelazar los dedos, durante tres respiraciones lentas. Después, por turnos, recorred con un dedo las líneas de la mano de vuestra pareja, como quien lee un mapa."},
+            {t:"El primer rocío", d:"Moja la punta de un dedo en agua tibia y deja una gota en la muñeca de tu pareja. Mirad cómo corre. Después, cambiad."}
+          ],
+          cerrada:"Quitaos las máscaras, terminad la copa y quedaos hablando, con las manos cogidas. El rocío puede esperar a otra noche."},
+        {id:"luciernagas", nombre:"I. El Claro de las Luciérnagas", corto:"Claro de las Luciérnagas", sobre:"Segunda carta: el Claro de las Luciérnagas", tipo:"mazo", min:20,
+          luz:"Apagad una luz", musica:"Flautas, arpa o voces suaves",
+          carta:[
+            "El primer camino lleva a un claro donde las luciérnagas se encienden y se apagan a su ritmo, sin prisa, como si respiraran. Aquí nada se queda igual dos segundos: una luz se apaga y otra se enciende un poco más allá.",
+            "Aquí el tacto empieza por donde empieza siempre: las manos, la cara, el cuello, el pelo. Lo demás, por encima de la ropa. Quien recibe elige la temperatura, Seda o Brasa, y solo tiene que sentir."
+          ],
+          regla:"Las manos, la cara, el cuello y el pelo. Lo demás, por encima de la ropa.",
+          cerrada:"Tumbaos en un abrazo a mirar las luces una canción más, sin cartas. Si la puerta sigue cerrada, la noche termina en el claro, y es un buen sitio para terminarla."},
+        {id:"arroyo", nombre:"II. El Arroyo Tibio", corto:"Arroyo Tibio", sobre:"Tercera carta: el Arroyo Tibio", tipo:"mazo", min:20,
+          luz:"Apagad otra luz", musica:"Ambiental de agua, piano lento",
+          carta:[
+            "El segundo camino baja hasta un arroyo que nace caliente bajo una roca. Sus orillas están cubiertas de helechos y el agua corre tan despacio que se oye cada piedra.",
+            "Aquí los pies se mojan, la ropa empieza a sobrar y ya se pueden acariciar también los hombros, los brazos, la espalda y los pies. Lo que estorbe puede caer, prenda a prenda, si quien la lleva quiere."
+          ],
+          regla:"También los hombros, los brazos, la espalda y los pies. La ropa que estorbe puede caer, si quien la lleva quiere.",
+          cerrada:"Envolveos en una toalla tibia o una manta y quedaos así, sin cartas, mientras suena una canción. Si la puerta sigue cerrada, la noche termina junto al arroyo."},
+        {id:"musgo", nombre:"III. El Lecho de Musgo", corto:"Lecho de Musgo", sobre:"Cuarta carta: el Lecho de Musgo", tipo:"mazo", oraculo:true, min:25,
+          luz:"Penumbra", musica:"Violonchelo, guitarra o percusión muy lenta",
+          carta:[
+            "El tercer camino termina en un claro alfombrado de musgo, tan espeso que el cuerpo se hunde en él como en una cama. Las hadas lo usan para curar el cansancio con ungüentos que huelen a resina y a miel.",
+            "Aquí se acaricia todo el cuerpo menos los genitales, con aceite si queréis: los pies, las piernas, el vientre, el pecho, la espalda. Las manos van despacio y, cuando llegan a la frontera, vuelven atrás. La ley del Bosque sigue en pie.",
+            "Antes de la última puerta, asomaos al Pozo de los Deseos."
+          ],
+          regla:"Todo el cuerpo menos los genitales. Las manos llegan hasta la frontera y vuelven.",
+          cerrada:"Tapaos con una manta y quedaos en un abrazo, sin cartas. Contaos lo mejor de la noche. El Pozo guardará vuestros deseos para otra vez."},
+        {id:"nido", nombre:"IV. El Nido", corto:"Nido", sobre:"Última carta: el Nido", tipo:"final", min:0,
+          luz:"Solo velas", musica:"La vuestra",
+          carta:[
+            "Habéis cruzado cuatro puertas con dos llaves, y en ninguna habéis tenido prisa. Nadie ha empujado a nadie: habéis llegado a vuestro ritmo.",
+            "Esto es el Nido: una hondonada entre las raíces de un roble muy viejo, tibia y a salvo del viento, donde el Bosque guarda lo que quiere conservar. Quitaos las máscaras y miraos a la luz de las velas.",
+            "Os prometimos que sabríais quién os invitaba. Abrid los sobres pequeños y leed lo que hay dentro. ¿Lo veis? Nunca hubo Bosque que invitara: cada cual invitó a quien tiene delante.",
+            "El rocío todavía no se ha posado, y la ley de esta noche sigue en pie hasta el amanecer: todo el cuerpo menos los genitales. Si queréis, el Nido aún guarda cartas: seguid eligiendo Seda o Brasa. Si no, ni cartas ni turnos: solo vuestros NO, la ley más antigua del Bosque y la piel.",
+            "El deseo que se queda encendido no es una deuda: es una semilla.",
+            "Todavía falta mucho para que salga el sol."
+          ], firma:"— El Bosque (es decir: quienes leéis esto)"}
       ]
     }
   }
@@ -1690,6 +1907,95 @@ cotidiana: {
             "La cerrajería todavía no ha llamado al timbre. Y nadie tiene prisa por oírla."
           ], firma:"— El edificio (es decir: quienes leéis esto)"}
       ]
+    },
+
+    piel: {
+      titulo: "La puerta de enfrente: la tarde de manta",
+      gancho: "Un sábado de lluvia, alguien del rellano se queda sin llaves y llama a la puerta de enfrente. Hay una manta, un sofá y toda la tarde por delante: caricias por todo el cuerpo menos los genitales, y ninguna prisa.",
+      etiquetaRegla: "Lo que se toca",
+      fichas: {nombre:"Ratitos", una:"un ratito", inicial:3, explica:"Gastar un ratito es pedir que lo que está pasando dure una canción más, o que vuelva a empezar, como cuando se apaga el despertador y se sigue en la cama. Le das el ratito a tu pareja; si dice que no, te lo devuelve."},
+      premio: "Si lo cumples, al final lo revelas y ganas un ratito más.",
+      material: [
+        "Dos llaves cualesquiera: las de casa sirven",
+        "Seis monedas o seis caramelos: tres ratitos por persona",
+        "Una manta grande y un sofá, o una cama hecha de cojines",
+        "Algo caliente para beber y algo rico para merendar",
+        "Unos calcetines gordos de recambio",
+        "Una toalla que se pueda calentar en el radiador",
+        "Champú, una ducha con agua caliente y crema o aceite para después",
+        "Una toalla grande para proteger la cama",
+        "Una pluma, un pincel limpio o una brocha de maquillaje, si no están vetados",
+        "Una vela, una linterna o la luz del móvil para el apagón",
+        "Dos sobres pequeños para las cartas del final",
+        "Música para cada habitación",
+        "Para la nevera con cartas: 3 rojas y 2 negras de la misma baraja (opcional)"
+      ],
+      secretos: [
+        {t:"El Plano", m:"Te aprendes una casa nueva en cinco minutos, y esta espalda todavía no te la sabes.", o:"Recorrer con un dedo su espalda entera, de un hombro al otro y de la nuca a la cintura, sin levantarlo ni una vez."},
+        {t:"La Piel de Gallina", m:"En el ascensor siempre dices que tienes frío, aunque no sea verdad.", o:"Que se le ponga la piel de gallina tres veces esta tarde, y decírselo cada vez."},
+        {t:"La Siesta", m:"Eres de quienes se duermen en cualquier sofá ajeno.", o:"Que tu pareja se quede tan a gusto en tus brazos que cierre los ojos durante una canción entera."},
+        {t:"El Tabique", m:"Las paredes de este edificio son finas y tú lo oyes todo.", o:"Que tu pareja suspire de gusto sin darse cuenta, y decírselo después en voz baja."},
+        {t:"La Cola del Súper", m:"Odias las prisas: en la cola del súper dejas pasar a todo el mundo.", o:"Que tu pareja te pida «no pares» durante una caricia que no tenga nada de prisa."},
+        {t:"El Ascensor", m:"Llevas meses respirando en el mismo ascensor que tu pareja, tres pisos cada mañana.", o:"Respirar a la vez durante una canción entera, frente con frente, sin hablar."},
+        {t:"La Lista", m:"Haces listas para todo, y te falta una: la de los sitios de su piel.", o:"Encontrar un sitio de su piel que le encante que acaricien y que no supieras, y volver a él al final de la tarde."},
+        {t:"La Nota del Felpudo", m:"Dejas notas sin firmar en el felpudo de la gente que te cae bien.", o:"Que tu pareja te diga qué caricia de esta tarde quiere que le repitas otro día, y prometérsela.", tags:["voz"]}
+      ],
+      escenas: [
+        {id:"rellano", nombre:"El rellano", corto:"Rellano", sobre:"Sobre 0: la Nota del edificio", tipo:"guiada", personajes:true, fecha:true, min:10,
+          luz:"Toda la luz encendida", musica:"Algo de radio, bajito",
+          lectura:"La abre y la lee en voz alta quien vive aquí, con la puerta todavía abierta.",
+          carta:[
+            "Sábado, a media tarde. Llueve desde el mediodía.",
+            "Soy el edificio. Llevo cuarenta años oyendo esta escalera, y sé que las mejores tardes son las que no van a ninguna parte.",
+            "Hoy alguien se ha quedado fuera de casa: las llaves dentro, los calcetines empapados y una cerrajería que no llega hasta las siete. Ha llamado al timbre de enfrente, y le han abierto.",
+            "Esta tarde, en esta casa, hay una norma que no se rompe: todo el cuerpo se puede besar y acariciar, menos los genitales. No hay penetración ni se busca el orgasmo. El deseo puede encenderse, y ojalá se encienda; aquí no se apaga, se disfruta.",
+            "Y la norma de siempre en este rellano: no se pregunta «¿te apetece?». Se pregunta «¿te gusta?».",
+            "Elegid quiénes sois en este edificio y un nombre que no sea el vuestro. Sabréis quién os escribe al final de la tarde."
+          ], firma:"— El edificio",
+          regla:"Solo las manos y la palabra. Aquí todavía no hay cartas: cuatro gestos para empezar despacio.",
+          pasos:[
+            {t:"Presentaos", d:"Con vuestro nombre de personaje y lo único que sabéis de la otra persona por el edificio."},
+            {t:"Los calcetines", d:"Quien vive aquí le quita a quien llega los calcetines mojados y le calienta los pies con las manos durante tres respiraciones largas."},
+            {t:"El café", d:"Cada persona brinda con su taza por un sitio de su piel que le gustaría que encontraran antes de las siete, sin decir cuál."},
+            {t:"La manta", d:"Sentaos en el sofá bajo la misma manta, hombro con hombro, y escuchad la lluvia durante una canción, con las manos cogidas por debajo."}
+          ],
+          cerrada:"Terminad el café bajo la manta y quedaos hablando. Ya habéis empezado algo, y la puerta de enfrente seguirá ahí."},
+        {id:"sofa", nombre:"I. El sofá", corto:"Sofá", sobre:"Sobre I: el sofá", tipo:"mazo", min:20,
+          luz:"Apagad una luz", musica:"Radio de domingo o bossa nova",
+          carta:[
+            "El sofá tiene una manta de cuadros, un cojín de más y el hueco exacto que deja la gente que se queda mucho rato. Fuera sigue lloviendo, y nadie tiene ninguna intención de salir.",
+            "Aquí el tacto empieza por donde empieza siempre: las manos, los pies, la cara y el pelo. Lo demás, por encima de la ropa y de la manta. Quien recibe elige la temperatura, Seda o Brasa, y solo tiene que sentir."
+          ],
+          regla:"Las manos, los pies, la cara, el cuello y el pelo. Lo demás, por encima de la ropa.",
+          cerrada:"Quedaos en el sofá en un abrazo, bajo la manta, una canción más, sin cartas. Si la puerta sigue cerrada, la tarde termina aquí, y es un buen sitio para terminarla."},
+        {id:"bano", nombre:"II. El baño", corto:"Baño", sobre:"Sobre II: el baño", tipo:"mazo", min:20,
+          luz:"Solo la luz del espejo, o una vela", musica:"Piano lento y voces cálidas",
+          carta:[
+            "El agua caliente sale enseguida y el espejo se empaña en un minuto. Las toallas esperan en el radiador, y en la repisa hay un champú que huele a algo que no sabéis nombrar.",
+            "Aquí ya se pueden acariciar también los hombros, los brazos y la espalda, y la ropa que estorbe puede caer, prenda a prenda, si quien la lleva quiere. Lavarle el pelo a alguien también es una caricia."
+          ],
+          regla:"También los hombros, los brazos y la espalda. La ropa que estorbe puede caer, si quien la lleva quiere.",
+          cerrada:"Envolveos en una toalla caliente o una manta y quedaos así, sin cartas, mientras suena una canción. Si la puerta sigue cerrada, la tarde termina aquí, con el espejo empañado."},
+        {id:"apagon", nombre:"III. El apagón", corto:"Apagón", sobre:"Sobre III: el apagón", tipo:"mazo", oraculo:true, min:25,
+          luz:"Todas las luces apagadas: solo una vela o una linterna", musica:"Jazz de madrugada, muy bajo",
+          carta:[
+            "A las seis y media se ha ido la luz en todo el edificio. Se oyen puertas en la escalera y alguien que pregunta si es cosa de los plomos. Aquí dentro solo queda una vela que había en un cajón, y un bote de crema.",
+            "A oscuras, las manos hacen de ojos. Aquí se acaricia todo el cuerpo menos los genitales, con crema o aceite si queréis: los pies, las piernas, el vientre, el pecho, la espalda. Las manos llegan hasta la frontera y vuelven; la norma de esta tarde sigue en pie.",
+            "Antes de la última puerta, mirad las notas de la nevera."
+          ],
+          regla:"Todo el cuerpo menos los genitales. Las manos llegan hasta la frontera y vuelven.",
+          cerrada:"Apagad la vela y la música y quedaos en un abrazo a oscuras. Contaos lo mejor de la tarde. La nevera guardará vuestros deseos para otra vez."},
+        {id:"dormitorio", nombre:"IV. El dormitorio", corto:"Dormitorio", sobre:"Sobre IV: el dormitorio", tipo:"final", min:0,
+          luz:"Casi a oscuras", musica:"La vuestra",
+          carta:[
+            "Habéis cruzado cuatro puertas con dos llaves, y en ninguna habéis tenido prisa. Nadie ha empujado a nadie: habéis llegado a vuestro ritmo.",
+            "Encended una luz pequeña y miraos.",
+            "Os prometí que sabríais quién os escribía. Abrid los sobres pequeños y leed lo que hay dentro. ¿Lo veis? Los edificios no escriben cartas: cada cual invitó a quien tiene delante.",
+            "La norma de esta tarde sigue en pie hasta mañana: todo el cuerpo menos los genitales. Si queréis, la casa aún guarda cartas para el dormitorio: seguid eligiendo Seda o Brasa. Si no, ni cartas ni turnos: solo vuestros NO, la pregunta del rellano y la piel.",
+            "El deseo que se queda encendido no es una deuda: es una visita pendiente.",
+            "La cerrajería todavía no ha llamado al timbre."
+          ], firma:"— El edificio (es decir: quienes leéis esto)"}
+      ]
     }
   }
 },
@@ -1732,13 +2038,21 @@ cita: {
     {id:"venda", x:"Esta noche, que alguien lleve los ojos vendados.", tags:["venda"]},
     {id:"hablar", x:"Esta noche, decirnos lo que nos gusta mientras pasa.", tags:["voz"]},
     {id:"dormir", x:"Esta noche, quedarnos a dormir y desayunar sin prisa."},
-    {id:"otra", x:"Que esta no sea la última cita."}
+    {id:"otra", x:"Que esta no sea la última cita."},
+    /* solo a flor de piel */
+    {id:"espalda", x:"Esta noche, besos por la espalda, de la nuca a la cintura.", solopiel:true}
   ],
   antes: [
     "Si es vuestra primera cita de verdad: quedad en un sitio público, y que cada persona tenga cómo volver a casa por su cuenta. Saber que te puedes ir cuando quieras es lo que deja quedarse.",
     "Si jugáis a que es la primera: cada cual elige a solas quién va a ser esta noche, y llega como si no conociera a la otra persona.",
     "Con dos móviles: la app en los dos y batería de sobra. Con uno, se pasa de mano en mano cuando haga falta.",
     "Preservativos y lubricante, si los usáis: mejor llevarlos y no usarlos."
+  ],
+  antesPiel: [
+    "Si es vuestra primera cita de verdad: quedad en un sitio público, y que cada persona tenga cómo volver a casa por su cuenta. Saber que te puedes ir cuando quieras es lo que deja quedarse.",
+    "Si jugáis a que es la primera: cada cual elige a solas quién va a ser esta noche, y llega como si no conociera a la otra persona.",
+    "Con dos móviles: la app en los dos y batería de sobra. Con uno, se pasa de mano en mano cuando haga falta.",
+    "Esta cita es a flor de piel: decidlo en voz alta antes de salir, para que nadie tenga que adivinar hasta dónde llega."
   ],
   modos: {
     cita: {
@@ -1875,6 +2189,9 @@ const LISTAS_ESCENA = {
   'fantasia/rol':         {umbral:['arpa'], corro:['folk'], lago:['eter', 'agua'], gruta:['gruta', 'eter'], enramada:['agua', 'piel']},
   'cotidiana/explicito':  {rellano:['tarde'], entrada:['soul', 'tarde'], sofa:['penumbra', 'madrugada'], ducha:['agua', 'piel'], dormitorio:['piel', 'soul']},
   'cotidiana/rol':        {rellano:['tarde'], cocina:['cocina', 'tarde'], salon:['soul', 'madrugada'], apagon:['penumbra', 'madrugada'], dormitorio:['piel', 'soul']},
+  'carnaval/piel':       {antecamara:['clavecin'], terciopelo:['soul', 'piel'], logia:['penumbra', 'tarde'], aceites:['agua', 'piel'], alcoba:['piel', 'soul']},
+  'fantasia/piel':       {umbral:['arpa'], luciernagas:['eter', 'arpa'], arroyo:['agua', 'eter'], musgo:['tierra', 'piel'], nido:['agua', 'piel']},
+  'cotidiana/piel':      {rellano:['tarde'], sofa:['bossa', 'tarde'], bano:['agua', 'soul'], apagon:['penumbra', 'madrugada'], dormitorio:['piel', 'soul']},
   'cita/cita':            {encuentro:['bossa'], preguntas:['bossa', 'tarde'], gustos:['soul', 'penumbra'], camino:['madrugada', 'soul'], cama:['piel', 'soul']}
 };
 const LISTAS_ESCAPADA = {viaje:['camino'], llegada:['tarde', 'bossa'], cena:['bossa', 'tarde'], alcoba:['piel', 'soul']};
@@ -1882,8 +2199,25 @@ for(const am in LISTAS_ESCENA){
   const [amb, modo] = am.split('/'), x = AMBIENTES[amb] && AMBIENTES[amb].modos[modo];
   if(x) x.escenas.forEach(e => { if(LISTAS_ESCENA[am][e.id]) e.lista = LISTAS_ESCENA[am][e.id]; });
 }
+/* La primera cita a flor de piel: las mismas escenas y cartas (cada carta trae, si la necesita, su versión «piel»),
+   con otra última carta, sin preservativos en el material y con sus propias reglas. */
+const CITA_PIEL = (() => {
+  const b = AMBIENTES.cita.modos.cita;
+  return Object.assign({}, b, {
+    titulo: 'La primera cita: a flor de piel',
+    gancho: 'Dos personas, una mesa pequeña y una noche sin prisa. Puede ser vuestra primera cita de verdad o podéis jugar a que lo es. Las preguntas suben hasta la piel, y ahí se quedan: todo el cuerpo menos los genitales.',
+    material: b.material.filter(m => !/^Preservativos/.test(m)),
+    escenas: b.escenas.map(e => e.id !== 'cama' ? e : Object.assign({}, e, {carta: [
+      'Hasta aquí os he traído yo. Lo que pase ahora es vuestro, dentro de la regla de esta noche.',
+      'Esta es la última carta, y la más cercana: todo el cuerpo menos los genitales. Las cartas que vienen proponen caricias, besos y piel, pero solo lo que marcasteis las dos personas en la lista secreta.',
+      'No hay penetración ni se busca el orgasmo. El deseo que se queda encendido no es una deuda: es una buena razón para otra cita.',
+      'Y aquí vale una sola pregunta: «¿te gusta?».'
+    ]}))
+  });
+})();
 const OPCIONALES = ['explora', 'perdidos', 'cena'];
-MODOS.escapada = {nombre: ESCAPADA.nombre, corto: ESCAPADA.corto, reglas: ESCAPADA.reglas, invitacion: ESCAPADA.invitacion, pideFrenos: true};
+MODOS.escapada = {nombre: ESCAPADA.nombre, corto: ESCAPADA.corto, reglas: ESCAPADA.reglas, invitacion: ESCAPADA.invitacion, pideFrenos: true,
+  reglasPiel: ['Esta escapada es a flor de piel: todo el cuerpo menos los genitales, sin penetración y sin buscar el orgasmo. Las propuestas, los retos y las cartas que pasan de ahí no salen, y Perdidos se queda para otra escapada.'].concat(ESCAPADA.reglas)};
 AMBIENTES.escapada = {nombre: ESCAPADA.nombre, lugar: 'Fuera de casa, de verdad', sello: 'monte', claseSello: 'e',
   mascaras: [], nombres: [], apellidos: [], modos: {},
   oraculo: {nombre: 'El oráculo', corto: 'el oráculo', boton: 'Consultar el oráculo'},
@@ -1896,7 +2230,7 @@ AMBIENTES.escapada = {nombre: ESCAPADA.nombre, lugar: 'Fuera de casa, de verdad'
    hasta dónde quiere llegar con cada una de las otras dos. Cada carta nombra a
    quién va ({R}, {T}; y en los tríos mixtos {S1}, {S2} y {D}) y solo sale si
    todas las parejas que toca lo han permitido. Las cartas están en
-   cartas/trio-juguetona.json y cartas/trio-explicita.json.
+   cartas/trio-juguetona.json, cartas/trio-explicita.json y cartas/trio-piel.json.
 ------------------------------------------------------------------------ */
 const TRIO_CARTAS = {/*TRIO*/};
 const CONFIG_TRIO = [
@@ -2052,15 +2386,74 @@ const TRIO = {
             'Lo que habéis marcado sigue valiendo hasta el amanecer, y una sola pregunta: «¿te gusta?».'
           ], firma:'— La casa de la cala'}
       ]
+    },
+    piel: {
+      nombre: 'A flor de piel', corto: 'Caricias entre tres por todo el cuerpo menos los genitales: sin penetración y sin buscar el orgasmo, para disfrutar sin meta.',
+      titulo: 'La tercera llave: a flor de piel',
+      gancho: 'Tres personas, una casa junto al mar y una noche de agosto sin ninguna prisa. Aquí se acaricia todo el cuerpo menos los genitales, y lo único que se busca es estar a gusto piel con piel.',
+      escenas: [
+        {id:'terraza', nombre:'La terraza', corto:'Terraza', sobre:'Sobre 0: la carta de la casa', tipo:'guiada', min:15,
+          luz:'Luz de farolillos, o una lámpara baja', musica:'Algo suave, con el mar de fondo',
+          lectura:'La lee en voz alta quien llegó el último.',
+          carta:[
+            'Os doy la bienvenida.',
+            'Soy la casa de la cala. Llevo muchos veranos viendo llegar a la gente de dos en dos. Esta noche habéis venido tres, y no os voy a pedir nada más que tiempo.',
+            'Esta noche, aquí se acaricia todo el cuerpo menos los genitales. No hay penetración ni se busca el orgasmo. El deseo puede encenderse, y ojalá se encienda; aquí no se apaga, se disfruta.',
+            'Tengo tres llaves, una para cada cual. Entre habitación y habitación hay una puerta que solo se abre si están las tres. Si falta una, la noche termina bonita, y nadie pregunta por qué.',
+            'Mi única regla es la de siempre: aquí nadie se queda fuera. Si dos se entretienen, la tercera persona decide qué pasa después.'
+          ], firma:'— La casa de la cala',
+          regla:'Todavía nada de besos: miradas, palabras y manos.',
+          pasos:[
+            {t:'El brindis', d:'Brindad mirándoos a los ojos, de dos en dos, hasta que todo el mundo haya brindado con todo el mundo.'},
+            {t:'La caricia favorita', d:'Por turnos, cada persona dice qué caricia le gusta más que le hagan, y dónde, de las que caben esta noche.'},
+            {t:'Las manos', d:'Sentaos en corro y daos las manos. Durante tres respiraciones largas, solo se mueven los pulgares.'},
+            {t:'El mar', d:'Cerrad los ojos y escuchad el mar, o la noche, durante una canción, con las manos cogidas. Quien abra antes los ojos sirve la siguiente copa.'}
+          ],
+          cerrada:'Terminad las copas en la terraza, contaos qué ha sido lo mejor y despedíos con un abrazo largo, de tres. Ha sido una buena noche.'},
+        {id:'porche', nombre:'El porche', corto:'Porche', sobre:'Sobre I: la carta del porche', tipo:'mazo', min:20,
+          luz:'Farolillos y la luna', musica:'Guitarra suave, con el mar de fondo',
+          carta:[
+            'El porche da al mar y huele a sal y a jazmín. Hay un banco largo, cojines y una brisa que no se va.',
+            'Aquí empiezan las manos: las caras, los cuellos, el pelo; lo demás, por encima de la ropa. Las cartas se leen en voz alta y cada una dice a quién va. Si no le gusta a alguien, se cambia, y no pasa nada.'
+          ], firma:'— La casa de la cala',
+          regla:'Las manos, la cara, el cuello y el pelo. Lo demás, por encima de la ropa.',
+          cerrada:'Quedaos en el porche, en un abrazo de tres, una canción más. A veces la mejor noche es la que se queda aquí.'},
+        {id:'patio', nombre:'El patio de la parra', corto:'Patio', sobre:'Sobre II: la carta del patio', tipo:'mazo', min:20,
+          luz:'La de la luna, o una lámpara baja', musica:'Lenta, con agua',
+          carta:[
+            'Detrás de la casa hay un patio con una parra, una palangana de agua tibia y un bote de aloe para la piel que ha cogido sol.',
+            'Aquí ya se pueden acariciar también los hombros, los brazos, la espalda y los pies. La ropa que estorbe puede caer, si quien la lleva quiere: lo que se quede puesto es cosa de cada cual.'
+          ], firma:'— La casa de la cala',
+          regla:'También los hombros, los brazos, la espalda y los pies. La ropa que estorbe puede caer, si quien la lleva quiere.',
+          cerrada:'Secaos los pies, recoged la palangana y salid a la terraza a mirar el mar. La noche puede acabar aquí, y es bonita.'},
+        {id:'cojines', nombre:'Los cojines', corto:'Cojines', sobre:'Sobre III: la carta de los cojines', tipo:'mazo', min:20,
+          luz:'Velas, lejos de las telas', musica:'Lenta y cálida',
+          carta:[
+            'En el salón hay una alfombra llena de cojines y un frasco de aceite que huele a higo.',
+            'Aquí se acaricia todo el cuerpo menos los genitales. En muchas cartas alguien está en el centro y no tiene que hacer nada más que sentir; las manos llegan hasta la frontera y vuelven.',
+            'Cuando se apaguen las velas, subid. Si queréis.'
+          ], firma:'— La casa de la cala',
+          regla:'Todo el cuerpo menos los genitales. Las manos llegan hasta la frontera y vuelven.',
+          cerrada:'Quedaos en los cojines bajo una manta, con lo que ya ha pasado, y dejad que la noche se apague despacio.'},
+        {id:'cama', nombre:'La cama grande', corto:'Cama', sobre:'Sobre IV: la última carta', tipo:'final',
+          luz:'Luz baja y la ventana abierta', musica:'La vuestra',
+          lectura:'Leedla en voz alta, una frase cada persona.',
+          carta:[
+            'Arriba está la cama más grande de la casa y una ventana abierta al mar. Es la última puerta.',
+            'La regla de esta noche sigue hasta el amanecer: todo el cuerpo menos los genitales. Las cartas que quedan proponen, nada más.',
+            'El deseo que se queda encendido no es una deuda: es una promesa. Y aquí vale una sola pregunta: «¿te gusta?».'
+          ], firma:'— La casa de la cala'}
+      ]
     }
   }
 };
 const LISTAS_TRIO = {
   juguetona: {terraza:['bossa'], cocina:['cocina', 'bossa'], ducha:['agua', 'soul'], hamaca:['penumbra', 'soul'], cama:['piel', 'soul']},
-  explicita: {terraza:['bossa'], salon:['soul', 'madrugada'], ducha:['agua', 'piel'], alfombra:['penumbra', 'piel'], cama:['piel', 'soul']}
+  explicita: {terraza:['bossa'], salon:['soul', 'madrugada'], ducha:['agua', 'piel'], alfombra:['penumbra', 'piel'], cama:['piel', 'soul']},
+  piel: {terraza:['bossa'], porche:['tarde', 'bossa'], patio:['agua', 'soul'], cojines:['penumbra', 'piel'], cama:['piel', 'soul']}
 };
 for(const v in TRIO.versiones) TRIO.versiones[v].escenas.forEach(e => { e.lista = LISTAS_TRIO[v][e.id]; e.cartas = TRIO_CARTAS['trio/' + v + '/' + e.id] || []; });
-MODOS.trio = {nombre: 'Entre tres', corto: 'Para tres personas y un solo móvil: dos versiones, calentando o sin rodeos, y cada cual decide en secreto hasta dónde con cada una de las otras dos.', reglas: TRIO.reglas, invitacion: '', pideFrenos: false};
+MODOS.trio = {nombre: 'Entre tres', corto: 'Para tres personas y un solo móvil: tres versiones, calentando, sin rodeos o a flor de piel, y cada cual decide en secreto hasta dónde con cada una de las otras dos.', reglas: TRIO.reglas, invitacion: '', pideFrenos: false};
 AMBIENTES.trio = {nombre: TRIO.nombre, lugar: TRIO.lugar, sello: '3', claseSello: 't3', oraculo: {nombre: '', corto: '', boton: ''},
   modos: {trio: {titulo: TRIO.nombre, gancho: TRIO.versiones.juguetona.gancho, material: TRIO.material, escenas: [], fichas: {nombre: ''}, secretos: [], etiquetaRegla: 'La regla'}}};
 
@@ -2136,11 +2529,11 @@ function vTrioPrep(){
   return '<main class="page"><h2 data-foco tabindex="-1">' + h(TRIO.nombre) + '</h2><p class="lugar-g">' + h(TRIO.lugar) + '.</p>' +
     '<p class="sub">Para tres personas y un solo móvil, que va de mano en mano.</p>' +
     '<h3>Elegid la versión</h3>' +
-    Object.keys(V).map(k => '<button class="invit" data-a="t-ver" data-v="' + k + '"' + (t.ver === k ? ' aria-pressed="true"' : '') + '><span class="mini-lacre t3" aria-hidden="true">' + (k === 'juguetona' ? 'I' : 'II') + '</span><b>' + h(V[k].nombre) + (t.ver === k ? ' ✓' : '') + '</b><span class="txt">' + h(V[k].corto) + '</span></button>').join('') +
+    Object.keys(V).map(k => '<button class="invit" data-a="t-ver" data-v="' + k + '"' + (t.ver === k ? ' aria-pressed="true"' : '') + '><span class="mini-lacre t3" aria-hidden="true">' + ({juguetona:'I', explicita:'II', piel:'III'}[k] || '') + '</span><b>' + h(V[k].nombre) + (t.ver === k ? ' ✓' : '') + '</b><span class="txt">' + h(V[k].corto) + '</span></button>').join('') +
     '<p class="gancho">' + h(verTrio().gancho) + '</p>' +
     '<details class="plegable"><summary>Cómo se juega</summary><ul class="reglas">' + TRIO.reglas.map(r => '<li>' + h(r) + '</li>').join('') + '</ul></details>' +
     '<h3>Las habitaciones</h3><ol class="escenas">' + verTrio().escenas.map(e => '<li>' + h(e.corto) + '<span class="sub">' + h(e.luz) + '. ' + h(e.musica) + (e.min ? ', unos ' + e.min + ' minutos.' : '.') + '</span></li>').join('') + '</ol>' +
-    '<h3>Lo que hace falta</h3><ul class="reglas">' + TRIO.material.map(x => '<li>' + h(x) + '</li>').join('') + '</ul>' +
+    '<h3>Lo que hace falta</h3><ul class="reglas">' + materialDe(TRIO.material).map(x => '<li>' + h(x) + '</li>').join('') + '</ul>' +
     '<button class="btn prim" data-a="t-paso" data-p="quienes">Seguir</button>' +
     '<button class="btn fant" data-a="volver-modo">Cambiar de juego</button></main>';
 }
@@ -2170,6 +2563,7 @@ function vTrioLimites(){
   if(!t.ver2) return '<main class="page"><div class="cortina"><div><h2 data-foco tabindex="-1">Ahora solo mira ' + h(nomT(i)) + '</h2><p class="sub">' + h(nomT(otros[0])) + ' y ' + h(nomT(otros[1])) + ', apartad la vista un momento. Vas a marcar, en secreto, hasta dónde quieres llegar con cada cual.</p><button class="btn prim" data-a="t-lim-ver">Soy ' + h(nomT(i)) + ': mostrar</button></div></div></main>';
   return '<main class="page"><h2 data-foco tabindex="-1">' + h(nomT(i)) + ', hasta dónde con cada cual</h2>' +
     '<p class="sub">Nadie verá lo que marcas. Entre cada par vale lo más prudente de lo que marquéis las dos personas.</p>' +
+    (t.ver === 'piel' ? '<p class="regla"><b>A flor de piel:</b> ninguna carta pasa de besos y caricias, y los genitales se quedan fuera para todo el mundo. Aquí se marca si quieres contacto o solo mirar.</p>' : '') +
     otros.map(j => '<h3>Con ' + h(nomT(j)) + '</h3>' + LIMITES_TRIO.map(l => '<label class="opc"><input type="radio" name="lim' + j + '" value="' + l.v + '" data-campo="tr.lim.' + j + '"' + (t.marcas[i][j] === l.v ? ' checked' : '') + '><span>' + h(l.n) + '</span></label>').join('')).join('') +
     (t.err ? '<p class="aviso" role="alert">' + h(t.err) + '</p>' : '') +
     '<button class="btn prim" data-a="t-lim-ok">Listo: ocultar</button></main>';
@@ -2239,7 +2633,7 @@ function vTrio(){
 function accionTrio(a, d){
   const t = S.tr;
   switch(a){
-    case 't-ver': t.ver = d.v === 'explicita' ? 'explicita' : 'juguetona'; render(); return true;
+    case 't-ver': t.ver = ['explicita', 'piel'].includes(d.v) ? d.v : 'juguetona'; render(); return true;
     case 't-paso':
       if(d.p === 'limites' || d.p === 'limites-otra'){ t.quien = 0; t.ver2 = false; t.marcas = [{}, {}, {}]; t.pares = null; t.err = ''; t.paso = 'limites'; }
       else t.paso = d.p;
@@ -2341,7 +2735,7 @@ function construirEsc(est, alo){
   });
 }
 function senales(){ return S.modo === 'escapada' ? SENALES_ESC : SENALES; }
-function perdidosOk(){ return !S.vetos.includes('aire'); }
+function perdidosOk(){ return !S.vetos.includes('aire') && !blando(); }
 
 const LLAVES_SVG = '<svg class="llaves" viewBox="0 0 220 130" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-32 110 65)"><circle cx="40" cy="65" r="15"/><circle cx="40" cy="65" r="6"/><path d="M55 65H182"/><path d="M160 65v13h7v-8h7v11h8V65"/><path d="M70 61v8M78 61v8" opacity=".6"/></g><g transform="rotate(32 110 65)"><circle cx="40" cy="65" r="15"/><circle cx="40" cy="65" r="6"/><path d="M55 65H182"/><path d="M160 65v13h7v-8h7v11h8V65"/><path d="M70 61v8M78 61v8" opacity=".6"/></g></g></svg>';
 
@@ -2374,7 +2768,7 @@ function nuevo(){
     turno:0, ciclo:0, inicio:0, carta:null, revelada:false, agotado:false, sinCartas:null, ultimaAce:false,
     or:{paso:'intro', propios:['',''], lista:[], marcas:[{},{}], i:0, coinc:[], hecho:false},
     finRevelado:false, alcobaMazo:false, finalSuave:false, confSalir:false, confBorrar:false,
-    est:null, alo:null, conduce:0, eg:null, dos:null, dosModo:'uno', dosYo:0, unido:false, citaReal:true};
+    est:null, alo:null, conduce:0, eg:null, dos:null, dosModo:'uno', dosYo:0, unido:false, citaReal:true, citaPiel:false, escPiel:false};
 }
 
 /* guardado: solo la noche preparada */
@@ -2387,7 +2781,8 @@ function cargar(){
 }
 function guardar(){
   if(!S.modo || !S.amb) return false;
-  const g = {v:1, modo:S.modo, amb:S.amb, est:S.est, alo:S.alo, checks:S.checks, inv:S.inv, creada:S.creada || Date.now()};
+  const g = {v:1, modo:S.modo, amb:S.amb, est:S.est, alo:S.alo, checks:S.checks, inv:S.inv, creada:S.creada || Date.now(),
+    piel: !!((S.modo === 'cita' && S.citaPiel) || (S.modo === 'escapada' && S.escPiel))};
   S.creada = g.creada;
   try{ localStorage.setItem(CLAVE, JSON.stringify(g)); S.guardada = g; return true; }catch(e){ return false; }
 }
@@ -2404,7 +2799,7 @@ window.addEventListener('pagehide', () => guardarPartidaYa());
 function guardarPartidaYa(){
   if(!PANT_PARTIDA.includes(S.pant) || !S.modo || !S.amb) return;
   const c = {}, o = S.or, aMedias = ['c0', 'm0', 'c1', 'm1', 'cartas', 'cruce'].includes(o.paso);
-  ['pant','modo','amb','est','alo','conduce','eg','p','vetos','checks','inv','creada','esc','fase','abierto','t0','usadas','turno','ciclo','inicio','carta','agotado','sinCartas','ultimaAce','finRevelado','alcobaMazo','finalSuave','papel','dos','unido','dosModo','dosYo','citaReal','tr'].forEach(k => { c[k] = S[k]; });
+  ['pant','modo','amb','est','alo','conduce','eg','p','vetos','checks','inv','creada','esc','fase','abierto','t0','usadas','turno','ciclo','inicio','carta','agotado','sinCartas','ultimaAce','finRevelado','alcobaMazo','finalSuave','papel','dos','unido','dosModo','dosYo','citaReal','citaPiel','escPiel','tr'].forEach(k => { c[k] = S[k]; });
   c.or = {paso: aMedias ? 'intro' : o.paso, propios: o.propios, lista: aMedias ? [] : o.lista, marcas: [{}, {}], i: 0, coinc: aMedias ? [] : o.coinc, hecho: o.hecho};
   c.priv = {who: S.priv.who, ver: false}; c.pj = {who: S.pj.who, ver: false}; c.pp = {who: S.pp.who, ver: false};
   c.revelada = false;
@@ -2434,14 +2829,14 @@ function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
 function azar(a){ return a[Math.floor(Math.random() * a.length)]; }
 function M(){ return MODOS[S.modo]; }
 function A(){ return AMBIENTES[S.amb]; }
-function X(){ return S.modo === 'escapada' ? construirEsc(S.est, S.alo) : AMBIENTES[S.amb].modos[S.modo]; }
-function xDe(g){ return g.modo === 'escapada' ? construirEsc(g.est, g.alo) : AMBIENTES[g.amb].modos[g.modo]; }
+function X(){ return S.modo === 'escapada' ? construirEsc(S.est, S.alo) : (S.modo === 'cita' && S.citaPiel ? CITA_PIEL : AMBIENTES[S.amb].modos[S.modo]); }
+function xDe(g){ return g.modo === 'escapada' ? construirEsc(g.est, g.alo) : (g.modo === 'cita' && (g.citaPiel || g.piel) ? CITA_PIEL : AMBIENTES[g.amb].modos[g.modo]); }
 function esc(){ return X().escenas[S.esc]; }
 function sello(amb){ const a = AMBIENTES[amb || S.amb]; return a.sello === 'luna' ? LUNA : a.sello === 'monte' ? MONTE : a.sello === 'llave' ? LLAVE : h(a.sello); }
 /* En la ambientación cotidiana no hay máscaras: cada cual elige un papel. */
 const MASC = {una:'máscara', unas:'máscaras', las:'las máscaras', tu:'tu máscara', aria:'Máscara'};
 function masc(){ return (S.amb && AMBIENTES[S.amb] && AMBIENTES[S.amb].masc) || MASC; }
-function antes(){ return (S.amb && AMBIENTES[S.amb] && AMBIENTES[S.amb].antes) || ANTES; }
+function antes(){ const a = S.amb && AMBIENTES[S.amb]; return (a && blando() && a.antesPiel) || (a && a.antes) || ANTES; }
 /* La puerta de enfrente dura una tarde: los textos comunes dicen «noche» y se ajustan al pintar.
    Solo frases hechas: «la mejor noche» o «el turno de noche» se quedan como están. */
 const A_TARDE = [[/Buenas noches/g, 'Hasta otra tarde'], [/hasta el amanecer/g, 'hasta mañana'], [/\b(Esta|esta|La|la|Una|una|Otra|otra|buena) noche\b/g, '$1 tarde']];
@@ -2454,7 +2849,22 @@ function quien(i){
   return (!enFinal && pj) ? pj.split(/\s+/)[0] : nom(i);
 }
 function alternar(arr, id, on){ const k = arr.indexOf(id); if(on && k < 0) arr.push(id); if(!on && k >= 0) arr.splice(k, 1); }
-function okVetos(c){ return !(c.tags || []).some(t => S.vetos.includes(t)); }
+/* A flor de piel deja fuera, sin tener que vetarlo, todo lo que toca los genitales o va hacia ellos: Zonas íntimas,
+   Juguetes, Tocarse y Al borde. Vale para el modo de las tres ambientaciones y para la cita, el trío y la escapada
+   cuando se juegan a flor de piel. «nopiel» quita algo que no casa con el modo; «solopiel», algo que solo existe en él. */
+const DUROS = ['intimo', 'juguete', 'solo', 'borde'];
+function blando(){ return S.modo === 'piel' || (S.modo === 'cita' && !!S.citaPiel) || (S.modo === 'escapada' && !!S.escPiel) || (S.modo === 'trio' && !!S.tr && S.tr.ver === 'piel'); }
+function vPiel(c){ return blando() && c.piel ? Object.assign({}, c, c.piel, {piel: null}) : c; }
+function okVetos(c){
+  const tg = c.tags || [];
+  if(tg.some(t => S.vetos.includes(t))) return false;
+  if(blando()) return !c.nopiel && !tg.some(t => DUROS.includes(t));
+  return !c.solopiel;
+}
+function reglasDe(m){ return (blando() && m.reglasPiel) || m.reglas; }
+/* A flor de piel no necesita preservativos ni juguetes en la lista de lo que hace falta. */
+function materialDe(l){ return blando() ? l.filter(m => !/^(Preservativos|El juguete)/.test(m)).map(m => m.replace(/ y lo que uséis para cuidaros \(preservativos, lubricante\)/, '')) : l; }
+function textoCierre(def){ return blando() ? 'Vuestros NO siguen en pie hasta el amanecer, y la regla de esta noche también: todo el cuerpo menos los genitales.' : def; }
 function textoReloj(){
   if(!S.t0) return '';
   const m = Math.floor((Date.now() - S.t0) / 60000);
@@ -2494,7 +2904,7 @@ setInterval(() => {
 /* ---------- cartas ---------- */
 function poolA(){
   const e = esc();
-  let base = e.cartas.map(c => Object.assign({origen:'casa'}, c));
+  let base = e.cartas.map(vPiel).map(c => Object.assign({origen:'casa'}, c));
   if(dosDe('cita')){
     const orden = e.cartas.slice().sort((a, b) => (hashId(a.id) - hashId(b.id)) || (a.id < b.id ? -1 : 1));
     const mias = new Set(orden.filter((c, k) => k % 2 === S.dos.yo).map(c => c.id));
@@ -2531,21 +2941,22 @@ function anteriorConMazo(){
 }
 function acelerantes(r){
   const P = S.p[r], out = [];
-  P.ace.forEach(id => { const a = ACELERANTES.find(x => x.id === id); if(a) out.push({id:'a'+r+'-'+id, t:'Algo que enciende a {R}', x:a.carta, tags:a.tags || [], origen:'acelerante'}); });
-  P.aceTxt.forEach((txt, k) => { if(txt.trim()) out.push({id:'at'+r+'-'+k, t:'Algo que enciende a {R}', x:'{R} lo escribió así: «' + txt.trim() + '». Haz que pase, sin prisa.', tags:[], origen:'acelerante'}); });
+  const pl = blando();
+  P.ace.forEach(id => { const a = ACELERANTES.find(x => x.id === id); if(a) out.push({id:'a'+r+'-'+id, t:'Algo que enciende a {R}', x:(pl && a.cartaPiel) || a.carta, tags:a.tags || [], origen:'acelerante'}); });
+  P.aceTxt.forEach((txt, k) => { if(txt.trim()) out.push({id:'at'+r+'-'+k, t:'Algo que enciende a {R}', x:'{R} lo escribió así: «' + txt.trim() + '». Haz que pase, sin prisa' + (pl ? ' y dentro de la regla de esta noche: todo el cuerpo menos los genitales.' : '.'), tags:[], origen:'acelerante'}); });
   const fr = frenoTags(r);
   return out.filter(c => okVetos(c) && !(c.tags || []).some(t => fr.includes(t)));
 }
 function poolB(e, temp, r){
   const fr = frenoTags(r);
-  const base = (e.cartas || []).filter(c => c.temp === temp).map(c => Object.assign({origen:'casa'}, c));
+  const base = (e.cartas || []).map(vPiel).filter(c => c.temp === temp).map(c => Object.assign({origen:'casa'}, c));
   S.p.forEach((P, i) => P.propias.forEach((c, k) => {
     if(!c.txt.trim() || c.sala !== e.id || c.temp !== temp) return;
     const vale = c.tipo === 'recibir' ? i === r : i !== r;
     if(vale) base.push({id:'p'+i+'-'+k, t:'Escrita a mano', x:c.txt.trim(), tags:[], autor:i, kind:c.tipo, origen:'propia', temp:temp});
   }));
   CARTAS_PROPIAS.forEach((c, k) => {
-    if(c.amb === S.amb && c.modo === 'encender' && c.sala === e.id && (c.temp || 'brasa') === temp) base.push({id:'f'+k, t:c.titulo || 'Carta de la casa', x:c.texto || '', tags:c.etiquetas || [], origen:'archivo', temp:temp});
+    if(c.amb === S.amb && c.modo === S.modo && c.sala === e.id && (c.temp || 'brasa') === temp) base.push({id:'f'+k, t:c.titulo || 'Carta de la casa', x:c.texto || '', tags:c.etiquetas || [], origen:'archivo', temp:temp});
   });
   return base.filter(c => okVetos(c) && !(c.tags || []).some(t => fr.includes(t)));
 }
@@ -2587,7 +2998,7 @@ function listaOraculo(max){
   }
   // en la furgo o en la tienda no hay ducha ni espejo grande
   const fuera = S.modo === 'escapada' && S.alo !== 'hotel';
-  let base = ORACULO.filter(d => !d.modo || d.modo === S.modo).filter(okVetos).filter(d => !(fuera && d.tags.some(t => t === 'agua' || t === 'espejo'))).map(d => d.x);
+  let base = ORACULO.filter(d => !d.modo || d.modo === S.modo || (d.modo === 'piel' && blando())).filter(okVetos).filter(d => !(fuera && d.tags.some(t => t === 'agua' || t === 'espejo'))).map(d => d.x);
   if(max && base.length > max){
     base = base.slice();
     for(let i = base.length - 1; i > 0; i--){ const k = Math.floor(Math.random() * (i + 1)); [base[i], base[k]] = [base[k], base[i]]; }
@@ -3282,13 +3693,13 @@ function baseUnion(d){
 function unirseEscapada(d){
   if(!comboOk(d.est, d.alo)){ errorLlave('Esta escapada es de una combinación que este móvil no conoce. Actualizad la app en los dos móviles.'); return; }
   baseUnion(d);
-  S.modo = 'escapada'; S.amb = 'escapada'; S.est = d.est; S.alo = d.alo;
+  S.modo = 'escapada'; S.amb = 'escapada'; S.est = d.est; S.alo = d.alo; S.escPiel = d.p === 1;
   [0, 1].forEach(i => { S.p[i].frenos = ((d.fr || [])[i] || []).map(k => FRENOS[k] && FRENOS[k].id).filter(Boolean); });
   S.conduce = [0, 1, -1].includes(d.c) ? d.c : 0;
   cerrarVelo(); ir('llegada');
 }
 function llaveEscapada(){
-  return {v:1, t:'esc', id:S.dos.id, k:S.dos.k, yo:S.dos.yo, n:[S.p[0].nombre.trim(), S.p[1].nombre.trim()], est:S.est, alo:S.alo, c:S.conduce,
+  return {v:1, t:'esc', id:S.dos.id, k:S.dos.k, yo:S.dos.yo, n:[S.p[0].nombre.trim(), S.p[1].nombre.trim()], est:S.est, alo:S.alo, c:S.conduce, p:S.escPiel ? 1 : 0,
     vt:indicesTags(S.vetos), fr:[0, 1].map(i => S.p[i].frenos.map(id => FRENOS.findIndex(f => f.id === id)).filter(k => k >= 0))};
 }
 function vDosMoviles(cosa){
@@ -3416,10 +3827,10 @@ function vBalanza(){
 function hashId(id){ let x = 2166136261; const s = String(id); for(let i = 0; i < s.length; i++){ x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return x >>> 0; }
 function idDeseo(x){ const d = ((A() || {}).deseos || []).find(d => d.x === x); return d ? d.id : null; }
 function deseosComunes(){ return (S.or.coinc || []).map(idDeseo).filter(Boolean); }
-function llaveCita(){ return {v:1, t:'cita', id:S.dos.id, k:S.dos.k, yo:S.dos.yo, n:[S.p[0].nombre.trim(), S.p[1].nombre.trim()], vt:indicesTags(S.vetos), r:S.citaReal ? 1 : 0}; }
+function llaveCita(){ return {v:1, t:'cita', id:S.dos.id, k:S.dos.k, yo:S.dos.yo, n:[S.p[0].nombre.trim(), S.p[1].nombre.trim()], vt:indicesTags(S.vetos), r:S.citaReal ? 1 : 0, p:S.citaPiel ? 1 : 0}; }
 function unirseCita(d){
   baseUnion(d);
-  S.modo = 'cita'; S.amb = 'cita'; S.citaReal = d.r !== 0; S.checks = {};
+  S.modo = 'cita'; S.amb = 'cita'; S.citaReal = d.r !== 0; S.citaPiel = d.p === 1; S.checks = {};
   cerrarVelo(); ir('llegada');
 }
 function marcasCita(yo){ const m = S.or.marcas[yo] || {}; return Object.keys(m).filter(k => m[k]).map(Number); }
@@ -3473,7 +3884,7 @@ function vFinalCita(){
     '<h3>Las misiones</h3>' + sec +
     '<h3>Lo que dijo ' + h(O.corto) + '</h3>' + deseos +
     ((esc().cartas || []).length ? '<button class="btn" data-a="alcoba-mazo">Seguir con las últimas cartas</button>' + (dos ? '<p class="nota centro">Cada cual roba de su móvil, por turnos.</p>' : '') : '') +
-    '<p class="cierre">Solo vuestros NO siguen en pie, y una pregunta: «¿te gusta?».</p>' +
+    '<p class="cierre">' + h(textoCierre('Solo vuestros NO siguen en pie, y una pregunta: «¿te gusta?».')) + '</p>' +
     '<button class="btn prim" data-a="fin">Terminar el juego</button></main>';
 }
 
@@ -3506,7 +3917,8 @@ function accion(a, d, el){
       ir('preparacion'); break;
     case 'reanudar': {
       const g = S.guardada; if(!g) return;
-      S.modo = g.modo; S.amb = g.amb; S.est = g.est || null; S.alo = g.alo || null; S.checks = g.checks || {}; S.inv = Object.assign({de:'', para:'', cuando:'', nota:''}, g.inv || {}); S.creada = g.creada;
+      S.modo = g.modo; S.amb = g.amb; S.est = g.est || null; S.alo = g.alo || null; S.checks = g.checks || {};
+      S.citaPiel = g.modo === 'cita' && !!g.piel; S.escPiel = g.modo === 'escapada' && !!g.piel; S.inv = Object.assign({de:'', para:'', cuando:'', nota:''}, g.inv || {}); S.creada = g.creada;
       prepararPropias(); ir('preparacion'); break;
     }
     case 'olvidar':
@@ -3528,6 +3940,7 @@ function accion(a, d, el){
     case 'veto': alternar(S.vetos, d.t, !S.vetos.includes(d.t)); render(); break;
     case 'noes-ok': S.priv = {who:0, ver:false}; ir(S.modo === 'cita' && (S.dosModo === 'dos' || S.unido) ? 'llegada' : 'privado'); break;
     case 'cita-real': S.citaReal = d.v === '1'; render(); break;
+    case 'piel-var': if(S.modo === 'cita') S.citaPiel = d.v === '1'; else if(S.modo === 'escapada') S.escPiel = d.v === '1'; S.checks = {}; guardar(); render(); break;
     case 'priv-mostrar': S.priv.ver = true; ir('privado'); break;
     case 'priv-ok':
       if(S.priv.who === 0){ S.priv = {who:1, ver:false}; ir('privado'); }
@@ -3722,7 +4135,7 @@ function setCampo(c, v){
 /* ---------- vistas ---------- */
 function render(){
   document.body.classList.toggle('encender', S.modo === 'encender');
-  ['explicito', 'rol'].forEach(m => document.body.classList.toggle('m-' + m, S.modo === m));
+  ['explicito', 'rol', 'piel'].forEach(m => document.body.classList.toggle('m-' + m, S.modo === m));
   Object.keys(AMBIENTES).forEach(k => document.body.classList.toggle('amb-' + k, S.amb === k));
   let v = '';
   switch(S.pant){
@@ -3807,12 +4220,19 @@ function vElegirAmb(){
     }).join('') +
     '<button class="btn fant" data-a="volver-modo">Cambiar de modo</button></main>';
 }
+function vEligePiel(){
+  const cita = S.modo === 'cita', v = cita ? !!S.citaPiel : !!S.escPiel;
+  return '<h3>' + (cita ? '¿Hasta dónde llega la cita?' : '¿Cómo es la escapada?') + '</h3><div class="chips" role="group" aria-label="Hasta dónde">' +
+    [[false, cita ? 'Hasta donde queráis' : 'Como siempre'], [true, 'A flor de piel']].map(o => '<button class="chip marca" aria-pressed="' + (v === o[0]) + '" data-a="piel-var" data-v="' + (o[0] ? 1 : 0) + '">' + h(o[1]) + '</button>').join('') + '</div>' +
+    '<p class="sub">' + (v ? 'Todo el cuerpo menos los genitales: sin penetración y sin buscar el orgasmo. ' + (cita ? 'La lista y la última carta solo proponen caricias, besos y piel.' : 'Las propuestas, los retos y las cartas que pasan de ahí no salen, y Perdidos se queda para otra escapada.')
+      : (cita ? 'La última carta puede proponer sexo sin rodeos, pero solo lo que marquéis las dos personas en la lista secreta.' : 'Las propuestas suben a lo largo del día y la alcoba no tiene techo, siempre dentro de vuestros NO.')) + '</p>';
+}
 function vPreparacion(){
   if(S.modo === 'escapada') return vPrepEsc();
   const x = X(), m = M();
   return '<main class="page"><h2 data-foco tabindex="-1">' + h(x.titulo) + '</h2><p class="gancho">' + h(x.gancho) + '</p>' +
-    '<p class="sub">' + h(m.nombre) + '. ' + h(A().nombre) + '.</p>' +
-    '<details class="plegable"><summary>Cómo se juega</summary><ul class="reglas">' + m.reglas.map(r => '<li>' + h(r) + '</li>').join('') + '</ul></details>' +
+    '<p class="sub">' + h(m.nombre) + '. ' + h(A().nombre) + '.</p>' + (S.modo === 'cita' ? vEligePiel() : '') +
+    '<details class="plegable"><summary>Cómo se juega</summary><ul class="reglas">' + reglasDe(m).map(r => '<li>' + h(r) + '</li>').join('') + '</ul></details>' +
     '<h3>Las escenas</h3><ol class="escenas">' + x.escenas.map(e => '<li>' + h(e.corto) + '<span class="sub">' + h(e.luz) + '. ' + h(e.musica) + (e.min ? ', unos ' + e.min + ' minutos.' : '.') + '</span></li>').join('') + '</ol>' +
     '<h3>Lo que hace falta</h3>' + x.material.map((t, k) => vCheck('check.' + k, musicaDisponible() && /^Música para/.test(t) ? t + ': la pone la app, o la vuestra' : t, !!S.checks[k])).join('') +
     '<h3>Antes de la noche</h3><ul class="reglas">' + antes().map(t => '<li>' + h(t) + '</li>').join('') + '</ul>' +
@@ -3866,9 +4286,10 @@ function vFlojas(){
     '. Se puede jugar igual, con lo que quede, o elegir otra aventura.</p>';
 }
 function vNoes(){
-  const viaje = S.modo === 'escapada', usados = tagsUsados(), tags = ETIQUETAS.filter(t => (viaje || !t.escapada) && (!t.raro || usados.has(t.id)));
+  const viaje = S.modo === 'escapada', usados = tagsUsados(), pl = blando(), tags = ETIQUETAS.filter(t => (viaje || !t.escapada) && (!t.raro || usados.has(t.id)) && !(pl && DUROS.includes(t.id)));
   return '<main class="page"><h2 data-foco tabindex="-1">' + (viaje ? 'Lo que no queréis en esta escapada' : 'Lo que no queréis esta noche') + '</h2>' +
     '<p>Marcad lo que no apetezca. Basta con que lo marque una persona: un NO no se explica ni se discute, y vale ' + (viaje ? 'toda la escapada. Las propuestas, los retos y las cartas' : 'hasta el amanecer. Las cartas') + ' con algo marcado no saldrán.</p>' +
+    (pl ? '<p class="regla"><b>A flor de piel:</b> los genitales ya se quedan fuera, sin tener que marcarlo. Aquí se marca todo lo demás.</p>' : '') +
     '<div class="chips">' + tags.map(t => '<button class="chip veto" aria-pressed="' + S.vetos.includes(t.id) + '" data-a="veto" data-t="' + t.id + '">' + h(t.n) + '</button>').join('') + '</div>' + vFlojas() +
     '<details class="plegable"><summary>Qué significa cada una</summary><dl>' + tags.map(t => '<dt>' + h(t.n) + '</dt><dd>' + h(t.d) + '</dd>').join('') + '</dl></details>' +
     '<h3>Las señales</h3><dl class="senales">' + senales().map(s => '<dt>' + h(s[0]) + '</dt><dd>' + h(s[1]) + '</dd>').join('') + '</dl>' +
@@ -3893,7 +4314,7 @@ function vPrivado(){
   if(!S.priv.ver) return vCortina(i, 'priv-mostrar', B ? 'Vas a apuntar lo que te enciende y lo que te frena.' : 'Vas a poder escribir cartas secretas para el mazo.');
   let s = '<main class="page"><h2 data-foco tabindex="-1">' + h(nom(i)) + ', esto es solo tuyo</h2>';
   if(B){
-    s += '<h3>Lo que te enciende</h3><p class="sub">Aparecerá como cartas sorpresa cuando te toque recibir.</p>' +
+    s += '<h3>Lo que te enciende</h3><p class="sub">Aparecerá como cartas sorpresa cuando te toque recibir.' + (blando() ? ' Esta noche, todo dentro de la regla: el cuerpo entero menos los genitales.' : '') + '</p>' +
       ACELERANTES.map(a => vCheck('p' + i + '.ace:' + a.id, a.label, P.ace.includes(a.id))).join('') +
       [0,1,2].map(k => '<label class="campo">Otra cosa que te enciende<input type="text" data-campo="p' + i + '.aceTxt.' + k + '" value="' + h(P.aceTxt[k]) + '" autocomplete="off"></label>').join('') +
       '<h3>Lo que te frena</h3><p class="sub">Tu pareja lo verá al terminar la preparación, para evitarlo.</p>' +
@@ -4080,7 +4501,7 @@ function vPuerta(e){
   const sig = X().escenas[S.esc + 1], ultima = sig && sig.tipo === 'final';
   return '<main class="page">' + vCab(e) + '<h2>' + (ultima ? 'La última puerta' : 'La Puerta') + '</h2>' +
     '<p>Cada persona esconde su llave a la espalda. Si quieres seguir, saca el puño con la llave; si no, saca el puño vacío. A la de tres, abrid las manos a la vez.</p>' +
-    '<p class="sub">Nadie pregunta por qué.' + (S.modo === 'encender' ? ' Quedarse también es una buena noche.' : '') + '</p>' +
+    '<p class="sub">Nadie pregunta por qué.' + (S.modo === 'encender' || S.modo === 'piel' ? ' Quedarse también es una buena noche.' : '') + '</p>' +
     '<button class="btn prim" data-a="abrir">Dos llaves: abrir la puerta</button>' +
     '<button class="btn" data-a="cerrada">La puerta sigue cerrada</button>' +
     '<button class="btn fant" data-a="seguir-sala">Volver a la escena</button></main>';
@@ -4155,7 +4576,7 @@ function vFinal(){
     '<p class="nota">' + h(F.explica) + '</p>' +
     '<h3>Lo que dijo ' + h(O.corto) + '</h3>' + deseos +
     ((esc().cartas || []).length ? '<button class="btn" data-a="alcoba-mazo">Seguir con cartas</button>' : '') +
-    '<p class="cierre">Solo vuestros NO siguen en pie hasta el amanecer.</p>' +
+    '<p class="cierre">' + h(textoCierre('Solo vuestros NO siguen en pie hasta el amanecer.')) + '</p>' +
     '<button class="btn prim" data-a="fin">Terminar el juego</button></main>';
 }
 function vBarra(){
@@ -4196,11 +4617,11 @@ function vElegirAlo(){
 function vPrepEsc(){
   const x = X(), m = M(), E = ESCAPADA, est = E.estaciones[S.est], alo = E.alojamientos[S.alo];
   return '<main class="page"><h2 data-foco tabindex="-1">' + h(x.titulo) + '</h2><p class="gancho">' + h(x.gancho) + '</p>' +
-    '<p class="sub">' + h(m.nombre) + '. ' + h(est.n) + ', ' + h(alo.n.charAt(0).toLowerCase() + alo.n.slice(1)) + '.</p>' +
-    '<details class="plegable"><summary>Cómo se juega</summary><ul class="reglas">' + m.reglas.map(r => '<li>' + h(r) + '</li>').join('') + '</ul></details>' +
+    '<p class="sub">' + h(m.nombre) + '. ' + h(est.n) + ', ' + h(alo.n.charAt(0).toLowerCase() + alo.n.slice(1)) + '.</p>' + vEligePiel() +
+    '<details class="plegable"><summary>Cómo se juega</summary><ul class="reglas">' + reglasDe(m).map(r => '<li>' + h(r) + '</li>').join('') + '</ul></details>' +
     '<h3>El sitio</h3><p>' + h(x.lugar) + '</p>' +
-    '<h3>Las fases</h3><ol class="escenas">' + FASES_ESC.map(f => '<li>' + h(E.fases[f].n) + (OPCIONALES.includes(f) ? ', si queréis' : '') + '<span class="sub">' + h(E.fases[f].d) + '</span></li>').join('') + '</ol>' +
-    '<h3>Lo que hace falta</h3>' + x.material.map((t, k) => vCheck('check.' + k, musicaDisponible() && /^Música para/.test(t) ? t + ': la pone la app, o la vuestra' : t, !!S.checks[k])).join('') +
+    '<h3>Las fases</h3><ol class="escenas">' + FASES_ESC.filter(f => f !== 'perdidos' || !S.escPiel).map(f => '<li>' + h(E.fases[f].n) + (OPCIONALES.includes(f) ? ', si queréis' : '') + '<span class="sub">' + h(E.fases[f].d) + '</span></li>').join('') + '</ol>' +
+    '<h3>Lo que hace falta</h3>' + materialDe(x.material).map((t, k) => vCheck('check.' + k, musicaDisponible() && /^Música para/.test(t) ? t + ': la pone la app, o la vuestra' : t, !!S.checks[k])).join('') +
     '<h3>Para no llevarse sustos</h3><dl class="senales">' + E.seguridad.map(s => '<dt>' + h(s[0]) + '</dt><dd>' + h(s[1]) + '</dd>').join('') + '</dl>' +
     '<h3>Para esta escapada</h3><ul class="reglas">' + x.consejos.map(t => '<li>' + h(t) + '</li>').join('') + '</ul>' +
     vBloqueInvitacion() +
@@ -4343,7 +4764,8 @@ function vEscSobre(e, botones){
       '<p class="sobre-nota">' + h(e.lectura) + '</p></div>' +
       '<p class="nota centro" style="margin-top:1rem">Toca el lacre para abrir la carta.</p></main>';
   }
-  return '<main class="page"><article class="pergamino aparece" data-foco tabindex="-1">' + e.carta.map(p => '<p>' + h(p) + '</p>').join('') + '</article>' + botones + '</main>';
+  const carta = blando() && e.id === 'alcoba' ? e.carta.concat(['Esta escapada es a flor de piel, y la regla sigue hasta el final: todo el cuerpo menos los genitales. El deseo que se queda encendido no es una deuda: es un buen motivo para volver.']) : e.carta;
+  return '<main class="page"><article class="pergamino aparece" data-foco tabindex="-1">' + carta.map(p => '<p>' + h(p) + '</p>').join('') + '</article>' + botones + '</main>';
 }
 function vEscPerdidos(){
   const g = S.eg, e = esc();
@@ -4364,7 +4786,7 @@ function vEscAlcoba(){
     '<p>Las cartas que escribisteis antes de salir: abridlas ahora y leedlas en voz alta, si no lo habéis hecho ya.</p>' + vBalanza() +
     (S.or.hecho ? vDeseosHechos() : '<p class="sub">Si queréis, antes de las cartas: el oráculo descubre lo que deseáis a la vez sin delatar lo que solo desea una persona.</p><button class="btn" data-a="oraculo">' + h(A().oraculo.boton) + '</button>') +
     ((e.cartas || []).length ? '<button class="btn prim" data-a="e-mazo">Sacar las cartas de la alcoba</button>' : '') +
-    '<p class="cierre">Solo vuestros NO siguen en pie hasta el amanecer, y la única pregunta: «¿te gusta?».</p>' +
+    '<p class="cierre">' + h(textoCierre('Solo vuestros NO siguen en pie hasta el amanecer, y la única pregunta: «¿te gusta?».')) + '</p>' +
     '<p class="nota">¿Seguís mañana? No terminéis: con «Fases», abajo, volvéis a explorar o empezáis el viaje de vuelta.</p>' +
     '<button class="btn" data-a="fin">Terminar la escapada</button></main>';
 }
@@ -4459,7 +4881,7 @@ function vSecretoModal(i){
 function vAyuda(){
   const m = M();
   return '<h2>Ayuda</h2><h3>Las señales</h3><dl class="senales">' + senales().map(s => '<dt>' + h(s[0]) + '</dt><dd>' + h(s[1]) + '</dd>').join('') + '</dl>' +
-    '<h3>Cómo se juega</h3><ul class="reglas">' + m.reglas.map(r => '<li>' + h(r) + '</li>').join('') + '</ul>' +
+    '<h3>Cómo se juega</h3><ul class="reglas">' + reglasDe(m).map(r => '<li>' + h(r) + '</li>').join('') + '</ul>' +
     (S.modo === 'escapada' ? '<h3>Seguridad</h3><dl class="senales">' + ESCAPADA.seguridad.map(s => '<dt>' + h(s[0]) + '</dt><dd>' + h(s[1]) + '</dd>').join('') + '</dl>' : '') +
     (musicaDisponible() ? '<button class="btn fant" data-a="mu-creditos">Créditos de la música</button>' : '') +
     '<button class="btn" data-a="cerrar">Volver al juego</button>' +
